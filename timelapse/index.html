@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timelapse nội thất</title>
+<meta name="description" content="Công cụ làm video timelapse nội thất: thả ảnh, lấy câu lệnh Google Flow, thả 3 đoạn video, ghép thành video hoàn chỉnh ngay trong trình duyệt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --nen:#f4f6fb; --the:#ffffff; --chu:#0f172a; --phu:#5b6478; --vien:#dfe4ee;
+          --chinh:#1E3A8A; --chinh-nhat:#e6ecfa; --nhan:#FACC15; --tot:#16A34A; --loi:#b91c1c; }
+  @media (prefers-color-scheme: dark) {
+    :root { --nen:#0d1220; --the:#151c2e; --chu:#eef2fb; --phu:#9aa6c0; --vien:#26304a;
+            --chinh:#8fb0ff; --chinh-nhat:#1c2747; --nhan:#FACC15; --tot:#4ade80; --loi:#f87171; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--nen); color:var(--chu); line-height:1.55; }
+  main { max-width:880px; margin:0 auto; padding:28px 16px 60px; }
+  header h1 { font-size:clamp(28px,5vw,40px); font-weight:800; line-height:1.15; }
+  header h1 span { background:linear-gradient(transparent 62%, var(--nhan) 62%); color:inherit; }
+  header p { color:var(--phu); margin-top:8px; }
+  .buoc { background:var(--the); border:1px solid var(--vien); border-radius:18px; padding:20px; margin-top:20px; }
+  .tieu-de-buoc { display:flex; gap:12px; align-items:center; margin-bottom:14px; }
+  .so { flex:none; width:34px; height:34px; border-radius:50%; background:var(--chinh); color:#fff; display:grid; place-items:center; font-weight:800; }
+  @media (prefers-color-scheme: dark) { .so { color:#0d1220; } }
+  h2 { font-size:19px; font-weight:800; }
+  .ghi-chu { color:var(--phu); font-size:14px; }
+  label { font-weight:600; font-size:14px; display:block; margin-bottom:6px; }
+  input[type=text] { width:100%; padding:10px 12px; border:1px solid var(--vien); border-radius:10px; background:var(--nen); color:var(--chu); font:inherit; }
+  .hang { display:grid; gap:16px; grid-template-columns:1fr; }
+  @media (min-width:640px){ .hang { grid-template-columns:1fr 1fr; } }
+  .chon-loai { display:flex; gap:10px; flex-wrap:wrap; }
+  .chon-loai label { font-weight:400; border:1px solid var(--vien); border-radius:10px; padding:8px 12px; cursor:pointer; margin:0; }
+  .chon-loai input { margin-right:6px; }
+  .tha-anh { border:2px dashed var(--vien); border-radius:14px; padding:14px; text-align:center; cursor:pointer; min-height:140px; display:grid; place-items:center; color:var(--phu); }
+  .tha-anh.dang-keo { border-color:var(--chinh); background:var(--chinh-nhat); }
+  .tha-anh img { max-width:100%; max-height:260px; border-radius:10px; }
+  .cai-dat { background:var(--chinh-nhat); border-radius:10px; padding:8px 12px; font-size:14px; margin-bottom:12px; }
+  .lenh { border:1px solid var(--vien); border-radius:12px; padding:14px; margin-top:12px; }
+  .lenh-dau { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  .lenh-dau b { font-size:15px; }
+  .khung { font-size:13px; color:var(--phu); }
+  pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Consolas,monospace; font-size:13px; background:var(--nen); border-radius:8px; padding:10px; }
+  button { font:inherit; font-weight:600; border:none; border-radius:10px; padding:9px 16px; cursor:pointer; background:var(--chinh); color:#fff; }
+  @media (prefers-color-scheme: dark) { button { color:#0d1220; } }
+  button.phu { background:transparent; color:var(--chinh); border:1px solid var(--chinh); padding:6px 12px; font-size:14px; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .da-xong { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:14px; }
+  .canh-bao { border-left:4px solid var(--nhan); background:var(--chinh-nhat); padding:10px 12px; border-radius:8px; font-size:14px; margin-top:12px; }
+  .o-video { display:grid; gap:12px; grid-template-columns:1fr; }
+  @media (min-width:640px){ .o-video { grid-template-columns:1fr 1fr 1fr; } }
+  .o-video .tha-anh { min-height:110px; font-size:14px; }
+  .o-video .tha-anh.co { border-style:solid; border-color:var(--tot); color:var(--chu); }
+  .tuy-chon { display:flex; gap:8px; align-items:flex-start; margin:14px 0; font-size:14px; }
+  progress { width:100%; height:12px; margin-top:12px; }
+  #trang-thai { margin-top:8px; font-size:14px; color:var(--phu); }
+  #trang-thai.loi { color:var(--loi); }
+  #ket-qua video { width:100%; max-width:360px; border-radius:12px; margin-top:12px; background:#000; display:block; }
+  #ket-qua a { display:inline-block; margin-top:10px; }
+  footer { margin-top:28px; color:var(--phu); font-size:13px; text-align:center; }
+  footer a { color:var(--chinh); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Làm video <span>timelapse nội thất</span></h1>
+    <p>Từ <b>một ảnh</b> căn phòng đã hoàn thiện → video 9:16 khoảng 24 giây: phòng thô → thợ làm → nội thất tự bay vào → máy quay ngắm phòng. Tạo ảnh và video trên Google Flow, ghép video ngay tại đây.</p>
+  </header>
+
+  <!-- BƯỚC 1 -->
+  <section class="buoc">
+    <div class="tieu-de-buoc"><div class="so">1</div><h2>Ảnh gốc và tên dự án</h2></div>
+    <div class="hang">
+      <div>
+        <div class="tha-anh" id="tha-anh-goc" tabindex="0">Bấm hoặc kéo thả ảnh công trình đã hoàn thiện (ưu tiên ảnh dọc)</div>
+        <input type="file" id="anh-goc" accept="image/*" hidden>
+      </div>
+      <div>
+        <label for="ten-du-an">Tên dự án (không dấu, ví dụ: phong-khach-go-oc-cho)</label>
+        <input type="text" id="ten-du-an" value="phong-khach" autocomplete="off">
+        <label style="margin-top:14px">Loại công trình</label>
+        <div class="chon-loai">
+          <label><input type="radio" name="loai" value="noi-that" checked>Nội thất (trong phòng)</label>
+          <label><input type="radio" name="loai" value="flycam">Nhà, biệt thự (flycam)</label>
+        </div>
+        <p class="ghi-chu" style="margin-top:12px">Trên Google Flow: tạo dự án mới tên <b id="ten-flow">Timelapse phong-khach</b> rồi tải ảnh gốc lên.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BƯỚC 2 -->
+  <section class="buoc">
+    <div class="tieu-de-buoc"><div class="so">2</div><h2>Tạo 2 ảnh trung gian trên Flow</h2></div>
+    <div class="cai-dat">Cài đặt Flow: <b>Hình ảnh · Nano Banana · 9:16 · x1</b>, gắn ảnh gốc vào câu lệnh. Ảnh = 0 tín dụng.</div>
+    <div id="lenh-anh"></div>
+    <div class="canh-bao">Kiểm tra: ảnh A, B phải <b>cùng góc máy</b>, cùng hình dạng phòng và vị trí cửa với ảnh gốc. Lệch thì tạo lại.</div>
+  </section>
+
+  <!-- BƯỚC 3 -->
+  <section class="buoc">
+    <div class="tieu-de-buoc"><div class="so">3</div><h2>Tạo 3 đoạn video trên Flow</h2></div>
+    <div class="cai-dat">Cài đặt Flow: <b>Video · Khung hình · 9:16 · x1 · Veo 3.1 Lite</b> · 10 tín dụng mỗi đoạn, <b>tổng 30 tín dụng</b>. Tải về bản 1080p nếu có.</div>
+    <div id="lenh-video"></div>
+    <div class="canh-bao">Nếu Flow báo <b>"hoạt động bất thường"</b>: dừng lại, đợi một lúc rồi mới tạo tiếp. Không bấm thử lại liên tục.</div>
+  </section>
+
+  <!-- BƯỚC 4 -->
+  <section class="buoc">
+    <div class="tieu-de-buoc"><div class="so">4</div><h2>Ghép thành video hoàn chỉnh</h2></div>
+    <p class="ghi-chu">Thả 3 đoạn vừa tải từ Flow vào đúng ô. Video được ghép <b>ngay trong trình duyệt của bạn</b>, không tải lên đâu cả.</p>
+    <div class="o-video" style="margin-top:12px">
+      <div><div class="tha-anh" data-doan="0" tabindex="0">Đoạn 1<br>thô → trống</div><input type="file" accept="video/*" hidden></div>
+      <div><div class="tha-anh" data-doan="1" tabindex="0">Đoạn 2<br>nội thất tự vào</div><input type="file" accept="video/*" hidden></div>
+      <div><div class="tha-anh" data-doan="2" tabindex="0">Đoạn 3<br>ngắm phòng</div><input type="file" accept="video/*" hidden></div>
+    </div>
+    <label class="tuy-chon"><input type="checkbox" id="len-1080" checked>
+      <span><b>Phóng lên 1080 × 1920</b> (đúng tiêu chuẩn đăng Reel, chậm hơn: khoảng 2–6 phút tuỳ máy). Bỏ chọn để ghép nhanh, giữ nguyên chất lượng gốc.</span></label>
+    <button id="nut-ghep" disabled>Ghép video</button>
+    <progress id="tien-do" max="1" value="0" hidden></progress>
+    <div id="trang-thai">Cần đủ 3 đoạn video.</div>
+    <div id="ket-qua"></div>
+  </section>
+
+  <footer>Công cụ của Công xưởng AI · bản 1 · <a href="/nha/">Nhà của Nhã Uyên</a></footer>
+</main>
+
+<script type="module">
+import { FFmpeg } from "./thu-vien/ffmpeg/index.js";
+
+// ---------- Câu lệnh (từ skill timelapse nội thất của Công xưởng) ----------
+const LENH = {
+  "noi-that": {
+    anh: [
+      { ten: "Ảnh A · phòng thô", tep: "A_phong-tho", lenh: "Create an image of this exact same room BEFORE it was finished, from the exact same camera angle and framing: an empty raw construction-stage room, bare grey concrete walls and ceiling, unpainted rough plaster, bare concrete floor with some dust, window and door openings without frames or glass yet, no furniture, no rug, no plants, no lamps, a few construction materials (bags of cement, a ladder) on the floor. Same room shape and window positions as the reference. Realistic photo, vertical 9:16, no text." },
+      { ten: "Ảnh B · hoàn thiện nhưng trống", tep: "B_hoan-thien-trong", lenh: "Create an image of this exact same room after construction is finished but BEFORE any furniture is moved in, from the exact same camera angle and framing: smooth painted walls and ceiling with the lights, finished floor, windows and doors fully installed, completely empty room: no furniture, no rug, no lamp, no plants, no decorations. Clean and bright. Realistic photo, vertical 9:16, no text." }
+    ],
+    video: [
+      { ten: "Đoạn 1 · thợ xây sửa", dau: "Ảnh A", cuoi: "Ảnh B", lenh: "Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the raw unfinished room, construction workers in helmets quickly plaster and paint the walls, install the ceiling lights, lay the floor, install the windows and doors, then clean up and leave, until the room is finished and empty, matching the end frame. Realistic, minimal effects, no text." },
+      { ten: "Đoạn 2 · nội thất tự vào", dau: "Ảnh B", cuoi: "Ảnh gốc", lenh: "Magical fast-forward timelapse, static locked camera, same angle the whole time. In the empty finished room, the furniture moves into place by itself one piece after another (rug unrolls, sofa slides in, table glides in, plants and lamp appear), until the room looks exactly like the end frame. Smooth satisfying motion, realistic, no people, minimal effects, no text." },
+      { ten: "Đoạn 3 · ngắm phòng", dau: "Ảnh gốc", cuoi: "(bỏ trống)", lenh: "Cinematic real-estate showcase: slow smooth camera push-in and gentle pan, warm sunlight, light dust in the sunbeams, calm luxurious mood. Keep everything exactly the same as the start frame. Realistic, no people, minimal effects, no text." }
+    ]
+  },
+  "flycam": {
+    anh: [
+      { ten: "Ảnh A · đất trống", tep: "A_dat-trong", lenh: "Create an aerial drone photo of this exact same place from the exact same camera angle and framing, BEFORE the building was built: an empty cleared construction site with bare dirt, foundation stakes and string lines, an excavator parked on the side. Everything around the site (roads, neighbouring houses, trees) stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." },
+      { ten: "Ảnh B · đang xây phần thô", tep: "B_phan-tho", lenh: "Create an aerial drone photo of this exact same place from the exact same camera angle and framing, DURING construction: the raw grey concrete structure of the same building is fully built with scaffolding around it, no paint, no windows yet, the yard is bare dirt, a crane nearby. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." }
+    ],
+    video: [
+      { ten: "Đoạn 1 · móng → phần thô", dau: "Ảnh A", cuoi: "Ảnh B", lenh: "Fast-forward aerial construction timelapse, static locked drone camera, same angle the whole time. On the empty site, workers and machines dig the foundation, pour concrete, and the grey concrete structure rises floor by floor with scaffolding, until it matches the end frame. Realistic, minimal effects, no text." },
+      { ten: "Đoạn 2 · phần thô → hoàn thiện", dau: "Ảnh B", cuoi: "Ảnh gốc", lenh: "Fast-forward aerial construction timelapse, static locked drone camera, same angle the whole time. The scaffolding comes down, walls are painted, windows and roof are installed, the yard is landscaped with grass and trees, until the building looks exactly like the end frame. Realistic, minimal effects, no text." },
+      { ten: "Đoạn 3 · bay ngắm nhà", dau: "Ảnh gốc", cuoi: "(bỏ trống)", lenh: "Cinematic real-estate drone showcase: slow smooth orbit and gentle push-in around the finished house, warm golden-hour sunlight, calm luxurious mood. Keep the building exactly the same as the start frame. Realistic, no people, minimal effects, no text." }
+    ]
+  }
+};
+
+const $ = (s) => document.querySelector(s);
+const loai = () => document.querySelector('input[name=loai]:checked').value;
+const tenDuAn = () => ($("#ten-du-an").value.trim() || "du-an").toLowerCase()
+  .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d")
+  .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "du-an";
+
+function nutChep(text) {
+  const b = document.createElement("button");
+  b.className = "phu"; b.textContent = "Sao chép";
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); }
+    catch { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    b.textContent = "Đã chép ✓"; setTimeout(() => (b.textContent = "Sao chép"), 1500);
+  };
+  return b;
+}
+function theLenh(tieuDe, phu, lenh) {
+  const d = document.createElement("div"); d.className = "lenh";
+  const dau = document.createElement("div"); dau.className = "lenh-dau";
+  const t = document.createElement("div"); t.innerHTML = `<b>${tieuDe}</b>` + (phu ? `<div class="khung">${phu}</div>` : "");
+  dau.append(t, nutChep(lenh));
+  const p = document.createElement("pre"); p.textContent = lenh;
+  const x = document.createElement("label"); x.className = "da-xong";
+  x.innerHTML = '<input type="checkbox"> Đã tạo xong';
+  d.append(dau, p, x); return d;
+}
+function veLenh() {
+  const L = LENH[loai()], ten = tenDuAn();
+  $("#ten-flow").textContent = "Timelapse " + ten;
+  const a = $("#lenh-anh"); a.innerHTML = "";
+  L.anh.forEach(x => a.append(theLenh(x.ten, `Lưu tên: ${x.tep}_${ten}.png`, x.lenh)));
+  const v = $("#lenh-video"); v.innerHTML = "";
+  L.video.forEach((x, i) => v.append(theLenh(x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Lưu tên: ${i + 1}_${ten}.mp4`, x.lenh)));
+}
+document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = veLenh);
+$("#ten-du-an").oninput = veLenh;
+veLenh();
+
+// ---------- Ô thả tệp ----------
+function oTha(o, input, nhan) {
+  o.onclick = () => input.click();
+  o.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } };
+  o.ondragover = (e) => { e.preventDefault(); o.classList.add("dang-keo"); };
+  o.ondragleave = () => o.classList.remove("dang-keo");
+  o.ondrop = (e) => { e.preventDefault(); o.classList.remove("dang-keo"); if (e.dataTransfer.files[0]) nhan(e.dataTransfer.files[0]); };
+  input.onchange = () => { if (input.files[0]) nhan(input.files[0]); };
+}
+oTha($("#tha-anh-goc"), $("#anh-goc"), (f) => {
+  const img = new Image(); img.src = URL.createObjectURL(f); img.alt = "Ảnh gốc";
+  $("#tha-anh-goc").replaceChildren(img);
+});
+
+const doan = [null, null, null];
+document.querySelectorAll(".o-video .tha-anh").forEach(o => {
+  const i = +o.dataset.doan, input = o.nextElementSibling;
+  oTha(o, input, (f) => {
+    doan[i] = f; o.classList.add("co");
+    o.innerHTML = `Đoạn ${i + 1} ✓<br><small>${f.name} · ${(f.size / 1048576).toFixed(1)} MB</small>`;
+    capNhatNut();
+  });
+});
+function capNhatNut() {
+  const du = doan.every(Boolean);
+  $("#nut-ghep").disabled = !du;
+  $("#trang-thai").textContent = du ? "Sẵn sàng ghép." : `Cần đủ 3 đoạn video (đã có ${doan.filter(Boolean).length}/3).`;
+}
+
+// ---------- Ghép bằng FFmpeg chạy trong trình duyệt ----------
+let ff = null;
+async function moFFmpeg(baoTinh) {
+  if (ff) return ff;
+  baoTinh("Đang tải bộ ghép video (khoảng 30 MB, chỉ lần đầu)…");
+  ff = new FFmpeg();
+  const goc = new URL("./thu-vien/core/", import.meta.url).href;
+  await ff.load({ coreURL: goc + "ffmpeg-core.js", wasmURL: goc + "ffmpeg-core.wasm" });
+  return ff;
+}
+
+function doDai(file) {
+  return new Promise((r) => {
+    const v = document.createElement("video"); v.preload = "metadata";
+    v.onloadedmetadata = () => { r(isFinite(v.duration) ? v.duration : 8); URL.revokeObjectURL(v.src); };
+    v.onerror = () => r(8);
+    v.src = URL.createObjectURL(file);
+  });
+}
+
+let ghiLog = null;
+async function ghep(tep, len1080, baoTinh, baoTienDo) {
+  const f = await moFFmpeg(baoTinh);
+  // Tiến độ: đọc "time=" trong nhật ký FFmpeg, so với tổng độ dài 3 đoạn
+  const tong = (await Promise.all(tep.map(doDai))).reduce((a, b) => a + b, 0) || 24;
+  if (ghiLog) f.off("log", ghiLog);
+  ghiLog = ({ message }) => {
+    const m = /time=(\d+):(\d+):([\d.]+)/.exec(message);
+    if (m) baoTienDo(Math.min(1, (+m[1] * 3600 + +m[2] * 60 + +m[3]) / tong));
+  };
+  f.on("log", ghiLog);
+  for (let i = 0; i < 3; i++) await f.writeFile(`${i + 1}.mp4`, new Uint8Array(await tep[i].arrayBuffer()));
+  const ra = "ra.mp4";
+  let ma;
+  if (!len1080) {
+    baoTinh("Đang ghép nhanh (giữ nguyên chất lượng gốc)…");
+    await f.writeFile("ds.txt", new TextEncoder().encode("file '1.mp4'\nfile '2.mp4'\nfile '3.mp4'\n"));
+    ma = await f.exec(["-f", "concat", "-safe", "0", "-i", "ds.txt", "-c", "copy", "-movflags", "+faststart", ra]);
+  } else {
+    baoTinh("Đang phóng lên 1080×1920 và ghép (vài phút, đừng đóng trang)…");
+    const v = [0, 1, 2].map(i => `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p[v${i}]`).join(";");
+    const chung = ["-i", "1.mp4", "-i", "2.mp4", "-i", "3.mp4"];
+    const duoi = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
+    ma = await f.exec([...chung, "-filter_complex", `${v};[v0][0:a][v1][1:a][v2][2:a]concat=n=3:v=1:a=1[v][a]`, "-map", "[v]", "-map", "[a]", ...duoi, "-c:a", "aac", "-b:a", "192k", ra]);
+    if (ma !== 0) { // video không có tiếng: ghép chỉ hình
+      baoTinh("Video không có tiếng, đang ghép phần hình…"); baoTienDo(0);
+      ma = await f.exec([...chung, "-filter_complex", `${v};[v0][v1][v2]concat=n=3:v=1:a=0[v]`, "-map", "[v]", ...duoi, ra]);
+    }
+  }
+  if (ma !== 0) throw new Error("FFmpeg báo lỗi khi ghép (mã " + ma + ").");
+  const du = await f.readFile(ra);
+  for (const t of ["1.mp4", "2.mp4", "3.mp4", "ds.txt", ra]) { try { await f.deleteFile(t); } catch {} }
+  return new Blob([du.buffer], { type: "video/mp4" });
+}
+window.__ghepTimelapse = ghep; // để kiểm thử
+
+$("#nut-ghep").onclick = async () => {
+  const nut = $("#nut-ghep"), tt = $("#trang-thai"), td = $("#tien-do"), kq = $("#ket-qua");
+  nut.disabled = true; tt.className = ""; kq.innerHTML = ""; td.hidden = false; td.value = 0;
+  const batDau = performance.now();
+  let chu = "";
+  const dongHo = setInterval(() => {
+    const s = Math.round((performance.now() - batDau) / 1000);
+    tt.textContent = `${chu} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` + (td.value > 0 ? ` · ${Math.round(td.value * 100)}%` : "");
+  }, 1000);
+  try {
+    const blob = await ghep(doan, $("#len-1080").checked, (s) => (chu = s, tt.textContent = s), (p) => (td.value = p));
+    clearInterval(dongHo);
+    const url = URL.createObjectURL(blob), ten = `timelapse-${tenDuAn()}_hoan-chinh.mp4`;
+    const giay = Math.round((performance.now() - batDau) / 1000);
+    tt.textContent = `Xong sau ${giay} giây · ${(blob.size / 1048576).toFixed(1)} MB. Xem lại rồi tải về.`;
+    kq.innerHTML = `<video controls playsinline src="${url}"></video><a download="${ten}" href="${url}"><button>Tải video về (${ten})</button></a>`;
+  } catch (e) {
+    clearInterval(dongHo);
+    tt.className = "loi";
+    tt.textContent = "Chưa ghép được: " + (e?.message || e) + " Thử bỏ/chọn lại ô \"Phóng lên 1080\" rồi ghép lại.";
+  } finally { td.hidden = true; capNhatNut(); }
+};
+</script>
+</body>
+</html>
