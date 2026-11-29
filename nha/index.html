@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhà của Nhã Uyên</title>
+<meta name="description" content="Không gian nhỏ nơi đội agent AI của Công xưởng làm việc cùng nhau.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --nen:#f6f3ee; --chu:#1d1b19; --phu:#6b645c; --the:#ffffff; --vien:#e6ded2; --mai:#2f7a5b;
+          --xanh:#2f7a5b; --xanh-nen:#e3f1ea; --vang:#9a6b12; --vang-nen:#f7ecd6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --nen:#151413; --chu:#f3efe9; --phu:#a79f95; --the:#1f1d1b; --vien:#2f2c29; --mai:#6cc39c;
+            --xanh:#6cc39c; --xanh-nen:#1d3329; --vang:#e3b45c; --vang-nen:#3a2f1a; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--nen); color:var(--chu); line-height:1.6; }
+  main { max-width:1040px; margin:0 auto; padding:36px 16px 56px; }
+  header { text-align:center; margin-bottom:32px; }
+  .mai-nha { width:100%; max-width:520px; height:auto; color:var(--mai); }
+  h1 { font-size:clamp(32px,6vw,48px); font-weight:800; line-height:1.15; margin-top:8px; }
+  header p { color:var(--phu); font-size:17px; max-width:560px; margin:10px auto 0; }
+  .phong-khach { background:var(--the); border:2px solid var(--mai); border-radius:22px; padding:22px; display:flex; gap:18px; align-items:center; margin-bottom:22px; }
+  .bieu-tuong { font-size:38px; width:64px; height:64px; display:grid; place-items:center; border-radius:18px; background:var(--xanh-nen); flex:none; }
+  .ten-phong { font-size:13px; color:var(--phu); text-transform:uppercase; letter-spacing:.06em; font-weight:600; }
+  h2 { font-size:20px; font-weight:800; line-height:1.3; }
+  .vai { color:var(--phu); }
+  .luoi { display:grid; gap:16px; grid-template-columns:1fr; }
+  @media (min-width:640px){ .luoi { grid-template-columns:1fr 1fr; } }
+  @media (min-width:960px){ .luoi { grid-template-columns:1fr 1fr 1fr; } }
+  .phong { background:var(--the); border:1px solid var(--vien); border-radius:20px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+  .dau-phong { display:flex; gap:14px; align-items:center; }
+  .dau-phong .bieu-tuong { width:52px; height:52px; font-size:28px; border-radius:14px; }
+  .viec { font-size:15px; border-top:1px dashed var(--vien); padding-top:10px; }
+  .viec b { font-weight:600; }
+  .trang-thai { align-self:flex-start; font-size:13px; font-weight:600; border-radius:99px; padding:3px 12px; }
+  .dang-lam { color:var(--xanh); background:var(--xanh-nen); }
+  .cho-bat { color:var(--vang); background:var(--vang-nen); }
+  .luat { margin-top:32px; background:var(--the); border:1px solid var(--vien); border-radius:20px; padding:22px; }
+  .luat h2 { margin-bottom:10px; }
+  .luat ul { padding-left:20px; color:var(--phu); }
+  footer { margin-top:36px; text-align:center; color:var(--phu); font-size:14px; }
+  footer a { color:var(--mai); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="mai-nha" viewBox="0 0 520 150" role="img" aria-label="Hình ngôi nhà nhỏ">
+      <path d="M40 80 L260 14 L480 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="80" y="78" width="360" height="66" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+      <rect x="236" y="98" width="48" height="46" rx="6" fill="currentColor" opacity=".85"/>
+      <rect x="110" y="96" width="44" height="30" rx="5" fill="currentColor" opacity=".3"/>
+      <rect x="170" y="96" width="44" height="30" rx="5" fill="currentColor" opacity=".3"/>
+      <rect x="306" y="96" width="44" height="30" rx="5" fill="currentColor" opacity=".3"/>
+      <rect x="366" y="96" width="44" height="30" rx="5" fill="currentColor" opacity=".3"/>
+    </svg>
+    <h1>Nhà của Nhã Uyên</h1>
+    <p>Một căn nhà nhỏ, nơi đội agent AI của Công xưởng cùng làm việc. Mỗi phòng là một bạn agent với đúng một việc.</p>
+  </header>
+
+  <section class="phong-khach">
+    <div class="bieu-tuong">🏡</div>
+    <div>
+      <div class="ten-phong">Phòng khách · điều phối</div>
+      <h2>Nhã Uyên – Agent Tổng</h2>
+      <p class="vai">Nhận việc từ anh Cường, chia cho từng phòng, kiểm tra chất lượng rồi mới trình anh duyệt.</p>
+    </div>
+  </section>
+
+  <section class="luoi">
+    <article class="phong">
+      <div class="dau-phong"><div class="bieu-tuong">🎨</div>
+        <div><div class="ten-phong">Phòng ảnh</div><h2>Ảnh Phương Mai</h2></div></div>
+      <p class="vai">Hình ảnh bán hàng: sửa ảnh, chèn chữ thương hiệu, poster.</p>
+      <p class="viec"><b>Việc gần nhất:</b> album 10 ảnh nhân vật Nhật Vy.</p>
+      <span class="trang-thai dang-lam">● Đang làm</span>
+    </article>
+
+    <article class="phong">
+      <div class="dau-phong"><div class="bieu-tuong">🎬</div>
+        <div><div class="ten-phong">Phòng dựng phim</div><h2>Dựng Video Phương Linh</h2></div></div>
+      <p class="vai">Dựng video ngắn 9:16 theo yêu cầu.</p>
+      <p class="viec"><b>Việc gần nhất:</b> video giới thiệu Nhật Vy.</p>
+      <span class="trang-thai cho-bat">○ Chờ bật chính thức</span>
+    </article>
+
+    <article class="phong">
+      <div class="dau-phong"><div class="bieu-tuong">📱</div>
+        <div><div class="ten-phong">Phòng Reel</div><h2>Reel Phương Thảo</h2></div></div>
+      <p class="vai">Dựng Reel Facebook chủ đề Kiến thức AI.</p>
+      <p class="viec"><b>Việc gần nhất:</b> đang học mẫu kênh, chưa nhận việc.</p>
+      <span class="trang-thai cho-bat">○ Chờ bật chính thức</span>
+    </article>
+
+    <article class="phong">
+      <div class="dau-phong"><div class="bieu-tuong">🔎</div>
+        <div><div class="ten-phong">Phòng nghiên cứu</div><h2>Nghiên Cứu Phương Hà</h2></div></div>
+      <p class="vai">Tìm trend, ý tưởng video Kiến thức AI. Chỉ xem, không tương tác.</p>
+      <p class="viec"><b>Việc gần nhất:</b> sẵn sàng nhận đề bài.</p>
+      <span class="trang-thai dang-lam">● Đang làm</span>
+    </article>
+
+    <article class="phong">
+      <div class="dau-phong"><div class="bieu-tuong">💬</div>
+        <div><div class="ten-phong">Phòng chăm sóc</div><h2>Chăm Sóc Phương Lan</h2></div></div>
+      <p class="vai">Soạn nháp trả lời bình luận, nhắc đúng chi tiết người hỏi.</p>
+      <p class="viec"><b>Việc gần nhất:</b> chờ bài đăng đầu tiên.</p>
+      <span class="trang-thai dang-lam">● Đang làm</span>
+    </article>
+  </section>
+
+  <section class="luat">
+    <h2>Nội quy của nhà</h2>
+    <ul>
+      <li>Mỗi phòng chỉ làm đúng một việc của mình.</li>
+      <li>Việc gì chạm tới khách (đăng bài, trả lời, gửi tin) đều chờ anh Cường duyệt.</li>
+      <li>Làm xong phải qua bước kiểm tra chất lượng rồi mới trình.</li>
+      <li>Học được điều gì mới thì ghi vào bộ nhớ của phòng.</li>
+    </ul>
+  </section>
+
+  <footer>Bài tập “không gian đội agent” · Công xưởng AI · <a href="/">Gặp Nhật Vy</a></footer>
+</main>
+</body>
+</html>
