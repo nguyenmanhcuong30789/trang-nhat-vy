@@ -1,0 +1,13 @@
+{
+  "name": "Xưởng timelapse",
+  "short_name": "Timelapse",
+  "start_url": "/xuong/",
+  "scope": "/xuong/",
+  "display": "standalone",
+  "background_color": "#0d1220",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    { "src": "/xuong/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/xuong/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
