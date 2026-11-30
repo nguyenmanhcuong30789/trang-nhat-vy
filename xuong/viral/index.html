@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xưởng video viral</title>
+<meta name="description" content="Gửi ý tưởng và tư liệu thật, nhận về video dọc viral có phụ đề karaoke.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1E3A8A">
+<link rel="manifest" href="/xuong/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/xuong/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --nen:#f4f6fb; --the:#fff; --chu:#0f172a; --phu:#5b6478; --vien:#dfe4ee; --chinh:#1E3A8A; --nhan:#FACC15; --chinh-nhat:#e6ecfa; --tren-chinh:#fff; --tot:#16A34A; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --nen:#0d1220; --the:#151c2e; --chu:#eef2fb; --phu:#9aa6c0; --vien:#26304a; --chinh:#8fb0ff; --chinh-nhat:#1c2747; --tren-chinh:#0d1220; --tot:#4ade80; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--nen); color:var(--chu); line-height:1.55; }
+  main { max-width:520px; margin:0 auto; padding:calc(20px + env(safe-area-inset-top)) 16px 48px; }
+  .ve { color:var(--phu); font-size:14px; text-decoration:none; }
+  h1 { font-size:30px; font-weight:800; line-height:1.15; margin-top:8px; }
+  h1 span { background:linear-gradient(transparent 60%, var(--nhan) 60%); }
+  .mo-ta { color:var(--phu); margin-top:6px; }
+  h2 { font-size:17px; font-weight:800; margin-top:26px; display:flex; gap:10px; align-items:center; }
+  .so { flex:none; width:28px; height:28px; border-radius:50%; background:var(--chinh); color:var(--tren-chinh); display:grid; place-items:center; font-size:14px; }
+  .the { background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:16px; margin-top:10px; }
+  label { display:block; font-weight:600; font-size:14px; margin:12px 0 6px; }
+  label:first-child { margin-top:0; }
+  input[type=text], input[type=url], textarea, select { width:100%; padding:11px 12px; border:1px solid var(--vien); border-radius:12px; background:var(--nen); color:var(--chu); font:inherit; font-size:16px; }
+  textarea { min-height:110px; resize:vertical; }
+  .chon { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .chon label { margin:0; font-weight:400; border:1px solid var(--vien); border-radius:12px; padding:10px; cursor:pointer; font-size:14px; }
+  .chon label:has(input:checked) { border-color:var(--chinh); background:var(--chinh-nhat); font-weight:600; }
+  .chon input { margin-right:6px; }
+  .chon small { display:block; color:var(--phu); font-weight:400; font-size:12px; margin-top:2px; }
+  .nut { display:flex; gap:14px; align-items:center; text-decoration:none; color:inherit; background:var(--the); border:1px solid var(--vien); border-radius:16px; padding:14px 16px; margin-top:10px; cursor:pointer; font:inherit; width:100%; text-align:left; }
+  .nut:active { transform:scale(.98); }
+  .bieu { flex:none; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:var(--chinh-nhat); }
+  .nut b { font-size:16px; display:block; }
+  .nut small { color:var(--phu); font-size:13px; }
+  .nut.chinh { background:var(--chinh); border-color:var(--chinh); color:var(--tren-chinh); }
+  .nut.chinh small { color:inherit; opacity:.85; }
+  .nut.chinh .bieu { background:rgba(255,255,255,.18); }
+  .ghi-chu { color:var(--phu); font-size:13px; margin-top:8px; }
+  .canh-bao { border-left:4px solid var(--nhan); background:var(--chinh-nhat); padding:10px 12px; border-radius:10px; font-size:14px; margin-top:10px; }
+  pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:var(--nen); border:1px dashed var(--vien); border-radius:12px; padding:12px; margin-top:10px; max-height:260px; overflow:auto; }
+  #bao { color:var(--tot); font-weight:600; font-size:14px; margin-top:8px; min-height:1.5em; }
+  ul { padding-left:20px; }
+  li { margin:5px 0; }
+  footer { margin-top:28px; text-align:center; color:var(--phu); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="ve" href="/xuong/">← Xưởng</a>
+  <h1>Xưởng <span>video viral</span></h1>
+  <p class="mo-ta">Gửi ý tưởng + ảnh, video thật. Nhã Uyên làm video dọc 1080×1920 có giọng đọc và phụ đề karaoke, gửi bản xem trước để anh duyệt rồi mới xuất.</p>
+
+  <h2><span class="so">1</span> Điền yêu cầu</h2>
+  <div class="the">
+    <label for="ten">Tên dự án (ngắn, ví dụ: biet-thu-trang)</label>
+    <input type="text" id="ten" autocomplete="off" placeholder="ten-du-an">
+
+    <label>Dạng video</label>
+    <div class="chon" id="dang">
+      <label><input type="radio" name="dang" value="Giới thiệu" checked>Giới thiệu<small>sản phẩm, công trình, dịch vụ</small></label>
+      <label><input type="radio" name="dang" value="Review">Review<small>ưu, nhược, dành cho ai</small></label>
+      <label><input type="radio" name="dang" value="Tin tức">Tin tức<small>chuyện mới, có nguồn</small></label>
+      <label><input type="radio" name="dang" value="TVC từ ảnh">TVC từ ảnh<small>4–10 giây, không thoại</small></label>
+    </div>
+
+    <label>Độ dài</label>
+    <div class="chon" id="dai">
+      <label><input type="radio" name="dai" value="15–30 giây">15–30 giây</label>
+      <label><input type="radio" name="dai" value="45 giây" checked>45 giây</label>
+      <label><input type="radio" name="dai" value="60 giây">60 giây</label>
+      <label><input type="radio" name="dai" value="90 giây">90 giây</label>
+    </div>
+
+    <label for="y">Ý tưởng / nội dung chính</label>
+    <textarea id="y" placeholder="Ví dụ: Giới thiệu căn biệt thự trắng anh vừa làm video timelapse, nhấn mạnh làm bằng AI trong 10 phút, dành cho dân nội thất, môi giới."></textarea>
+
+    <label for="link">Link nguồn (nếu có: bài báo, trang sản phẩm, video gốc)</label>
+    <input type="url" id="link" placeholder="https://…" inputmode="url">
+
+    <label for="kenh">Đăng ở đâu</label>
+    <select id="kenh">
+      <option>TikTok @cuongaikhongkho</option>
+      <option>Facebook Reels</option>
+      <option>YouTube Shorts</option>
+      <option>Làm cho khách</option>
+    </select>
+
+    <label for="ghi">Ghi chú thêm (giọng đọc, lời kêu gọi cuối video…)</label>
+    <input type="text" id="ghi" autocomplete="off" placeholder="Ví dụ: cuối video mời bình luận TẶNG TÔI">
+  </div>
+
+  <h2><span class="so">2</span> Gửi ảnh, video thật</h2>
+  <a class="nut" id="nut-gui" href="https://drive.google.com/drive/folders/1WrKnZ6sQfIR6SIMbpJe8WvszPLCpub3L" target="_blank" rel="noopener">
+    <div class="bieu">📁</div>
+    <div><b>Mở thư mục nhận tư liệu</b><small>Bấm + → Tải lên. Tên tệp bắt đầu bằng tên dự án, ví dụ <span id="vd-ten">ten-du-an</span>_01.jpg</small></div>
+  </a>
+  <div class="canh-bao">Video viral cần <b>ít nhất 70% hình là ảnh, video thật</b> (anh quay, ảnh công trình, ảnh sản phẩm). Thiếu tư liệu thật thì em báo lại, <b>không lấy ảnh AI giả làm ảnh thật</b>.</div>
+
+  <h2><span class="so">3</span> Gửi yêu cầu cho Nhã Uyên</h2>
+  <button class="nut chinh" id="nut-chep" type="button">
+    <div class="bieu">📋</div>
+    <div><b>Chép yêu cầu</b><small>Rồi mở app Claude, dán vào khung chat và gửi</small></div>
+  </button>
+  <div id="bao"></div>
+  <pre id="xem"></pre>
+  <p class="ghi-chu">Yêu cầu chỉ lưu trên điện thoại của anh (để lần sau mở lại còn nguyên), không gửi đi đâu khác.</p>
+
+  <h2><span class="so">4</span> Xem trước, duyệt, nhận video</h2>
+  <a class="nut" href="https://drive.google.com/drive/folders/1cM4WfV9Rq8ocMONXhRC6OOgS3u9sLkPI" target="_blank" rel="noopener">
+    <div class="bieu">🎬</div>
+    <div><b>Bản xem trước &amp; video đã xong</b><small>Ảnh xem trước <b style="display:inline;font-size:inherit">…_xem-truoc.jpg</b> → anh nhắn "xuất" → video <b style="display:inline;font-size:inherit">…_hoan-chinh.mp4</b></small></div>
+  </a>
+
+  <h2>Cách em làm</h2>
+  <div class="the">
+    <ul>
+      <li>Đọc yêu cầu + tư liệu, tìm thêm nguồn chính thức nếu cần, viết kịch bản (câu mở trong 2 giây đầu).</li>
+      <li>Dựng video 9:16, giọng đọc tiếng Việt, phụ đề karaoke chạy theo từng chữ, nhạc nhẹ dưới giọng.</li>
+      <li>Gửi <b>bản xem trước</b> vào thư mục ở bước 4. Anh nhắn <b>"xuất"</b> thì em mới làm file MP4.</li>
+      <li>Không bịa số liệu, trích dẫn, đánh giá. Video có phần AI tạo thì nhớ bật nhãn "Nội dung do AI tạo" khi đăng.</li>
+      <li>Máy văn phòng phải đang bật. Video 45 giây thường mất khoảng 30–60 phút.</li>
+    </ul>
+  </div>
+
+  <footer>Công xưởng AI · Nhã Uyên · dùng riêng cho anh Cường</footer>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const KHOA = "xuong-viral-v1";
+const truong = ["ten", "y", "link", "kenh", "ghi"];
+const giaTri = (n) => (document.querySelector(`input[name=${n}]:checked`) || {}).value || "";
+const tenGon = () => ($("#ten").value.trim() || "ten-du-an").toLowerCase().normalize("NFD")
+  .replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "ten-du-an";
+
+function docNho() { try { return JSON.parse(localStorage.getItem(KHOA)) || {}; } catch { return {}; } }
+function luu() {
+  const o = { dang: giaTri("dang"), dai: giaTri("dai") };
+  truong.forEach(t => o[t] = $("#" + t).value);
+  try { localStorage.setItem(KHOA, JSON.stringify(o)); } catch {}
+}
+function khoiPhuc() {
+  const o = docNho();
+  truong.forEach(t => { if (o[t] != null) $("#" + t).value = o[t]; });
+  ["dang", "dai"].forEach(n => { const r = o[n] && document.querySelector(`input[name=${n}][value="${o[n]}"]`); if (r) r.checked = true; });
+}
+function yeuCau() {
+  const ten = tenGon();
+  return [
+    "VIDEO VIRAL – chạy đi",
+    `Tên dự án: ${ten}`,
+    `Dạng: ${giaTri("dang")} · Độ dài: ${giaTri("dai")} · Đăng: ${$("#kenh").value}`,
+    `Nội dung: ${$("#y").value.trim() || "(chưa ghi)"}`,
+    `Link nguồn: ${$("#link").value.trim() || "(không có)"}`,
+    `Ghi chú: ${$("#ghi").value.trim() || "(không có)"}`,
+    `Tư liệu: thư mục anh-dau-vao/video-viral, tệp bắt đầu bằng "${ten}_"`,
+    "Làm theo skill tao-video-viral, gửi bản xem trước vào ket-qua/video-viral, chờ anh nhắn \"xuất\"."
+  ].join("\n");
+}
+function cap() {
+  $("#xem").textContent = yeuCau();
+  $("#vd-ten").textContent = tenGon();
+  luu();
+}
+document.querySelectorAll("input, textarea, select").forEach(e => e.addEventListener("input", cap));
+$("#nut-chep").onclick = async () => {
+  const t = yeuCau();
+  try { await navigator.clipboard.writeText(t); }
+  catch { const a = document.createElement("textarea"); a.value = t; document.body.append(a); a.select(); document.execCommand("copy"); a.remove(); }
+  $("#bao").textContent = "Đã chép ✓ Mở app Claude, dán vào khung chat rồi gửi.";
+  setTimeout(() => ($("#bao").textContent = ""), 6000);
+};
+khoiPhuc(); cap();
+</script>
+</body>
+</html>
