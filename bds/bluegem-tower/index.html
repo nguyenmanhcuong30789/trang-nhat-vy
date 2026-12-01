@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlueGem Tower Pháp Vân – Web mẫu</title>
+<meta name="description" content="Web mẫu giới thiệu dự án BlueGem Tower (Pháp Vân – Tứ Hiệp, Hà Nội). Thông tin tham khảo, không phải trang chính thức của chủ đầu tư.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2545; --blue:#1E3A8A; --gem:#2F80ED; --gold:#FACC15;
+  --ink:#1B2430; --muted:#5B6675; --line:#E3E8EF; --bg:#F6F8FB; --card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.notice{background:var(--gold);color:var(--navy);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+/* placeholder ảnh */
+.ph{position:relative;border-radius:16px;overflow:hidden;background:
+  repeating-linear-gradient(135deg,#d9e1ec 0 14px,#e6ecf4 14px 28px);
+  display:flex;align-items:center;justify-content:center;text-align:center;color:#5b6b80;font-size:13px;font-weight:600;padding:12px}
+.ph::before{content:"🖼";font-size:28px;display:block;margin-bottom:6px}
+.ph span{display:block}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--blue) 60%,var(--gem) 130%);color:#fff;padding:40px 0 48px}
+.hero .grid{display:grid;gap:28px;align-items:center}
+.tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.1;font-weight:800;letter-spacing:-.5px}
+.hero h1 b{color:var(--gold)}
+.hero p.lead{margin:14px 0 22px;font-size:17px;opacity:.92;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.hero .ph{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,rgba(255,255,255,.10) 0 14px,rgba(255,255,255,.04) 14px 28px);color:rgba(255,255,255,.8);border:1px dashed rgba(255,255,255,.35)}
+.shot{margin:0}
+.shot img{width:100%;height:auto;border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.25);background:#fff}
+.shot figcaption{font-size:12px;opacity:.75;margin-top:6px}
+section .shot figcaption{color:var(--muted)}
+.unit-img{width:100%;height:auto;border-radius:10px;margin-bottom:10px;background:#fff;border:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:26px}
+.fact{background:rgba(255,255,255,.1);border-radius:12px;padding:12px}
+.fact b{display:block;font-size:20px;color:var(--gold)}
+.fact small{opacity:.85;font-size:13px}
+/* sections */
+section{padding:48px 0}
+h2{font-size:clamp(24px,5vw,34px);color:var(--navy);font-weight:800;margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+table.info{width:100%;border-collapse:collapse}
+table.info td{padding:12px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+table.info td:first-child{color:var(--muted);width:40%}
+.pending{color:#9a6b00;background:#FFF7D6;border-radius:6px;padding:1px 6px;font-size:13px;font-weight:600}
+.src{font-size:12px;color:var(--muted);margin-top:12px}
+.map{border:0;width:100%;height:320px;border-radius:16px}
+.grid2{display:grid;gap:16px}
+.amen{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.amen .ph{aspect-ratio:4/3}
+.amen-name{font-weight:600;margin-top:6px;font-size:15px}
+.units{display:grid;gap:12px}
+.unit{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.unit h3{font-size:18px;color:var(--navy)}
+.unit p{color:var(--muted);font-size:14px}
+.price{background:var(--navy);color:#fff}
+.price h2{color:#fff}
+.price .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff}
+.price .sub{color:rgba(255,255,255,.8)}
+/* broker */
+.broker{display:flex;gap:16px;align-items:center}
+.avatar{width:84px;height:84px;border-radius:50%;flex:none;background:repeating-linear-gradient(135deg,#d9e1ec 0 10px,#e6ecf4 10px 20px);display:flex;align-items:center;justify-content:center;font-size:12px;color:#5b6b80;text-align:center}
+.broker h3{font-size:20px;color:var(--navy)}
+.broker p{color:var(--muted);font-size:14px}
+footer{background:#081a33;color:rgba(255,255,255,.7);font-size:13px;padding:28px 0 96px}
+footer p+p{margin-top:8px}
+/* thanh liên hệ dính đáy trên điện thoại */
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:10px 12px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:10}
+.sticky a{flex:1;justify-content:center}
+.btn-zalo{background:var(--gem);color:#fff}
+.btn-call{background:var(--gold);color:var(--navy)}
+@media(min-width:760px){
+  .hero .grid{grid-template-columns:1.1fr .9fr}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .grid2{grid-template-columns:1fr 1fr}
+  .amen{grid-template-columns:repeat(3,1fr)}
+  .units{grid-template-columns:repeat(3,1fr)}
+  .unit{flex-direction:column;align-items:flex-start}
+  .sticky{display:none}
+  footer{padding-bottom:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="notice">WEB MẪU · Thông tin tham khảo, không phải trang chính thức của chủ đầu tư</div>
+
+<header class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="tag">📍 Pháp Vân – Tứ Hiệp, Hà Nội</span>
+      <h1>BlueGem Tower<br><b>Sống xanh cửa ngõ phía Nam</b></h1>
+      <p class="lead">Căn hộ cạnh Quốc lộ 1A và đường Pháp Vân – Cầu Giẽ, đi vào trung tâm thuận tiện. Nhận bảng giá và chính sách mới nhất từ môi giới.</p>
+      <div class="btns">
+        <a class="btn btn-gold" href="#lien-he">Nhận bảng giá</a>
+        <a class="btn btn-ghost" href="#tong-quan">Xem dự án</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>~8.369 m²</b><small>Diện tích khu đất</small></div>
+        <div class="fact"><b>29 tầng</b><small>Chiều cao tháp</small></div>
+        <div class="fact"><b>2 hầm</b><small>Để xe</small></div>
+        <div class="fact"><b>2025</b><small>Cất nóc (31/03)</small></div>
+      </div>
+    </div>
+    <figure class="shot"><img src="anh/phoi-canh.jpg" alt="Phối cảnh BlueGem Tower" width="800" height="506"><figcaption>Phối cảnh dự án (ảnh minh hoạ)</figcaption></figure>
+  </div>
+</header>
+
+<section id="tong-quan">
+  <div class="wrap">
+    <h2>Tổng quan dự án</h2>
+    <p class="sub">Một số mục đang chờ tài liệu chính thức từ chủ đầu tư hoặc môi giới.</p>
+    <div class="card">
+      <table class="info">
+        <tr><td>Tên dự án</td><td><b>BlueGem Tower</b></td></tr>
+        <tr><td>Chủ đầu tư</td><td>Công ty TNHH Nam Đại Phong <span class="pending">cần xác nhận</span></td></tr>
+        <tr><td>Vị trí</td><td>Khu vực Pháp Vân – Tứ Hiệp (Thanh Trì cũ), Hà Nội <span class="pending">cần địa chỉ chính xác</span></td></tr>
+        <tr><td>Diện tích khu đất</td><td>Khoảng 8.369 m²</td></tr>
+        <tr><td>Quy mô</td><td>Tháp đôi 29 tầng (theo phối cảnh), 2 tầng hầm <span class="pending">số căn chờ tài liệu</span></td></tr>
+        <tr><td>Loại sản phẩm</td><td>Căn hộ chung cư</td></tr>
+        <tr><td>Tiến độ</td><td>Cất nóc ngày 31/03/2025 <span class="pending">bàn giao: chờ tài liệu</span></td></tr>
+        <tr><td>Pháp lý</td><td><span class="pending">Chờ tài liệu chính thức</span></td></tr>
+      </table>
+      <p class="src">Nguồn tham khảo công khai: cafeland.vn, thuvienphapluat.vn, doanhnhan.baophapluat.vn (các nguồn chưa thống nhất hoàn toàn). Thông tin cuối cùng theo hồ sơ chủ đầu tư.</p>
+    </div>
+  </div>
+</section>
+
+<section id="vi-tri" style="background:#fff">
+  <div class="wrap grid2">
+    <div>
+      <h2>Vị trí kết nối</h2>
+      <p class="sub">Cửa ngõ phía Nam Hà Nội, sát trục Quốc lộ 1A.</p>
+      <div class="card">
+        <table class="info">
+          <tr><td>Quốc lộ 1A</td><td>Liền kề</td></tr>
+          <tr><td>Cao tốc Pháp Vân – Cầu Giẽ</td><td>Gần <span class="pending">cần số phút</span></td></tr>
+          <tr><td>Vành đai 3</td><td><span class="pending">cần số phút</span></td></tr>
+          <tr><td>Trường học, chợ, bệnh viện</td><td><span class="pending">chờ tài liệu</span></td></tr>
+        </table>
+      </div>
+    </div>
+    <iframe class="map" loading="lazy" title="Bản đồ khu vực BlueGem Tower"
+      src="https://maps.google.com/maps?q=BlueGem%20Tower%20Ph%C3%A1p%20V%C3%A2n%20H%C3%A0%20N%E1%BB%99i&z=15&output=embed"></iframe>
+  </div>
+</section>
+
+<section id="tien-ich">
+  <div class="wrap">
+    <h2>Tiện ích</h2>
+    <p class="sub">Tiện ích được nhắc trong các nguồn công khai. Ảnh thật sẽ thay khi có tài liệu.</p>
+    <div class="amen">
+      <div><img class="unit-img" style="aspect-ratio:4/3;object-fit:cover;margin:0" src="anh/be-boi.jpg" alt="Bể bơi BlueGem Tower" loading="lazy"><p class="amen-name">🏊 Bể bơi</p></div>
+      <div><div class="ph"><span>Ảnh phòng gym</span></div><p class="amen-name">💪 Phòng gym</p></div>
+      <div><div class="ph"><span>Ảnh siêu thị</span></div><p class="amen-name">🛒 Siêu thị</p></div>
+      <div><div class="ph"><span>Ảnh nhà trẻ</span></div><p class="amen-name">🧸 Nhà trẻ</p></div>
+      <div><div class="ph"><span>Ảnh khu thương mại</span></div><p class="amen-name">🏬 Thương mại dịch vụ</p></div>
+      <div><div class="ph"><span>Ảnh hầm để xe</span></div><p class="amen-name">🚗 2 tầng hầm</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mat-bang" style="background:#fff">
+  <div class="wrap">
+    <h2>Loại căn hộ</h2>
+    <p class="sub">Từ căn 2 đến 4 phòng ngủ. Diện tích từng mã căn theo bảng hàng chính thức.</p>
+    <figure class="shot" style="margin-bottom:16px"><img src="anh/mat-bang-tang.jpg" alt="Mặt bằng tầng điển hình BlueGem Tower" loading="lazy" width="1000" height="707"><figcaption>Mặt bằng tầng điển hình (ảnh minh hoạ)</figcaption></figure>
+    <div class="units">
+      <div class="card"><img class="unit-img" src="anh/can-2pn.jpg" alt="Mặt bằng căn 2 phòng ngủ" loading="lazy"><h3 style="color:var(--navy)">Căn 2 phòng ngủ</h3><p class="sub" style="margin:4px 0 12px">Diện tích: <span class="pending">theo bảng hàng</span></p><a class="btn btn-gold" href="#lien-he">Nhận mặt bằng</a></div>
+      <div class="card"><img class="unit-img" src="anh/can-3pn.jpg" alt="Mặt bằng căn 3 phòng ngủ" loading="lazy"><h3 style="color:var(--navy)">Căn 3 phòng ngủ</h3><p class="sub" style="margin:4px 0 12px">Diện tích: <span class="pending">theo bảng hàng</span></p><a class="btn btn-gold" href="#lien-he">Nhận mặt bằng</a></div>
+      <div class="card"><img class="unit-img" src="anh/can-4pn.jpg" alt="Mặt bằng căn 4 phòng ngủ" loading="lazy"><h3 style="color:var(--navy)">Căn 4 phòng ngủ</h3><p class="sub" style="margin:4px 0 12px">Diện tích: <span class="pending">theo bảng hàng</span></p><a class="btn btn-gold" href="#lien-he">Nhận mặt bằng</a></div>
+    </div>
+    <h2 style="margin-top:36px">Tiến độ thi công</h2>
+    <p class="sub">Dự án đã cất nóc ngày 31/03/2025.</p>
+    <figure class="shot"><img src="anh/tien-do.jpg" alt="Tiến độ thi công BlueGem Tower" loading="lazy" width="800" height="599"><figcaption>Ảnh công trường (ảnh minh hoạ, chưa rõ ngày chụp)</figcaption></figure>
+  </div>
+</section>
+
+<section class="price" id="gia">
+  <div class="wrap">
+    <h2>Giá & chính sách bán hàng</h2>
+    <p class="sub">Giá thay đổi theo từng đợt. Liên hệ môi giới để nhận bảng giá chính thức mới nhất.</p>
+    <div class="card">
+      <p>📄 Bảng giá, tiến độ thanh toán, hỗ trợ vay: <b>chờ tài liệu chính thức</b>.</p>
+      <p style="margin-top:8px">Trang này không đưa ra cam kết về lợi nhuận hay tăng giá.</p>
+      <div class="btns" style="margin-top:16px"><a class="btn btn-gold" href="#lien-he">Nhận bảng giá qua Zalo</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="lien-he">
+  <div class="wrap">
+    <h2>Môi giới phụ trách</h2>
+    <p class="sub">Gọi hoặc nhắn Zalo để được tư vấn và đi xem dự án.</p>
+    <div class="card broker">
+      <div class="avatar">Ảnh<br>môi giới</div>
+      <div>
+        <h3>[Tên môi giới]</h3>
+        <p>Chuyên viên tư vấn BlueGem Tower</p>
+        <p style="margin-top:4px"><b>09xx xxx xxx</b> (số mẫu)</p>
+        <div class="btns" style="margin-top:12px">
+          <a class="btn btn-zalo" href="#lien-he" title="Gắn link Zalo của môi giới">💬 Nhắn Zalo</a>
+          <a class="btn btn-call" href="#lien-he" title="Gắn số điện thoại của môi giới">📞 Gọi ngay</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Web mẫu</b> do dịch vụ "Web dự án trong 24 giờ" thực hiện để minh hoạ. Không phải trang chính thức của chủ đầu tư BlueGem Tower.</p>
+    <p>Hình ảnh phối cảnh, mặt bằng, tiện ích thuộc bản quyền chủ đầu tư / đơn vị phát triển dự án, dùng minh hoạ.</p>
+    <p>Thông tin mang tính tham khảo từ nguồn công khai; giá, pháp lý và tiến độ theo hồ sơ chính thức của chủ đầu tư. Trang không thu thập dữ liệu người xem.</p>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn btn-zalo" href="#lien-he">💬 Zalo</a>
+  <a class="btn btn-call" href="#lien-he">📞 Gọi</a>
+</div>
+
+</body>
+</html>
