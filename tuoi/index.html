@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tuổi mua nhà</title>
+<meta name="description" content="Quà tặng miễn phí từ Cường AI: nhập năm sinh, xem cung mệnh, hướng nhà hợp và năm nào nên mua nhà (Kim Lâu, Hoang Ốc, Tam Tai). Tham khảo theo phong thuỷ phổ thông.">
+<meta property="og:title" content="🏡 Tuổi bạn mua nhà hướng nào, năm nào? – quà tặng từ Cường AI">
+<meta property="og:description" content="Nhập năm sinh → ra hướng nhà hợp và 6 năm tới năm nào thuận mua nhà. Miễn phí, không cần đăng nhập.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --nen:#f4f6fb; --the:#ffffff; --chu:#0f172a; --phu:#5b6478; --vien:#dfe4ee;
+          --chinh:#1E3A8A; --chinh-nhat:#e6ecfa; --nhan:#FACC15; --tot:#15803d; --tot-nen:#dcfce7;
+          --xau:#b91c1c; --xau-nen:#fee2e2; --vua:#a16207; --vua-nen:#fef9c3; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --nen:#0d1220; --the:#151c2e; --chu:#eef2fb; --phu:#9aa6c0; --vien:#26304a;
+            --chinh:#8fb0ff; --chinh-nhat:#1c2747; --tot:#4ade80; --tot-nen:#12301f;
+            --xau:#f87171; --xau-nen:#3a1717; --vua:#facc15; --vua-nen:#3a3112; }
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"Be Vietnam Pro",system-ui,sans-serif; background:var(--nen); color:var(--chu); line-height:1.55; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 60px; }
+
+  .qua { background:#1E3A8A; color:#fff; border-radius:22px; padding:24px 20px; }
+  .qua .tem { display:inline-block; background:var(--nhan); color:#1E3A8A; font-weight:800; font-size:13px; border-radius:999px; padding:4px 12px; }
+  .qua h1 { font-size:clamp(26px,6vw,38px); font-weight:800; line-height:1.15; margin-top:12px; }
+  .qua h1 span { color:var(--nhan); }
+  .qua p { margin-top:10px; opacity:.92; }
+
+  .the { background:var(--the); border:1px solid var(--vien); border-radius:18px; padding:20px; margin-top:16px; }
+  .the h2 { font-size:19px; font-weight:800; }
+  .the .phu { color:var(--phu); font-size:14px; margin-top:4px; }
+
+  form { display:grid; gap:14px; margin-top:14px; }
+  label { font-weight:600; font-size:15px; display:block; margin-bottom:6px; }
+  input[type=number] { width:100%; font:inherit; font-size:20px; padding:12px 14px; border:2px solid var(--vien); border-radius:12px; background:var(--nen); color:var(--chu); }
+  input[type=number]:focus { outline:none; border-color:var(--chinh); }
+  .chon { display:flex; gap:10px; }
+  .chon label { flex:1; margin:0; }
+  .chon input { position:absolute; opacity:0; }
+  .chon span { display:block; text-align:center; padding:12px; border:2px solid var(--vien); border-radius:12px; cursor:pointer; font-weight:600; }
+  .chon input:checked + span { border-color:var(--chinh); background:var(--chinh-nhat); color:var(--chinh); }
+  .chon input:focus-visible + span { outline:2px solid var(--chinh); outline-offset:2px; }
+  .meo { font-size:13px; color:var(--phu); }
+  button { font:inherit; font-size:18px; font-weight:800; padding:14px; border:0; border-radius:14px; background:var(--nhan); color:#1E3A8A; cursor:pointer; }
+  button:hover { filter:brightness(.95); }
+  .loi { color:var(--xau); font-weight:600; }
+
+  .tom { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .o { flex:1 1 150px; background:var(--chinh-nhat); border-radius:14px; padding:12px 14px; }
+  .o small { display:block; color:var(--phu); font-size:13px; }
+  .o b { font-size:20px; color:var(--chinh); }
+
+  .huong { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:12px; }
+  .h { border-radius:14px; padding:12px 14px; }
+  .h.tot { background:var(--tot-nen); }
+  .h.xau { background:var(--xau-nen); }
+  .h small { display:block; font-size:13px; color:var(--phu); }
+  .h b { font-size:18px; }
+  .h.tot b { color:var(--tot); }
+  .h.xau b { color:var(--xau); }
+  .h i { display:block; font-style:normal; font-size:13px; margin-top:2px; }
+  h3 { font-size:16px; margin-top:16px; }
+
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:15px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--vien); vertical-align:top; }
+  th { font-size:13px; color:var(--phu); font-weight:600; }
+  .nhan-tot, .nhan-xau, .nhan-vua { display:inline-block; font-weight:800; font-size:13px; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+  .nhan-tot { background:var(--tot-nen); color:var(--tot); }
+  .nhan-xau { background:var(--xau-nen); color:var(--xau); }
+  .nhan-vua { background:var(--vua-nen); color:var(--vua); }
+  td .ly-do { display:block; font-size:13px; color:var(--phu); margin-top:2px; }
+
+  .chu-y { font-size:13px; color:var(--phu); margin-top:16px; }
+  .cuoi { text-align:center; margin-top:24px; font-size:14px; color:var(--phu); }
+  .cuoi b { color:var(--chu); }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <section class="qua">
+    <span class="tem">🎁 Quà tặng miễn phí</span>
+    <h1>Tuổi bạn mua nhà <span>hướng nào, năm nào</span>?</h1>
+    <p>Nhập năm sinh, xem ngay cung mệnh, 4 hướng nhà hợp và 6 năm tới năm nào thuận để mua nhà.</p>
+  </section>
+
+  <section class="the">
+    <h2>Thông tin người đứng tên mua nhà</h2>
+    <p class="phu">Thường xem theo tuổi người chủ gia đình.</p>
+    <form id="form" novalidate>
+      <div>
+        <label for="nam">Năm sinh (âm lịch)</label>
+        <input id="nam" type="number" inputmode="numeric" min="1930" max="2010" placeholder="Ví dụ: 1983" required>
+        <p class="meo">Sinh tháng 1–2 dương lịch, <b>trước Tết</b> thì nhập năm trước. Ví dụ sinh 20/1/1984 (trước Tết Giáp Tý) thì nhập 1983.</p>
+      </div>
+      <div>
+        <label>Giới tính</label>
+        <div class="chon">
+          <label><input type="radio" name="gt" value="nam" checked><span>Nam</span></label>
+          <label><input type="radio" name="gt" value="nu"><span>Nữ</span></label>
+        </div>
+      </div>
+      <button type="submit">Xem kết quả</button>
+      <p id="loi" class="loi" hidden></p>
+    </form>
+  </section>
+
+  <section id="ket-qua" hidden>
+    <div class="the">
+      <h2 id="tieu-de"></h2>
+      <div class="tom" id="tom"></div>
+    </div>
+
+    <div class="the">
+      <h2>Hướng nhà (hướng cửa chính)</h2>
+      <p class="phu" id="huong-phu"></p>
+      <h3>✅ 4 hướng tốt</h3>
+      <div class="huong" id="huong-tot"></div>
+      <h3>⛔ 4 hướng nên tránh</h3>
+      <div class="huong" id="huong-xau"></div>
+    </div>
+
+    <div class="the">
+      <h2>6 năm tới: năm nào thuận mua nhà?</h2>
+      <p class="phu">Xét Kim Lâu, Hoang Ốc, Tam Tai theo tuổi âm (tuổi mụ).</p>
+      <table>
+        <thead><tr><th>Năm</th><th>Tuổi</th><th>Đánh giá</th></tr></thead>
+        <tbody id="bang-nam"></tbody>
+      </table>
+    </div>
+
+    <p class="chu-y">Kết quả tính theo phong thuỷ phổ thông (Bát Trạch; Kim Lâu, Hoang Ốc, Tam Tai) để <b>tham khảo</b>. Mỗi thầy có cách xem riêng. Đây không phải lời khuyên đầu tư, không đảm bảo giá nhà hay may rủi. App không lưu thông tin bạn nhập.</p>
+  </section>
+
+  <p class="cuoi">Quà tặng từ <b>Cường AI</b> · Làm web dự án bất động sản cho môi giới trong 24 giờ</p>
+</main>
+
+<script>
+(() => {
+  const CAN = ['Giáp','Ất','Bính','Đinh','Mậu','Kỷ','Canh','Tân','Nhâm','Quý'];
+  const CHI = ['Tý','Sửu','Dần','Mão','Thìn','Tỵ','Ngọ','Mùi','Thân','Dậu','Tuất','Hợi'];
+  const CUNG = {1:'Khảm',2:'Khôn',3:'Chấn',4:'Tốn',6:'Càn',7:'Đoài',8:'Cấn',9:'Ly'};
+  const NHOM = {Khảm:'Đông tứ mệnh',Ly:'Đông tứ mệnh',Chấn:'Đông tứ mệnh',Tốn:'Đông tứ mệnh',
+                Càn:'Tây tứ mệnh',Khôn:'Tây tứ mệnh',Cấn:'Tây tứ mệnh',Đoài:'Tây tứ mệnh'};
+  const HANH = {Khảm:'Thuỷ',Ly:'Hoả',Chấn:'Mộc',Tốn:'Mộc',Càn:'Kim',Đoài:'Kim',Khôn:'Thổ',Cấn:'Thổ'};
+  // Bát Trạch: [Sinh khí, Thiên y, Diên niên, Phục vị, Tuyệt mệnh, Ngũ quỷ, Lục sát, Hoạ hại]
+  const HUONG = {
+    Khảm:['Đông Nam','Đông','Nam','Bắc','Tây Nam','Đông Bắc','Tây Bắc','Tây'],
+    Ly:  ['Đông','Đông Nam','Bắc','Nam','Tây Bắc','Tây','Tây Nam','Đông Bắc'],
+    Chấn:['Nam','Bắc','Đông Nam','Đông','Tây','Tây Bắc','Đông Bắc','Tây Nam'],
+    Tốn: ['Bắc','Nam','Đông','Đông Nam','Đông Bắc','Tây Nam','Tây','Tây Bắc'],
+    Càn: ['Tây','Đông Bắc','Tây Nam','Tây Bắc','Nam','Đông','Bắc','Đông Nam'],
+    Khôn:['Đông Bắc','Tây','Tây Bắc','Tây Nam','Bắc','Đông Nam','Nam','Đông'],
+    Cấn: ['Tây Nam','Tây Bắc','Tây','Đông Bắc','Đông Nam','Bắc','Đông','Nam'],
+    Đoài:['Tây Bắc','Tây Nam','Đông Bắc','Tây','Đông','Nam','Đông Nam','Bắc']
+  };
+  const TEN_HUONG = [
+    ['Sinh khí','tài lộc, phát triển'],['Thiên y','sức khoẻ, quý nhân'],['Diên niên','gia đạo hoà thuận'],['Phục vị','bình yên, vững vàng'],
+    ['Tuyệt mệnh','xấu nhất'],['Ngũ quỷ','dễ thị phi'],['Lục sát','dễ bất hoà'],['Hoạ hại','dễ trắc trở']
+  ];
+  const HOANG_OC = ['Nhất Cát','Nhị Nghi','Tam Địa Sát','Tứ Tấn Tài','Ngũ Thọ Tử','Lục Hoang Ốc'];
+  const HOANG_OC_XAU = [2,4,5];
+  const KIM_LAU = {1:'Kim Lâu Thân (hại bản thân)',3:'Kim Lâu Thê (hại vợ/chồng)',6:'Kim Lâu Tử (hại con cái)',8:'Kim Lâu Lục Súc (hại làm ăn)'};
+  // Tam Tai: tuổi theo nhóm tam hợp -> 3 năm hạn
+  const TAM_TAI = [[[8,0,4],[2,3,4]],[[2,6,10],[8,9,10]],[[11,3,7],[5,6,7]],[[5,9,1],[11,0,1]]];
+
+  const canChi = y => CAN[((y-4)%10+10)%10] + ' ' + CHI[((y-4)%12+12)%12];
+  const chiIdx = y => ((y-4)%12+12)%12;
+
+  function cungMenh(y, gt) {
+    const r = y % 9;
+    let k = gt === 'nam' ? (11 - r) % 9 : (r + 4) % 9;
+    if (k === 0) k = 9;
+    if (k === 5) k = gt === 'nam' ? 2 : 8;   // số 5: nam Khôn, nữ Cấn
+    return CUNG[k];
+  }
+
+  function hoangOc(tuoi) {
+    const chuc = Math.floor(tuoi / 10), donVi = tuoi % 10;
+    return (chuc - 1 + donVi) % 6;
+  }
+
+  function xetNam(namSinh, nam) {
+    const tuoi = nam - namSinh + 1;
+    const loi = [];
+    const kl = tuoi % 9;
+    if (KIM_LAU[kl]) loi.push(KIM_LAU[kl]);
+    const ho = hoangOc(tuoi);
+    if (HOANG_OC_XAU.includes(ho)) loi.push('Hoang Ốc: ' + HOANG_OC[ho]);
+    const c = chiIdx(namSinh), cn = chiIdx(nam);
+    const nhom = TAM_TAI.find(t => t[0].includes(c));
+    if (nhom && nhom[1].includes(cn)) loi.push('Tam Tai');
+    return { tuoi, loi, hoangOcTen: HOANG_OC[ho] };
+  }
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const y = parseInt($('nam').value, 10);
+    const gt = document.querySelector('input[name=gt]:checked').value;
+    if (!y || y < 1930 || y > 2010) {
+      $('loi').textContent = 'Bạn nhập năm sinh từ 1930 đến 2010 nhé.';
+      $('loi').hidden = false; $('ket-qua').hidden = true; return;
+    }
+    $('loi').hidden = true;
+
+    const cung = cungMenh(y, gt);
+    $('tieu-de').textContent = `${gt === 'nam' ? 'Nam' : 'Nữ'} sinh năm ${y} (${canChi(y)})`;
+    $('tom').innerHTML = [
+      ['Cung mệnh', cung], ['Hành của cung', HANH[cung]], ['Nhóm', NHOM[cung]]
+    ].map(([a,b]) => `<div class="o"><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+
+    $('huong-phu').textContent = `Người ${NHOM[cung]} hợp 4 hướng ${NHOM[cung] === 'Đông tứ mệnh' ? 'Đông, Nam, Bắc, Đông Nam' : 'Tây, Tây Bắc, Tây Nam, Đông Bắc'}. Xếp từ tốt nhất xuống.`;
+    const hs = HUONG[cung];
+    const o = i => `<div class="h ${i < 4 ? 'tot' : 'xau'}"><small>${TEN_HUONG[i][0]}</small><b>${hs[i]}</b><i>${TEN_HUONG[i][1]}</i></div>`;
+    $('huong-tot').innerHTML = [0,1,2,3].map(o).join('');
+    $('huong-xau').innerHTML = [4,5,6,7].map(o).join('');
+
+    const namNay = new Date().getFullYear();
+    let html = '';
+    for (let n = namNay; n < namNay + 6; n++) {
+      const x = xetNam(y, n);
+      let nhan;
+      if (x.loi.length === 0) nhan = '<span class="nhan-tot">Thuận</span>';
+      else if (x.loi.length === 1 && x.loi[0] === 'Tam Tai') nhan = '<span class="nhan-vua">Cân nhắc</span>';
+      else nhan = '<span class="nhan-xau">Nên tránh</span>';
+      const lyDo = x.loi.length ? x.loi.join(' · ') : 'Không phạm Kim Lâu, Hoang Ốc, Tam Tai';
+      html += `<tr><td><b>${n}</b><span class="ly-do">${canChi(n)}</span></td><td>${x.tuoi}</td><td>${nhan}<span class="ly-do">${esc(lyDo)}</span></td></tr>`;
+    }
+    $('bang-nam').innerHTML = html;
+    $('ket-qua').hidden = false;
+    $('ket-qua').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>
