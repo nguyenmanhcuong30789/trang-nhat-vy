@@ -166,6 +166,14 @@
   // Tam Tai: tuổi theo nhóm tam hợp -> 3 năm hạn
   const TAM_TAI = [[[8,0,4],[2,3,4]],[[2,6,10],[8,9,10]],[[11,3,7],[5,6,7]],[[5,9,1],[11,0,1]]];
 
+  // Ngũ hành nạp âm (mệnh năm sinh), mỗi cặp can chi một mệnh, bắt đầu từ Giáp Tý
+  const NAP_AM = ['Hải Trung Kim','Lư Trung Hoả','Đại Lâm Mộc','Lộ Bàng Thổ','Kiếm Phong Kim','Sơn Đầu Hoả',
+    'Giản Hạ Thuỷ','Thành Đầu Thổ','Bạch Lạp Kim','Dương Liễu Mộc','Tuyền Trung Thuỷ','Ốc Thượng Thổ',
+    'Tích Lịch Hoả','Tùng Bách Mộc','Trường Lưu Thuỷ','Sa Trung Kim','Sơn Hạ Hoả','Bình Địa Mộc',
+    'Bích Thượng Thổ','Kim Bạch Kim','Phú Đăng Hoả','Thiên Hà Thuỷ','Đại Trạch Thổ','Thoa Xuyến Kim',
+    'Tang Đố Mộc','Đại Khê Thuỷ','Sa Trung Thổ','Thiên Thượng Hoả','Thạch Lựu Mộc','Đại Hải Thuỷ'];
+  const napAm = y => NAP_AM[Math.floor((((y-4)%60)+60)%60 / 2)];
+
   const canChi = y => CAN[((y-4)%10+10)%10] + ' ' + CHI[((y-4)%12+12)%12];
   const chiIdx = y => ((y-4)%12+12)%12;
 
@@ -211,8 +219,9 @@
     const cung = cungMenh(y, gt);
     $('tieu-de').textContent = `${gt === 'nam' ? 'Nam' : 'Nữ'} sinh năm ${y} (${canChi(y)})`;
     $('tom').innerHTML = [
-      ['Cung mệnh', cung], ['Hành của cung', HANH[cung]], ['Nhóm', NHOM[cung]]
-    ].map(([a,b]) => `<div class="o"><small>${a}</small><b>${esc(b)}</b></div>`).join('');
+      ['Mệnh năm sinh (nạp âm)', napAm(y)], ['Cung mệnh nhà (Bát Trạch)', `${cung} (${HANH[cung]})`], ['Nhóm', NHOM[cung]]
+    ].map(([a,b]) => `<div class="o"><small>${a}</small><b>${esc(b)}</b></div>`).join('') +
+    `<p class="phu" style="flex-basis:100%">Mệnh năm sinh dùng để xem hợp màu, hợp tuổi. Cung mệnh nhà (tính riêng cho nam, nữ) dùng để chọn hướng nhà. Hai cách tính khác nhau nên hành có thể khác nhau.</p>`;
 
     $('huong-phu').textContent = `Người ${NHOM[cung]} hợp 4 hướng ${NHOM[cung] === 'Đông tứ mệnh' ? 'Đông, Nam, Bắc, Đông Nam' : 'Tây, Tây Bắc, Tây Nam, Đông Bắc'}. Xếp từ tốt nhất xuống.`;
     const hs = HUONG[cung];
