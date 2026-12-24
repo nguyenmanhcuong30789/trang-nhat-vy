@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diệp Anh AI · Xây cả căn nhà từ một tấm ảnh</title>
-<meta name="description" content="Diệp Anh AI hướng dẫn làm video timelapse xây nhà, biệt thự từ một tấm ảnh bằng Google Flow. Ghép 3 đoạn video ngay trên trình duyệt.">
+<meta name="description" content="Diệp Anh AI hướng dẫn làm video timelapse xây nhà, biệt thự từ một tấm ảnh bằng Google Flow. Ghép 3 đến 5 đoạn video ngay trên trình duyệt.">
 <meta property="og:title" content="Diệp Anh AI · Xây cả căn nhà từ một tấm ảnh">
 <meta property="og:description" content="1 tấm ảnh → video xây biệt thự. Làm theo 5 bước, ghép video ngay trên máy bạn.">
 <meta property="og:image" content="diep-anh.jpg">
@@ -100,6 +100,11 @@
   .chon-loai label { font-weight:500; background:#fff; border:1.5px solid var(--vien); border-radius:14px; padding:11px 14px; cursor:pointer; margin:0; transition:.2s; }
   .chon-loai label:has(input:checked) { border-color:var(--chinh); background:var(--nhat); box-shadow:0 8px 18px -12px rgba(190,40,100,.7); }
   .chon-loai input { margin-right:8px; }
+  .chon-so { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .chon-so label { background:#fff; border:1.5px solid var(--vien); border-radius:14px; padding:10px 6px; text-align:center; cursor:pointer; margin:0; }
+  .chon-so label:has(input:checked) { border-color:var(--chinh); background:var(--nhat); }
+  .chon-so input { display:block; margin:0 auto 4px; }
+  .chon-so b, .chon-so small { display:block; } .chon-so small { font-weight:500; color:var(--phu); font-size:12px; }
   .tha-anh { border:2px dashed #eea3bd; border-radius:20px; padding:16px; text-align:center; cursor:pointer; min-height:170px; display:grid; place-items:center; align-content:center; color:var(--phu); background:linear-gradient(160deg,#fff,#fff0f5); transition:.2s; word-break:break-word; }
   .tha-anh:hover, .tha-anh.dang-keo { border-color:var(--chinh); transform:translateY(-3px); box-shadow:var(--bong); }
   .tha-anh img { max-width:100%; max-height:260px; border-radius:14px; }
@@ -156,14 +161,14 @@
       <p>Từ bãi đất trống lên khung bê tông, rồi hoàn thiện cả sân vườn. Bạn chỉ cần tả ngôi nhà mình muốn: AI viết câu lệnh ảnh, Google Flow tạo, trang này ghép thành video. Không cần biết dựng phim.</p>
       <div class="so-lieu">
         <div><b>1 ảnh</b>ra cả công trình</div>
-        <div><b>24 giây</b>video dọc 9:16</div>
+        <div><b>3–5 đoạn</b>video dọc 9:16</div>
         <div><b>AI</b>trợ lý chỉ từng bước</div>
       </div>
       <div class="hang-nut">
         <a class="nut" href="#huong-dan">Bắt đầu làm ✦</a>
         <button type="button" class="nut trang" data-mo-ai>Hỏi trợ lý AI</button>
       </div>
-      <p style="font-size:14px"><a href="#ghep" style="color:#ffd98a">Đã có 3 đoạn video? Ghép ngay ↓</a></p>
+      <p style="font-size:14px"><a href="#ghep" style="color:#ffd98a">Đã có sẵn video? Ghép ngay ↓</a></p>
     </div>
     <span class="lap-lanh" style="left:52%;top:44px">✦</span>
     <span class="lap-lanh" style="left:24px;bottom:22px;animation-delay:-1.3s">✦</span>
@@ -174,10 +179,10 @@
     <p class="ghi-chu">Cần có: điện thoại hoặc máy tính, một tài khoản Gmail để vào Google Flow. Tạo video trên Flow có thể tốn điểm (tín dụng), xem số điểm còn lại trước khi bấm tạo.</p>
     <ol class="cach" style="margin-top:10px">
       <li><b>Lấy ảnh gốc</b> (ngôi nhà đã hoàn thiện): nhờ AI viết câu lệnh, hoặc tìm trên Pinterest.</li>
-      <li><b>Chọn loại công trình:</b> chụp từ trên cao, từ mặt đất, hay nội thất.</li>
-      <li><b>Tạo ảnh A và ảnh B</b> trên Flow: bấm Sao chép, gắn ảnh gốc, dán, bấm tạo.</li>
-      <li><b>Tạo 3 đoạn video</b> trên Flow, đúng khung đầu và khung cuối, rồi tải về máy.</li>
-      <li><b>Ghép video:</b> kéo 3 đoạn vào trang này, bấm Ghép video, tải về và đăng.</li>
+      <li><b>Chọn loại công trình và số video</b> (3, 4 hoặc 5). Càng nhiều video càng chi tiết nhưng tốn điểm hơn.</li>
+      <li><b>Tạo các ảnh trung gian</b> trên Flow: bấm Sao chép, gắn ảnh gốc, dán, bấm tạo.</li>
+      <li><b>Tạo từng đoạn video</b> trên Flow, đúng khung đầu và khung cuối, rồi tải về máy.</li>
+      <li><b>Ghép video:</b> kéo các đoạn vào trang này, bấm Ghép video, tải về và đăng.</li>
     </ol>
     <p style="margin-top:10px">Làm xong mỗi việc nhớ đánh dấu <b>"Đã tạo xong"</b>. Vướng ở đâu thì bấm <b>"✨ Hỏi trợ lý AI"</b> ở góc dưới màn hình.</p>
   </section>
@@ -216,7 +221,7 @@
   </section>
 
   <section class="buoc">
-    <div class="tieu-de-buoc"><div class="so">2</div><h2>Chọn loại công trình</h2></div>
+    <div class="tieu-de-buoc"><div class="so">2</div><h2>Chọn loại công trình và số video</h2></div>
     <div class="hang">
       <div>
         <div class="tha-anh" id="tha-anh-goc" tabindex="0">Bấm hoặc kéo ảnh gốc vào đây để đối chiếu<br>(ảnh ở lại trên máy bạn)</div>
@@ -233,20 +238,26 @@
           <label><input type="radio" name="loai" value="nha-ngang">🏡 Nhà, biệt thự chụp từ mặt đất</label>
           <label><input type="radio" name="loai" value="noi-that">🛋️ Nội thất, ảnh trong phòng</label>
         </div>
+        <label style="margin-top:14px">Bạn muốn làm mấy video?</label>
+        <div class="chon-so">
+          <label><input type="radio" name="so-video" value="3" checked><b>3 video</b><small>24 giây · 2 ảnh</small></label>
+          <label><input type="radio" name="so-video" value="4"><b>4 video</b><small>32 giây · 3 ảnh</small></label>
+          <label><input type="radio" name="so-video" value="5"><b>5 video</b><small>40 giây · 4 ảnh</small></label>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="buoc">
-    <div class="tieu-de-buoc"><div class="so">3</div><h2>Tạo 2 ảnh trung gian trên Flow</h2></div>
+    <div class="tieu-de-buoc"><div class="so">3</div><h2>Tạo <span id="so-anh">2</span> ảnh trung gian trên Flow</h2></div>
     <div class="cai-dat">Trong Flow chọn <b>Hình ảnh · Nano Banana · 9:16 · x1</b>. Gắn ảnh gốc, dán câu lệnh, bấm tạo.</div>
     <div id="lenh-anh"></div>
-    <div class="canh-bao">Ảnh A, B phải <b>cùng góc máy</b> và cùng hình dáng công trình với ảnh gốc. Lệch thì tạo lại.</div>
+    <div class="canh-bao">Các ảnh trung gian phải <b>cùng góc máy</b> và cùng hình dáng công trình với ảnh gốc. Lệch thì tạo lại.</div>
   </section>
 
   <section class="buoc">
-    <div class="tieu-de-buoc"><div class="so">4</div><h2>Tạo 3 đoạn video rồi tải về</h2></div>
-    <p class="ghi-chu"><b>Để không bị xây thừa:</b> trước khi tạo video, đặt ảnh A, ảnh B cạnh ảnh gốc: nhà phải cùng góc máy, cùng kích thước, không có thêm công trình hay vật lạ. Lệch thì tạo lại ảnh (ảnh rẻ hơn video). Câu lệnh sao chép đã kèm sẵn phần khoá này.</p>
+    <div class="tieu-de-buoc"><div class="so">4</div><h2>Tạo <span id="so-doan">3</span> đoạn video rồi tải về</h2></div>
+    <p class="ghi-chu"><b>Để không bị xây thừa:</b> trước khi tạo video, đặt các ảnh trung gian cạnh ảnh gốc: nhà phải cùng góc máy, cùng kích thước, không có thêm công trình hay vật lạ. Lệch thì tạo lại ảnh (ảnh rẻ hơn video). Câu lệnh sao chép đã kèm sẵn phần khoá này.</p>
     <div class="cai-dat">Trong Flow chọn <b>Video · Khung hình · 9:16 · x1 · Veo bản Lite</b>. Đặt đúng <b>khung đầu</b> và <b>khung cuối</b> như ghi dưới mỗi đoạn.</div>
     <div id="lenh-video"></div>
     <div class="canh-bao">Flow báo <b>"hoạt động bất thường"</b> thì dừng lại, đợi một lúc. Không bấm thử lại liên tục.</div>
@@ -338,6 +349,57 @@ const LENH = {
   }
 };
 
+// ---------- Làm 4 hoặc 5 video: thêm mốc ảnh trung gian ----------
+// Số video = số mốc: N-1 đoạn xây nối tiếp nhau (ảnh trước → ảnh sau) và 1 đoạn ngắm ở cuối.
+const NHA = (bay) => `Create ${bay ? "an aerial drone photo" : "a photo"} of this exact same place from the exact same camera angle and framing`;
+const THEM = {};
+for (const k of ["flycam", "nha-ngang"]) {
+  const bay = k === "flycam";
+  THEM[k] = {
+    mong: { ten: "đang làm móng", lenh: NHA(bay) + ", at the FOUNDATION stage: the foundation trenches are dug, concrete footings and short column starters with rebar are in place exactly inside the building footprint, no walls yet, bare dirt yard with building materials and a small excavator. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." },
+    son: { ten: "sơn xong, sân còn trống", lenh: NHA(bay) + ", NEAR COMPLETION: the same building is fully plastered and beautifully painted in its final colours, roof, windows and doors installed, scaffolding removed, but the yard is still bare dirt with no plants, furniture or decorations yet. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." }
+  };
+}
+THEM["noi-that"] = {
+  trat: { ten: "đã trát, chưa sơn", lenh: "Create an image of this exact same room during construction, from the exact same camera angle and framing: walls and ceiling freshly plastered smooth but not painted yet, electrical wiring points visible, floor screed without tiles, window and door frames installed, no furniture. Same room shape and window positions as the reference. Realistic photo, vertical 9:16, no text." },
+  nua: { ten: "mới có đồ lớn", lenh: "Create an image of this exact same finished room, from the exact same camera angle and framing, with only the LARGE furniture already in its final place (such as the bed, sofa, tables and cabinets exactly as in the reference), and no small decorations, no plants, no cushions, no lamps yet. Realistic photo, vertical 9:16, no text." }
+};
+// Việc diễn ra để đi TỚI mốc đó
+const VIEC = {
+  nha: {
+    mong: "workers and a small excavator dig the trenches, tie rebar and pour the concrete foundation",
+    tho: "workers pour concrete and lay bricks, and the grey structure of the house rises floor by floor with scaffolding",
+    son: "workers plaster and paint the walls, install the roof finish, windows and doors, and take the scaffolding down",
+    goc: "workers finish the last details and landscape the garden and yard"
+  },
+  "noi-that": {
+    trat: "construction workers in helmets run the wiring and plaster the walls and ceiling",
+    trong: "construction workers paint the walls, install the ceiling lights, lay the floor and fit the windows and doors, then clean up and leave",
+    nua: "the large furniture moves into place by itself one piece after another",
+    goc: "the remaining furniture, rug, plants and lamps move into place by itself one piece after another"
+  }
+};
+function boLenh(k, n) {
+  const L = LENH[k], them = THEM[k], trong = k === "noi-that";
+  const A = { khoa: "A", ten: L.anh[0].ten.split("· ")[1], lenh: L.anh[0].lenh };
+  const B = { khoa: trong ? "trong" : "tho", ten: L.anh[1].ten.split("· ")[1], lenh: L.anh[1].lenh };
+  if (n === 3) return { anh: L.anh, video: L.video };
+  const moc = (khoa) => ({ khoa, ...them[khoa], lenh: them[khoa].lenh + KHOA_ANH });
+  const ds = trong ? (n === 4 ? [A, moc("trat"), B] : [A, moc("trat"), B, moc("nua")])
+                   : (n === 4 ? [A, B, moc("son")] : [A, moc("mong"), B, moc("son")]);
+  const chu = ["A", "B", "C", "D"];
+  const anh = ds.map((x, i) => ({ ten: `Ảnh ${chu[i]} · ${x.ten}`, lenh: x.lenh }));
+  const day = [...ds, { khoa: "goc", ten: "hoàn thiện" }];
+  const loaiViec = VIEC[trong ? "noi-that" : "nha"];
+  const video = ds.map((x, i) => {
+    const sau = day[i + 1];
+    return { ten: `Đoạn ${i + 1} · ${x.ten} → ${sau.ten}`, dau: `Ảnh ${chu[i]}`, cuoi: sau.khoa === "goc" ? "Ảnh gốc" : `Ảnh ${chu[i + 1]}`,
+      lenh: `Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the start frame, ${loaiViec[sau.khoa]}, until it looks exactly like the end frame. Realistic, minimal effects, no text.` + KHOA_VIDEO };
+  });
+  video.push({ ...L.video[2], ten: L.video[2].ten.replace("Đoạn 3", `Đoạn ${n}`) });
+  return { anh, video };
+}
+
 // Câu khoá chống "xây thừa" và cảnh vật lệch nhau (đúc từ skill dựng timelapse của Xưởng Facebook)
 const KHOA_ANH = " STRICT CONSISTENCY: use the attached photo as the master reference. Keep the exact same camera position, height, angle, lens and framing. The building keeps exactly the same position, footprint, size, height, number of floors, roof outline and window positions; never make it bigger. Do not add any building, wing, floor, balcony, pool, gate, wall, tree, car or decoration that is not in the reference; only temporary construction items may be added, inside the building plot. Roads, neighbouring houses, trees, fields, mountains and sky stay in exactly the same places.";
 const KHOA_VIDEO = " STRICT CONSISTENCY: static locked camera, no zoom, no pan, no cuts, no morphing to another scene. Progress only moves forward: nothing that is built is ever removed or rebuilt. Build only what is visible in the end frame: no extra floors, rooms, roofs, walls, pools, cars, trees or objects. The house keeps exactly the same footprint, size and shape, it never gets bigger and then shrinks. The background stays still and unchanged. Workers, machines, materials and scaffolding leave naturally by walking or driving out, nothing pops in or vanishes. Ends exactly on the end frame. Realistic ambience only, no music, no voice.";
@@ -393,18 +455,19 @@ function theLenh(khoa, tieuDe, phu, lenh) {
   d.append(dau, p, x); return d;
 }
 function veLenh() {
-  const L = LENH[loai()], ten = tenDuAn(), k = loai();
+  const k = loai(), L = boLenh(k, soDoan), ten = tenDuAn();
+  $("#so-anh").textContent = L.anh.length; $("#so-doan").textContent = soDoan;
   ghiNho({ ten: $("#ten-du-an").value, loai: k });
   $("#ten-flow").textContent = "Timelapse " + ten;
   const a = $("#lenh-anh"); a.innerHTML = "";
-  L.anh.forEach((x, i) => a.append(theLenh(`${k}-anh-${i}`, x.ten, "Gắn ảnh gốc vào câu lệnh", x.lenh)));
+  L.anh.forEach((x, i) => a.append(theLenh(soDoan === 3 ? `${k}-anh-${i}` : `${k}-${soDoan}-anh-${i}`, x.ten, "Gắn ảnh gốc vào câu lệnh", x.lenh)));
   const v = $("#lenh-video"); v.innerHTML = "";
-  L.video.forEach((x, i) => v.append(theLenh(`${k}-video-${i}`, x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Tải về, đặt tên ${i + 1}_${ten}.mp4`, x.lenh)));
+  L.video.forEach((x, i) => v.append(theLenh(soDoan === 3 ? `${k}-video-${i}` : `${k}-${soDoan}-video-${i}`, x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Tải về, đặt tên ${i + 1}_${ten}.mp4`, x.lenh)));
   document.querySelectorAll(".o-video .tha-anh").forEach((o, i) => { if (!doan[i]) o.innerHTML = `Đoạn ${i + 1}<br><small>${L.video[i]?.ten.split("· ")[1] ?? "đoạn thêm"}</small>`; });
   capNhatTienTrinh();
 }
 const doan = [null, null, null, null, null];
-let soDoan = 3;
+let soDoan = [3, 4, 5].includes(nho.soDoan) ? nho.soDoan : 3;
 document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = veLenh);
 $("#ten-du-an").oninput = veLenh;
 
@@ -439,13 +502,17 @@ function capNhatNut() {
 function doiSoDoan(n) {
   soDoan = Math.min(5, Math.max(3, n));
   document.querySelectorAll(".o-video > div").forEach((d, i) => (d.hidden = i >= soDoan));
+  document.querySelector(`input[name=so-video][value="${soDoan}"]`).checked = true;
+  ghiNho({ soDoan });
+  veLenh();
   $("#them-doan").hidden = soDoan === 5;
   $("#bot-doan").hidden = soDoan === 3;
   capNhatNut();
 }
 $("#them-doan").onclick = () => doiSoDoan(soDoan + 1);
 $("#bot-doan").onclick = () => doiSoDoan(soDoan - 1);
-veLenh();
+document.querySelectorAll("input[name=so-video]").forEach(r => (r.onchange = () => doiSoDoan(+r.value)));
+doiSoDoan(soDoan);
 
 // ---------- Trợ lý AI (chạy bên app chỉnh ảnh, nơi đã có sẵn key) ----------
 const MAY_CHU_AI = "https://the-skill-diep-anh-ban.vercel.app/api/tro-ly-xay";
