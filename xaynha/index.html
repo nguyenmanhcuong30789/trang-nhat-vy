@@ -198,6 +198,7 @@
 
   <section class="buoc">
     <div class="tieu-de-buoc"><div class="so">4</div><h2>Tạo 3 đoạn video rồi tải về</h2></div>
+    <p class="ghi-chu"><b>Để không bị xây thừa:</b> trước khi tạo video, đặt ảnh A, ảnh B cạnh ảnh gốc: nhà phải cùng góc máy, cùng kích thước, không có thêm công trình hay vật lạ. Lệch thì tạo lại ảnh (ảnh rẻ hơn video). Câu lệnh sao chép đã kèm sẵn phần khoá này.</p>
     <div class="cai-dat">Trong Flow chọn <b>Video · Khung hình · 9:16 · x1 · Veo bản Lite</b>. Đặt đúng <b>khung đầu</b> và <b>khung cuối</b> như ghi dưới mỗi đoạn.</div>
     <div id="lenh-video"></div>
     <div class="canh-bao">Flow báo <b>"hoạt động bất thường"</b> thì dừng lại, đợi một lúc. Không bấm thử lại liên tục.</div>
@@ -276,6 +277,15 @@ const LENH = {
     ]
   }
 };
+
+// Câu khoá chống "xây thừa" và cảnh vật lệch nhau (đúc từ skill dựng timelapse của Xưởng Facebook)
+const KHOA_ANH = " STRICT CONSISTENCY: use the attached photo as the master reference. Keep the exact same camera position, height, angle, lens and framing. The building keeps exactly the same position, footprint, size, height, number of floors, roof outline and window positions; never make it bigger. Do not add any building, wing, floor, balcony, pool, gate, wall, tree, car or decoration that is not in the reference; only temporary construction items may be added, inside the building plot. Roads, neighbouring houses, trees, fields, mountains and sky stay in exactly the same places.";
+const KHOA_VIDEO = " STRICT CONSISTENCY: static locked camera, no zoom, no pan, no cuts, no morphing to another scene. Progress only moves forward: nothing that is built is ever removed or rebuilt. Build only what is visible in the end frame: no extra floors, rooms, roofs, walls, pools, cars, trees or objects. The house keeps exactly the same footprint, size and shape, it never gets bigger and then shrinks. The background stays still and unchanged. Workers, machines, materials and scaffolding leave naturally by walking or driving out, nothing pops in or vanishes. Ends exactly on the end frame. Realistic ambience only, no music, no voice.";
+const KHOA_NGAM = " STRICT CONSISTENCY: the camera moves slowly in one direction only and never reverses; no zoom jumps, no cuts, no morphing to another scene. The house, yard and surroundings stay identical to the start frame: nothing is added, removed, built or changes shape or size, and no new house or building appears. Realistic ambience only, no music, no voice.";
+for (const L of Object.values(LENH)) {
+  L.anh.forEach(x => (x.lenh += KHOA_ANH));
+  L.video.forEach((x, i) => (x.lenh += i < 2 ? KHOA_VIDEO : KHOA_NGAM));
+}
 
 const $ = (s) => document.querySelector(s);
 const loai = () => document.querySelector('input[name=loai]:checked').value;
