@@ -296,6 +296,17 @@
     <div id="ket-qua"></div>
   </section>
 
+  <section class="buoc" id="bai-dang">
+    <div class="tieu-de-buoc"><div class="so">6</div><h2>Bài đăng viết sẵn cho bạn</h2></div>
+    <p class="ghi-chu" style="margin-bottom:10px">AI tự viết khi bạn bấm "Sao chép" câu lệnh ảnh. Muốn sửa thì sửa thẳng trong ô bên dưới.</p>
+    <label for="y-bai">Nhờ AI viết theo ý của bạn</label>
+    <textarea id="y-bai" rows="2" maxlength="130" placeholder="Ví dụ: làm tặng bố mẹ ở quê, giọng vui, ngắn thôi"></textarea>
+    <div class="hang-nut" style="margin:12px 0"><button type="button" id="viet-theo-y">✨ AI viết hộ theo ý này</button></div>
+    <textarea id="bai" rows="10" aria-label="Bài đăng" placeholder="Bài đăng sẽ hiện ở đây."></textarea>
+    <div class="hang-nut" style="margin-top:12px"><span id="bai-chep"></span><button type="button" class="phu" id="viet-bai">✨ Viết lại</button></div>
+    <div class="ghi-chu" id="bai-tt" aria-live="polite">Loại công trình, cảnh và ý bạn gõ được gửi tới Google Gemini. Đọc lại trước khi đăng.</div>
+  </section>
+
   <section class="cuoi">
     <h2>Bạn muốn xây ngôi nhà nào tiếp theo?</h2>
     <p class="ghi-chu">Để lại bình luận dưới video của Diệp Anh. Mình sẽ chọn kiểu được hỏi nhiều để làm bài sau.</p>
@@ -730,6 +741,48 @@ if (Nghe) {
     mic.textContent = "● Nói đi"; n.start();
   };
 }
+
+// ---------- Bài đăng viết sẵn ----------
+let dangViet = false;
+async function vietBai(tuDong) {
+  const tt = $("#bai-tt"), o = $("#bai"), nut = $("#viet-bai"), nutY = $("#viet-theo-y"), k = loai(), canh = canhChon(k);
+  const cauHoi = [
+    `Video timelapse: ${document.querySelector("input[name=loai]:checked").parentElement.textContent.replace(/^\s*\S+ /, "").trim()}.`,
+    canh.chon.length || canh.them ? `Cảnh mở đầu: ${[...canh.chon.map((c) => c.ten.replace(/^\S+ /, "")), canh.them].filter(Boolean).join(", ").slice(0, 80)}.` : "",
+    $("#y-bai").value.trim() ? `Viết theo ý khách: ${$("#y-bai").value.trim()}` : ""
+  ].filter(Boolean).join(" ").slice(0, 300);
+  // Tự viết thì không đè bài bạn đã sửa, và không gọi lại khi lựa chọn chưa đổi
+  if (dangViet || (tuDong && o.value && (docNho().baiSua || docNho().baiCho === cauHoi))) return;
+  dangViet = true; nut.disabled = nutY.disabled = true; tt.textContent = "Em đang viết bài…";
+  const truoc = o.value;
+  try {
+    const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ viec: "viet-bai", cauHoi }) });
+    const kq = await r.json();
+    if (!r.ok) throw new Error(kq.loi);
+    if (!kq.bai) throw new Error("Em chưa viết được, bạn bấm Viết lại giúp em.");
+    if (o.value === truoc) { o.value = kq.bai; ghiNho({ bai: kq.bai, baiCho: cauHoi, baiSua: false }); tt.textContent = "Bài đã viết xong."; }
+    else tt.textContent = "Bạn đang sửa nên em giữ nguyên bài của bạn.";
+  } catch (e) { tt.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn bấm Viết lại sau nhé."; }
+  finally { dangViet = false; nut.disabled = nutY.disabled = false; }
+}
+const nutBai = document.createElement("button");
+nutBai.type = "button"; nutBai.className = "phu"; nutBai.textContent = "Sao chép";
+nutBai.onclick = async () => {
+  try { await navigator.clipboard.writeText($("#bai").value); }
+  catch { $("#bai").select(); document.execCommand("copy"); }
+  nutBai.textContent = "Đã chép ✓"; setTimeout(() => (nutBai.textContent = "Sao chép"), 1500);
+};
+$("#bai-chep").append(nutBai);
+if (nho.bai) $("#bai").value = nho.bai;
+$("#bai").oninput = () => ghiNho({ bai: $("#bai").value, baiSua: true });
+$("#viet-bai").onclick = () => vietBai(false);
+if (nho.yBai) $("#y-bai").value = nho.yBai;
+$("#y-bai").oninput = () => ghiNho({ yBai: $("#y-bai").value });
+$("#viet-theo-y").onclick = () => {
+  if (!$("#y-bai").value.trim()) { $("#bai-tt").textContent = "Bạn gõ ý của mình vào ô trên trước nhé."; $("#y-bai").focus(); return; }
+  vietBai(false);
+};
+$("#lenh-anh").addEventListener("click", (e) => { if (e.target.closest("button")) vietBai(true); });
 
 // ---------- Ghép bằng FFmpeg chạy trong trình duyệt ----------
 let ff = null;
