@@ -237,6 +237,8 @@
           <label><input type="radio" name="loai" value="flycam" checked>🚁 Nhà, khu đất chụp từ trên cao (flycam)</label>
           <label><input type="radio" name="loai" value="nha-ngang">🏡 Nhà, biệt thự chụp từ mặt đất</label>
           <label><input type="radio" name="loai" value="noi-that">🛋️ Nội thất, ảnh trong phòng</label>
+          <label><input type="radio" name="loai" value="khu-do-thi">🏙️ Cả khu đô thị chụp từ trên cao</label>
+          <label><input type="radio" name="loai" value="nghi-duong">🏝️ Khu nghỉ dưỡng, resort chụp từ trên cao</label>
         </div>
         <label style="margin-top:14px">Ảnh 1 (cảnh mở đầu) trông thế nào?</label>
         <div class="chon-loai" id="chon-canh"></div>
@@ -355,6 +357,28 @@ const LENH = {
   }
 };
 
+// ---------- Cả khu (đô thị, nghỉ dưỡng): nhiều công trình, luôn nhìn từ trên cao ----------
+const KHU = {
+  "khu-do-thi": { en: "urban district", vi: "khu đô thị", phan: "the towers and townhouses, internal roads, roundabouts, parks and lake", tho: "the raw grey concrete frames of all the towers and townhouses are built with scaffolding and tower cranes, internal roads are graded but not paved", xong: "facades are finished, internal roads are paved, street lights, trees, lawns and the lake are completed" },
+  "nghi-duong": { en: "resort", vi: "khu nghỉ dưỡng", phan: "the villas and bungalows, main lobby building, swimming pools, paths and tropical gardens", tho: "the raw structures of all villas, bungalows and the lobby are built with scaffolding, the pools are empty grey concrete basins, paths are bare earth", xong: "roofs and facades are finished, the pools are filled with clear blue water, paths, palm trees and tropical gardens are completed" }
+};
+for (const [k, x] of Object.entries(KHU)) {
+  const anh = `Create an aerial drone photo of this exact same place from the exact same camera angle and framing`;
+  const luu = " Surrounding roads, neighbouring areas, coastline, hills and sky stay exactly the same as the reference. Realistic photo, vertical 9:16, no text.";
+  const quay = "Fast-forward aerial construction timelapse, static locked drone camera, same angle the whole time.";
+  LENH[k] = {
+    anh: [
+      { ten: `Ảnh A · đất trống cả khu`, lenh: `${anh}, BEFORE the ${x.en} was built: one huge empty cleared site with bare earth, survey stakes, a few excavators and trucks, none of ${x.phan} exist yet.` + luu },
+      { ten: "Ảnh B · đang xây phần thô", lenh: `${anh}, DURING construction of the same ${x.en}: ${x.tho}, in exactly the same positions and sizes as in the reference.` + luu }
+    ],
+    video: [
+      { ten: "Đoạn 1 · đất trống → phần thô", dau: "Ảnh A", cuoi: "Ảnh B", lenh: `${quay} On the empty site, many excavators, trucks and workers prepare the ground and the ${x.en} rises, building by building, until it matches the end frame. Realistic, minimal effects, no text.` },
+      { ten: "Đoạn 2 · phần thô → hoàn thiện", dau: "Ảnh B", cuoi: "Ảnh gốc", lenh: `${quay} Scaffolding and cranes come down, ${x.xong}, until the ${x.en} looks exactly like the end frame. Realistic, minimal effects, no text.` },
+      { ten: "Đoạn 3 · bay ngắm toàn khu", dau: "Ảnh gốc", cuoi: "(để trống)", lenh: `Cinematic real-estate drone showcase: slow smooth forward flight over the finished ${x.en}, warm golden-hour sunlight, calm luxurious mood. Keep every building exactly the same as the start frame. Realistic, no people in close-up, minimal effects, no text.` }
+    ]
+  };
+}
+
 // ---------- Làm 4 hoặc 5 video: thêm mốc ảnh trung gian ----------
 // Số video = số mốc: N-1 đoạn xây nối tiếp nhau (ảnh trước → ảnh sau) và 1 đoạn ngắm ở cuối.
 const NHA = (bay) => `Create ${bay ? "an aerial drone photo" : "a photo"} of this exact same place from the exact same camera angle and framing`;
@@ -366,12 +390,26 @@ for (const k of ["flycam", "nha-ngang"]) {
     son: { ten: "sơn xong, sân còn trống", lenh: NHA(bay) + ", NEAR COMPLETION: the same building is fully plastered and beautifully painted in its final colours, roof, windows and doors installed, scaffolding removed, but the yard is still bare dirt with no plants, furniture or decorations yet. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." }
   };
 }
+for (const [k, x] of Object.entries(KHU)) {
+  const anh = "Create an aerial drone photo of this exact same place from the exact same camera angle and framing";
+  const luu = " Everything around the site stays exactly the same as the reference. Realistic photo, vertical 9:16, no text.";
+  THEM[k] = {
+    mong: { ten: "làm hạ tầng, móng", lenh: `${anh}, at the EARLY stage of the same ${x.en}: the internal road layout is graded in bare earth, foundations of every building are poured exactly at their positions in the reference, excavators and trucks working, no walls yet.` + luu },
+    son: { ten: "xây xong, chưa trồng cây", lenh: `${anh}, NEAR COMPLETION of the same ${x.en}: every building is fully finished and painted and the roads are paved, but there are no trees, lawns, water or decorations yet.` + luu }
+  };
+}
 THEM["noi-that"] = {
   trat: { ten: "đã trát, chưa sơn", lenh: "Create an image of this exact same room during construction, from the exact same camera angle and framing: walls and ceiling freshly plastered smooth but not painted yet, electrical wiring points visible, floor screed without tiles, window and door frames installed, no furniture. Same room shape and window positions as the reference. Realistic photo, vertical 9:16, no text." },
   nua: { ten: "mới có đồ lớn", lenh: "Create an image of this exact same finished room, from the exact same camera angle and framing, with only the LARGE furniture already in its final place (such as the bed, sofa, tables and cabinets exactly as in the reference), and no small decorations, no plants, no cushions, no lamps yet. Realistic photo, vertical 9:16, no text." }
 };
 // Việc diễn ra để đi TỚI mốc đó
 const VIEC = {
+  khu: {
+    mong: "excavators, trucks and workers level the whole site, lay out the roads and pour the foundations",
+    tho: "cranes and workers raise the grey structures of all the buildings, one after another",
+    son: "workers finish and paint every facade and roof, pave the roads and take the scaffolding and cranes down",
+    goc: "workers plant the trees and lawns, fill the water features and complete the landscaping"
+  },
   nha: {
     mong: "workers and a small excavator dig the trenches, tie rebar and pour the concrete foundation",
     tho: "workers pour concrete and lay bricks, and the grey structure of the house rises floor by floor with scaffolding",
@@ -420,12 +458,14 @@ function canhChon(k) {
 function doiCanh({ anh, video }, k, n) {
   const { chon, them } = canhChon(k);
   if (!chon.length && !them) return { anh, video };
-  const trong = k === "noi-that", bay = k === "flycam";
+  const trong = k === "noi-that", bay = k === "flycam", khu = KHU[k];
   const duong = chon.some((c) => c.duong);
   const tenCanh = chon.map((c) => c.ten.replace(/^\S+ /, "").toLowerCase()).join(", ") || "theo ý bạn";
   const ta = [...chon.map((c) => c.anh), them && `extra details requested by the user, written in Vietnamese: "${them}"`].filter(Boolean).join("; ");
   const moDau = trong
     ? `Create an image of this exact same room BEFORE renovation, from the exact same camera angle and framing. It is an abandoned, unfinished room with no new furniture or decorations, and ${ta}. Same room shape and window positions as the reference. Realistic photo, vertical 9:16, no text. STRICT CONSISTENCY: use the attached photo as the master reference for camera position, lens, framing, room size, walls and openings.`
+    : khu
+    ? `${NHA(true)}, BEFORE the ${khu.en} was built. None of its buildings, internal roads, pools or gardens exist yet: ${ta}. Realistic photo, vertical 9:16, no text. STRICT CONSISTENCY: use the attached photo as the master reference for camera position, height, angle, lens, framing and the outline of the site. Surrounding areas, hills, sea and sky stay in the same places. Do not add any new building.`
     : `${NHA(bay)}, BEFORE the house was built. The building, its garden and its yard do not exist yet: ${ta}. Realistic photo, vertical 9:16, no text. STRICT CONSISTENCY: use the attached photo as the master reference for camera position, height, angle, lens, framing and the position of the plot. Neighbouring houses, distant trees, mountains and sky stay in the same places; the road keeps the same route and width. Do not add any new building.`;
   const anhMoi = anh.map((x, i) => {
     if (i === 0) return { ten: `Ảnh A · ${tenCanh}`, lenh: moDau };
@@ -440,6 +480,12 @@ function doiCanh({ anh, video }, k, n) {
   return { anh: anhMoi, video: video2 };
 }
 function boLenh(k, n) {
+  const bo = boLenhTho(k, n);
+  if (!KHU[k]) return bo;
+  const sua = (ds) => ds.map((x) => ({ ...x, lenh: khoaKhu(x.lenh) }));
+  return { anh: sua(bo.anh), video: sua(bo.video) };
+}
+function boLenhTho(k, n) {
   const L = LENH[k], them = THEM[k], trong = k === "noi-that";
   const A = { khoa: "A", ten: L.anh[0].ten.split("· ")[1], lenh: L.anh[0].lenh };
   const B = { khoa: trong ? "trong" : "tho", ten: L.anh[1].ten.split("· ")[1], lenh: L.anh[1].lenh };
@@ -450,7 +496,7 @@ function boLenh(k, n) {
   const chu = ["A", "B", "C", "D"];
   const anh = ds.map((x, i) => ({ ten: `Ảnh ${chu[i]} · ${x.ten}`, lenh: x.lenh }));
   const day = [...ds, { khoa: "goc", ten: "hoàn thiện" }];
-  const loaiViec = VIEC[trong ? "noi-that" : "nha"];
+  const loaiViec = VIEC[trong ? "noi-that" : KHU[k] ? "khu" : "nha"];
   const video = ds.map((x, i) => {
     const sau = day[i + 1];
     return { ten: `Đoạn ${i + 1} · ${x.ten} → ${sau.ten}`, dau: `Ảnh ${chu[i]}`, cuoi: sau.khoa === "goc" ? "Ảnh gốc" : `Ảnh ${chu[i + 1]}`,
@@ -468,6 +514,8 @@ for (const L of Object.values(LENH)) {
   L.anh.forEach(x => (x.lenh += KHOA_ANH));
   L.video.forEach((x, i) => (x.lenh += i < 2 ? KHOA_VIDEO : KHOA_NGAM));
 }
+// Cả khu: khoá mọi công trình chứ không chỉ một căn nhà
+const khoaKhu = (s) => s.replace("The building keeps", "Every building, road and water feature keeps").replace("The house keeps", "Every building keeps").replace("The house, yard and surroundings stay", "The whole development and its surroundings stay");
 
 const $ = (s) => document.querySelector(s);
 const loai = () => document.querySelector('input[name=loai]:checked').value;
