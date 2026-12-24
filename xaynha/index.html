@@ -29,25 +29,44 @@
   .hieu img { width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid #fff; box-shadow:0 0 0 2px #f08bad; }
   .kenh { font-size:14px; font-weight:600; text-decoration:none; background:#fff; border:1px solid var(--vien); border-radius:99px; padding:9px 16px; white-space:nowrap; }
 
-  .dau { display:grid; gap:36px; align-items:center; padding:22px 0 40px; }
-  @media (min-width:880px){ .dau { grid-template-columns:1.15fr .85fr; min-height:600px; } }
+  .dau { position:relative; overflow:hidden; border-radius:34px; margin-bottom:12px; min-height:640px; display:flex; align-items:center; color:#fff; border:6px solid #fff;
+         background:radial-gradient(600px 500px at 12% 20%,#8a2a5f 0,transparent 70%),linear-gradient(120deg,#2a0a1c,#4d1233 55%,#2a0a1c); box-shadow:0 40px 70px -35px rgba(120,25,70,.7); }
+  .dau-anh { position:absolute; right:0; top:0; height:100%; width:52%; object-fit:cover; object-position:45% 18%;
+             -webkit-mask-image:linear-gradient(90deg,transparent,#000 34%); mask-image:linear-gradient(90deg,transparent,#000 34%); }
+  .dau-chu { position:relative; z-index:1; width:60%; padding:46px 40px; }
   .nhan-nho { display:inline-flex; gap:8px; align-items:center; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--chinh); background:#fff; border:1px solid var(--vien); border-radius:99px; padding:7px 15px; }
-  h1 { font-size:clamp(34px,6vw,62px); font-weight:800; color:var(--dam); margin-top:18px; }
-  h1 em { background:var(--mau-nut); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .dau p { margin-top:16px; color:var(--phu); font-size:17px; max-width:520px; }
+  h1 { font-size:clamp(36px,6.4vw,70px); font-weight:800; margin-top:18px; line-height:1.14; text-shadow:0 8px 30px rgba(0,0,0,.45); }
+  h1 em { display:block; background:linear-gradient(100deg,#ffd98a,#ff9fc0 60%,#ffd98a); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; }
+  .dau p { margin-top:16px; color:#ffdbe8; font-size:17px; max-width:500px; }
+  .so-lieu { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+  .so-lieu div { border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); backdrop-filter:blur(8px); border-radius:16px; padding:9px 16px; font-size:13px; }
+  .so-lieu b { display:block; font-family:"Playfair Display",serif; font-size:22px; color:#ffd98a; }
   .hang-nut { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
   .nut, button { font:inherit; font-weight:700; border:none; border-radius:99px; padding:13px 26px; cursor:pointer; background:var(--mau-nut); color:#fff; text-decoration:none; display:inline-block; box-shadow:0 12px 26px -10px rgba(190,40,100,.65); transition:transform .18s, box-shadow .18s; }
   .nut:hover, button:not(:disabled):hover { transform:translateY(-2px); box-shadow:0 18px 30px -12px rgba(190,40,100,.7); }
-  .nut.trang { background:#fff; color:var(--dam); border:1px solid var(--vien); box-shadow:var(--bong); }
-  .anh-dau { position:relative; justify-self:center; width:min(420px,100%); }
-  .anh-dau > img { width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 20%; border-radius:200px 200px 32px 32px; border:8px solid #fff; box-shadow:0 35px 70px -30px rgba(150,35,85,.55); display:block; }
-  .anh-dau::before { content:""; position:absolute; inset:-16px; border-radius:220px 220px 44px 44px; border:1.5px solid #ef9ab8; opacity:.7; }
-  .the-noi { position:absolute; background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-radius:18px; padding:11px 15px; box-shadow:var(--bong); font-size:13px; font-weight:600; color:var(--dam); animation:troi 5s ease-in-out infinite; }
-  .the-noi b { display:block; font-family:"Playfair Display",serif; font-size:20px; color:var(--chinh); }
-  .the-noi.a { left:-8px; bottom:70px; } .the-noi.b { right:-8px; top:110px; animation-delay:-2.5s; }
-  .lap-lanh { position:absolute; color:var(--vang); font-size:24px; animation:nhay 2.6s ease-in-out infinite; pointer-events:none; }
-  @keyframes troi { 50% { transform:translateY(-10px); } }
+  .nut.trang, button.nut.trang { background:#fff; color:var(--dam); border:1px solid var(--vien); box-shadow:var(--bong); }
+  .lap-lanh { position:absolute; z-index:1; color:var(--vang); font-size:26px; animation:nhay 2.6s ease-in-out infinite; pointer-events:none; }
   @keyframes nhay { 0%,100% { opacity:.25; transform:scale(.7) rotate(0); } 50% { opacity:1; transform:scale(1.15) rotate(25deg); } }
+  @media (max-width:760px) {
+    .dau { flex-direction:column; min-height:0; }
+    .dau-anh { position:static; width:100%; height:auto; aspect-ratio:4/4.4; -webkit-mask-image:linear-gradient(#000 68%,transparent); mask-image:linear-gradient(#000 68%,transparent); }
+    .dau-chu { width:100%; padding:0 22px 30px; margin-top:-56px; }
+  }
+
+  .mo-ai { position:fixed; right:16px; bottom:16px; z-index:20; }
+  .hop-ai { position:fixed; right:16px; bottom:80px; z-index:20; width:min(380px,calc(100vw - 32px)); max-height:min(560px,calc(100vh - 110px)); display:flex; flex-direction:column; background:#fff; border:1px solid var(--vien); border-radius:24px; box-shadow:0 30px 70px -20px rgba(90,15,55,.55); overflow:hidden; }
+  .hop-ai[hidden] { display:none; }
+  .ai-dau { display:flex; gap:10px; align-items:center; padding:12px 16px; background:var(--nhat); font-weight:700; color:var(--dam); }
+  .ai-dau img { width:36px; height:36px; border-radius:50%; object-fit:cover; object-position:50% 18%; }
+  .ai-dau button { margin-left:auto; }
+  .ai-tin { flex:1; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px; min-height:160px; font-size:14px; }
+  .ai-tin div { max-width:88%; padding:10px 13px; border-radius:16px; background:#fdf4f7; white-space:pre-wrap; }
+  .ai-tin div.toi { align-self:flex-end; background:var(--mau-nut); color:#fff; }
+  .ai-nhap { display:flex; gap:6px; padding:10px; border-top:1px solid var(--vien); align-items:center; }
+  .ai-nhap input[type=text] { flex:1; min-width:0; padding:10px 12px; font-size:16px; }
+  .ai-nhap button { padding:9px 13px; }
+  .ai-nhap button[hidden] { display:none; }
+  .hop-ai > small { color:var(--phu); font-size:11px; text-align:center; padding:0 12px 8px; }
 
   .xem-thu, .buoc, .ghep, .cuoi { background:var(--the); backdrop-filter:blur(10px); border:1px solid #fff; border-radius:28px; padding:28px 22px; margin-top:22px; box-shadow:var(--bong); }
   .xem-thu { display:grid; gap:26px; align-items:center; }
@@ -69,6 +88,8 @@
   .tieu-de-buoc { display:flex; gap:14px; align-items:center; margin-bottom:16px; }
   .so { flex:none; width:46px; height:46px; border-radius:50%; background:var(--mau-nut); color:#fff; display:grid; place-items:center; font-family:"Playfair Display",serif; font-weight:800; font-size:20px; box-shadow:0 10px 20px -8px rgba(190,40,100,.7); }
   .tieu-de-buoc h2 { font-size:clamp(19px,3vw,25px); color:var(--dam); }
+  textarea { width:100%; padding:12px 16px; border:1px solid var(--vien); border-radius:14px; background:#fff; color:var(--chu); font:inherit; font-size:16px; resize:vertical; }
+  .hang-nut [hidden] { display:none; }
   ol.cach { padding-left:20px; } ol.cach li { margin-top:6px; }
   label { font-weight:600; font-size:14px; display:block; margin-bottom:6px; }
   input[type=text] { width:100%; padding:12px 16px; border:1px solid var(--vien); border-radius:14px; background:#fff; color:var(--chu); font:inherit; }
@@ -128,24 +149,38 @@
   </nav>
 
   <header class="dau">
-    <div>
+    <img class="dau-anh" src="diep-anh-dung.jpg" alt="Diệp Anh, nhân vật AI, ngồi ở bàn làm video">
+    <div class="dau-chu">
       <span class="nhan-nho">✦ Hướng dẫn AI cùng Diệp Anh</span>
-      <h1>Xây cả căn nhà<br>từ <em>một tấm ảnh</em></h1>
-      <p>Từ bãi đất trống lên khung bê tông, rồi hoàn thiện cả sân vườn. Chỉ cần một tấm ảnh, Google Flow và trang này để ghép thành video. Không cần biết dựng phim.</p>
-      <div class="hang-nut">
-        <a class="nut" href="#bat-dau">Bắt đầu làm ✦</a>
-        <a class="nut trang" href="#ghep">Đã có 3 đoạn, ghép ngay</a>
+      <h1>Xây cả căn nhà <em>từ một tấm ảnh</em></h1>
+      <p>Từ bãi đất trống lên khung bê tông, rồi hoàn thiện cả sân vườn. Bạn chỉ cần tả ngôi nhà mình muốn: AI viết câu lệnh ảnh, Google Flow tạo, trang này ghép thành video. Không cần biết dựng phim.</p>
+      <div class="so-lieu">
+        <div><b>1 ảnh</b>ra cả công trình</div>
+        <div><b>24 giây</b>video dọc 9:16</div>
+        <div><b>AI</b>trợ lý chỉ từng bước</div>
       </div>
+      <div class="hang-nut">
+        <a class="nut" href="#huong-dan">Bắt đầu làm ✦</a>
+        <button type="button" class="nut trang" data-mo-ai>Hỏi trợ lý AI</button>
+      </div>
+      <p style="font-size:14px"><a href="#ghep" style="color:#ffd98a">Đã có 3 đoạn video? Ghép ngay ↓</a></p>
     </div>
-    <div class="anh-dau">
-      <img src="diep-anh.jpg" alt="Diệp Anh, nhân vật AI, đeo tai nghe bên micro">
-      <div class="the-noi a"><b>24 giây</b>video dọc 9:16</div>
-      <div class="the-noi b"><b>1 ảnh</b>ra cả công trình</div>
-      <span class="lap-lanh" style="left:-18px;top:60px">✦</span>
-      <span class="lap-lanh" style="right:8px;top:-6px;animation-delay:-1s">✦</span>
-      <span class="lap-lanh" style="right:-14px;bottom:40px;animation-delay:-1.8s">✦</span>
-    </div>
+    <span class="lap-lanh" style="left:52%;top:44px">✦</span>
+    <span class="lap-lanh" style="left:24px;bottom:22px;animation-delay:-1.3s">✦</span>
   </header>
+
+  <section class="buoc" id="huong-dan">
+    <h2 style="color:var(--dam);font-size:clamp(21px,3.4vw,28px);margin-bottom:10px">Người mới? Đọc 1 phút này trước</h2>
+    <p class="ghi-chu">Cần có: điện thoại hoặc máy tính, một tài khoản Gmail để vào Google Flow. Tạo video trên Flow có thể tốn điểm (tín dụng), xem số điểm còn lại trước khi bấm tạo.</p>
+    <ol class="cach" style="margin-top:10px">
+      <li><b>Lấy ảnh gốc</b> (ngôi nhà đã hoàn thiện): nhờ AI viết câu lệnh, hoặc tìm trên Pinterest.</li>
+      <li><b>Chọn loại công trình:</b> chụp từ trên cao, từ mặt đất, hay nội thất.</li>
+      <li><b>Tạo ảnh A và ảnh B</b> trên Flow: bấm Sao chép, gắn ảnh gốc, dán, bấm tạo.</li>
+      <li><b>Tạo 3 đoạn video</b> trên Flow, đúng khung đầu và khung cuối, rồi tải về máy.</li>
+      <li><b>Ghép video:</b> kéo 3 đoạn vào trang này, bấm Ghép video, tải về và đăng.</li>
+    </ol>
+    <p style="margin-top:10px">Làm xong mỗi việc nhớ đánh dấu <b>"Đã tạo xong"</b>. Vướng ở đâu thì bấm <b>"✨ Hỏi trợ lý AI"</b> ở góc dưới màn hình.</p>
+  </section>
 
   <div class="muc-lon" id="bat-dau">
     <h2>Làm theo 5 bước</h2>
@@ -157,12 +192,23 @@
   </div>
 
   <section class="buoc">
-    <div class="tieu-de-buoc"><div class="so">1</div><h2>Lấy ảnh và mở Google Flow</h2></div>
-    <ol class="cach">
-      <li>Lên Pinterest, tìm một ảnh nhà <b>dọc</b>, thấy trọn căn nhà và sân, không chữ. Ảnh của người khác chỉ dùng làm tham khảo và nhớ ghi nguồn.</li>
+    <div class="tieu-de-buoc"><div class="so">1</div><h2>Lấy ảnh gốc: AI tạo hoặc tìm trên Pinterest</h2></div>
+    <p style="margin-bottom:12px"><b>Cách 1:</b> tả ngôi nhà, AI viết câu lệnh để tạo ảnh.</p>
+    <label for="mo-ta">Bạn muốn ngôi nhà như thế nào?</label>
+    <textarea id="mo-ta" rows="3" maxlength="300" placeholder="Ví dụ: biệt thự 2 tầng mái Nhật, sơn trắng kem, có hồ bơi và vườn cỏ, nhìn từ trên cao"></textarea>
+    <div class="hang-nut" style="margin-top:12px">
+      <button type="button" id="viet-lenh">✨ AI viết câu lệnh</button>
+      <button type="button" class="phu" id="mo-ta-mic" hidden>🎤 Nói</button>
+    </div>
+    <div class="ghi-chu" id="viet-tt" aria-live="polite">Mô tả được gửi tới Google Gemini để viết câu lệnh.</div>
+    <div id="lenh-goc"></div>
+    <ol class="cach" style="margin-top:16px">
       <li>Mở Flow, đăng nhập bằng Gmail của bạn.</li>
-      <li>Bấm <b>"Dự án mới"</b>, đặt tên ví dụ <b id="ten-flow">Timelapse biet-thu</b>, rồi tải ảnh lên.</li>
+      <li>Bấm <b>"Dự án mới"</b>, đặt tên ví dụ <b id="ten-flow">Timelapse biet-thu</b>.</li>
+      <li>Chọn <b>Hình ảnh · Nano Banana · 9:16 · x1</b>, dán câu lệnh ở trên, bấm tạo. Chưa ưng thì sửa mô tả rồi tạo lại.</li>
+      <li>Tải ảnh ưng nhất về: đó là <b>ảnh gốc</b> cho các bước sau.</li>
     </ol>
+    <p style="margin-top:18px"><b>Cách 2:</b> đã thích một kiểu nhà có sẵn thì lên Pinterest tìm ảnh <b>dọc</b>, thấy trọn căn nhà và sân, không chữ, rồi tải ảnh lên dự án Flow. Ảnh của người khác chỉ dùng làm tham khảo và nhớ ghi nguồn.</p>
     <div class="hang-nut" style="margin-top:16px">
       <a class="nut trang" href="https://www.pinterest.com/" target="_blank" rel="noopener">Mở Pinterest ↗</a>
       <a class="nut" href="https://flow.google.com/" target="_blank" rel="noopener">Mở Google Flow ↗</a>
@@ -173,8 +219,10 @@
     <div class="tieu-de-buoc"><div class="so">2</div><h2>Chọn loại công trình</h2></div>
     <div class="hang">
       <div>
-        <div class="tha-anh" id="tha-anh-goc" tabindex="0">Bấm hoặc kéo ảnh gốc vào đây để đối chiếu<br>(ảnh chỉ hiện trên máy bạn)</div>
+        <div class="tha-anh" id="tha-anh-goc" tabindex="0">Bấm hoặc kéo ảnh gốc vào đây để đối chiếu<br>(ảnh ở lại trên máy bạn)</div>
         <input type="file" id="anh-goc" accept="image/*" hidden>
+        <button type="button" class="phu" id="ai-xem-anh" style="margin-top:10px" hidden>✨ AI xem ảnh và chọn loại giúp</button>
+        <div class="ghi-chu">Chỉ khi bấm nút AI, ảnh thu nhỏ mới được gửi tới Google Gemini.</div>
       </div>
       <div>
         <label for="ten-du-an">Tên dự án</label>
@@ -236,6 +284,18 @@
   </section>
 
   <footer>Diệp Anh là nhân vật tạo bằng AI. Google Flow là sản phẩm của Google; trang này không liên kết với Google.</footer>
+</div>
+
+<button type="button" class="mo-ai" data-mo-ai>✨ Hỏi trợ lý AI</button>
+<div class="hop-ai" id="hop-ai" role="dialog" aria-label="Trợ lý AI" hidden>
+  <div class="ai-dau"><img src="diep-anh.jpg" alt="">Trợ lý AI của Diệp Anh<button type="button" class="phu" id="dong-ai" aria-label="Đóng">✕</button></div>
+  <div class="ai-tin" id="ai-tin" aria-live="polite"><div>Chào bạn! Bạn đang vướng ở bước nào? Gõ hoặc bấm micro để hỏi em nhé.</div></div>
+  <form class="ai-nhap" id="ai-form">
+    <input type="text" id="ai-cau" maxlength="300" placeholder="Ví dụ: nhà bị xây thừa thì làm sao?" autocomplete="off">
+    <button type="button" class="phu" id="ai-mic" aria-label="Nói" hidden>🎤</button>
+    <button type="submit" id="ai-gui">Gửi</button>
+  </form>
+  <small>Câu hỏi được gửi tới Google Gemini. Đừng gõ số điện thoại hay thông tin riêng. AI có thể trả lời sai.</small>
 </div>
 
 <script type="module">
@@ -360,6 +420,7 @@ function oTha(o, input, nhan) {
 oTha($("#tha-anh-goc"), $("#anh-goc"), (f) => {
   const img = new Image(); img.src = URL.createObjectURL(f); img.alt = "Ảnh gốc";
   $("#tha-anh-goc").replaceChildren(img);
+  anhGoc = f; $("#ai-xem-anh").hidden = false;
 });
 document.querySelectorAll(".o-video .tha-anh").forEach(o => {
   const i = +o.dataset.doan, input = o.nextElementSibling;
@@ -385,6 +446,94 @@ function doiSoDoan(n) {
 $("#them-doan").onclick = () => doiSoDoan(soDoan + 1);
 $("#bot-doan").onclick = () => doiSoDoan(soDoan - 1);
 veLenh();
+
+// ---------- Trợ lý AI (chạy bên app chỉnh ảnh, nơi đã có sẵn key) ----------
+const MAY_CHU_AI = "https://the-skill-diep-anh-ban.vercel.app/api/tro-ly-xay";
+let anhGoc = null, dangHoi = false;
+const moAI = () => { $("#hop-ai").hidden = false; $("#ai-cau").focus(); };
+document.querySelectorAll("[data-mo-ai]").forEach(b => (b.onclick = moAI));
+$("#dong-ai").onclick = () => ($("#hop-ai").hidden = true);
+function themTin(chu, toi) {
+  const d = document.createElement("div"); d.textContent = chu; if (toi) d.className = "toi";
+  $("#ai-tin").append(d); $("#ai-tin").scrollTop = $("#ai-tin").scrollHeight; return d;
+}
+async function hoiAI(cauHoi, anh) {
+  if (dangHoi) return;
+  dangHoi = true; $("#ai-gui").disabled = $("#ai-xem-anh").disabled = true;
+  moAI(); themTin(cauHoi || "Xem giúp mình ảnh này.", true);
+  const cho = themTin("Em đang nghĩ…");
+  try {
+    const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cauHoi, anh }) });
+    const kq = await r.json();
+    if (!r.ok) throw new Error(kq.loi);
+    cho.textContent = kq.chu;
+    const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
+    if (o) { o.checked = true; veLenh(); themTin("Em đã chọn sẵn loại công trình ở bước 2 cho bạn ✓"); }
+  } catch (e) { cho.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
+  finally { dangHoi = false; $("#ai-gui").disabled = $("#ai-xem-anh").disabled = false; $("#ai-tin").scrollTop = $("#ai-tin").scrollHeight; }
+}
+$("#ai-form").onsubmit = (e) => {
+  e.preventDefault();
+  const c = $("#ai-cau").value.trim();
+  if (c && !dangHoi) { $("#ai-cau").value = ""; hoiAI(c); }
+};
+$("#ai-xem-anh").onclick = async () => {
+  try {
+    const bm = await createImageBitmap(anhGoc), k = Math.min(1, 768 / Math.max(bm.width, bm.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
+    c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
+    hoiAI("", c.toDataURL("image/jpeg", .8).split(",")[1]);
+  } catch { moAI(); themTin("Em không đọc được ảnh này, bạn thử ảnh JPG hoặc PNG nhé."); }
+};
+const Nghe = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (Nghe) {
+  const mic = $("#ai-mic"); mic.hidden = false;
+  mic.onclick = () => {
+    const n = new Nghe(); n.lang = "vi-VN";
+    n.onresult = (e) => ($("#ai-cau").value = e.results[0][0].transcript.slice(0, 300));
+    n.onerror = () => themTin("Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé.");
+    n.onend = () => (mic.textContent = "🎤");
+    mic.textContent = "● Nói đi"; n.start();
+  };
+}
+
+// ---------- AI viết câu lệnh ảnh gốc ----------
+function veLenhGoc(lenh) {
+  const d = document.createElement("div"); d.className = "lenh";
+  const dau = document.createElement("div"); dau.className = "lenh-dau";
+  const t = document.createElement("b"); t.textContent = "Câu lệnh tạo ảnh gốc";
+  dau.append(t, nutChep(lenh));
+  const p = document.createElement("pre"); p.textContent = lenh;
+  d.append(dau, p); $("#lenh-goc").replaceChildren(d);
+}
+if (nho.moTa) $("#mo-ta").value = nho.moTa;
+if (nho.lenhGoc) veLenhGoc(nho.lenhGoc);
+$("#viet-lenh").onclick = async () => {
+  const moTa = $("#mo-ta").value.trim(), tt = $("#viet-tt"), nut = $("#viet-lenh");
+  if (!moTa) { tt.textContent = "Bạn tả ngôi nhà vài chữ trước nhé."; $("#mo-ta").focus(); return; }
+  nut.disabled = true; tt.textContent = "Em đang viết câu lệnh…";
+  try {
+    const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ viec: "viet-lenh", cauHoi: moTa }) });
+    const kq = await r.json();
+    if (!r.ok) throw new Error(kq.loi);
+    tt.textContent = kq.chu || (kq.lenh ? "Xong rồi, bạn sao chép câu lệnh bên dưới." : "Bạn tả rõ hơn giúp em nhé.");
+    if (!kq.lenh) return;
+    veLenhGoc(kq.lenh); ghiNho({ moTa, lenhGoc: kq.lenh });
+    const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
+    if (o) { o.checked = true; veLenh(); }
+  } catch (e) { tt.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
+  finally { nut.disabled = false; }
+};
+if (Nghe) {
+  const mic = $("#mo-ta-mic"); mic.hidden = false;
+  mic.onclick = () => {
+    const n = new Nghe(); n.lang = "vi-VN";
+    n.onresult = (e) => ($("#mo-ta").value = ($("#mo-ta").value + " " + e.results[0][0].transcript).trim().slice(0, 300));
+    n.onerror = () => ($("#viet-tt").textContent = "Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé.");
+    n.onend = () => (mic.textContent = "🎤 Nói");
+    mic.textContent = "● Nói đi"; n.start();
+  };
+}
 
 // ---------- Ghép bằng FFmpeg chạy trong trình duyệt ----------
 let ff = null;
