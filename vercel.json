@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "diepanhai.vercel.app" }],
+      "destination": "/xaynha/",
+      "permanent": false
+    }
+  ]
+}
