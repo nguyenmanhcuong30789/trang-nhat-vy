@@ -238,6 +238,11 @@
           <label><input type="radio" name="loai" value="nha-ngang">🏡 Nhà, biệt thự chụp từ mặt đất</label>
           <label><input type="radio" name="loai" value="noi-that">🛋️ Nội thất, ảnh trong phòng</label>
         </div>
+        <label style="margin-top:14px">Ảnh 1 (cảnh mở đầu) trông thế nào?</label>
+        <div class="chon-loai" id="chon-canh"></div>
+        <label for="canh-khac" style="margin-top:10px">Ý của riêng bạn (gõ tiếng Việt được)</label>
+        <input type="text" id="canh-khac" maxlength="200" placeholder="Ví dụ: có con trâu đứng cạnh vũng bùn" autocomplete="off">
+        <div class="ghi-chu">Không chọn gì thì Ảnh 1 như mẫu cũ. Chọn nhiều ý cùng lúc được. Đổi ý thì tạo lại ảnh và video.</div>
         <label style="margin-top:14px">Bạn muốn làm mấy video?</label>
         <div class="chon-so">
           <label><input type="radio" name="so-video" value="3" checked><b>3 video</b><small>24 giây · 2 ảnh</small></label>
@@ -391,11 +396,54 @@ function danhSo({ anh, video }, n) {
     })
   };
 }
+// ---------- Cảnh mở đầu tự chọn cho Ảnh 1 ----------
+const CANH = {
+  nha: [
+    { id: "rac", ten: "🗑️ Bãi rác", anh: "the plot is a filthy rubbish dump: big piles of household garbage, plastic bags, old tyres and broken furniture" },
+    { id: "bun", ten: "🛤️ Đường bùn đất", anh: "the road leading to the plot is a muddy dirt road with deep tyre ruts and brown puddles", duong: true },
+    { id: "ngap", ten: "💧 Đầm lầy, ngập nước", anh: "the plot is a flooded swamp with stagnant brown water, reeds and mud" },
+    { id: "co", ten: "🌿 Cỏ dại um tùm", anh: "the plot is completely overgrown with tall wild grass, thorny bushes and vines" },
+    { id: "nat", ten: "🏚️ Nhà cũ đổ nát", anh: "a small collapsed old house stands on the plot, with a broken rusty roof, cracked walls and rubble" }
+  ],
+  "noi-that": [
+    { id: "rac", ten: "🗑️ Phòng ngập rác", anh: "the floor is covered with piles of garbage, plastic bags, old boxes and broken furniture" },
+    { id: "moc", ten: "🧱 Tường mốc, bong tróc", anh: "the walls and ceiling are covered in black mould, water stains and peeling paint" },
+    { id: "ngap", ten: "💧 Sàn ngập nước bẩn", anh: "the floor is flooded with dirty brown water and mud" },
+    { id: "nat", ten: "🏚️ Đổ nát, mạng nhện", anh: "the room is derelict, with a partly fallen ceiling, broken windows, rubble and thick cobwebs" }
+  ]
+};
+const nhomCanh = (k) => (k === "noi-that" ? "noi-that" : "nha");
+function canhChon(k) {
+  const chon = CANH[nhomCanh(k)].filter((c) => docNho().canh?.includes(c.id));
+  return { chon, them: (docNho().canhKhac || "").trim() };
+}
+function doiCanh({ anh, video }, k, n) {
+  const { chon, them } = canhChon(k);
+  if (!chon.length && !them) return { anh, video };
+  const trong = k === "noi-that", bay = k === "flycam";
+  const duong = chon.some((c) => c.duong);
+  const tenCanh = chon.map((c) => c.ten.replace(/^\S+ /, "").toLowerCase()).join(", ") || "theo ý bạn";
+  const ta = [...chon.map((c) => c.anh), them && `extra details requested by the user, written in Vietnamese: "${them}"`].filter(Boolean).join("; ");
+  const moDau = trong
+    ? `Create an image of this exact same room BEFORE renovation, from the exact same camera angle and framing. It is an abandoned, unfinished room with no new furniture or decorations, and ${ta}. Same room shape and window positions as the reference. Realistic photo, vertical 9:16, no text. STRICT CONSISTENCY: use the attached photo as the master reference for camera position, lens, framing, room size, walls and openings.`
+    : `${NHA(bay)}, BEFORE the house was built. The building, its garden and its yard do not exist yet: ${ta}. Realistic photo, vertical 9:16, no text. STRICT CONSISTENCY: use the attached photo as the master reference for camera position, height, angle, lens, framing and the position of the plot. Neighbouring houses, distant trees, mountains and sky stay in the same places; the road keeps the same route and width. Do not add any new building.`;
+  const anhMoi = anh.map((x, i) => {
+    if (i === 0) return { ten: `Ảnh A · ${tenCanh}`, lenh: moDau };
+    return { ...x, lenh: x.lenh + " Exception to the rules above: all the garbage, water, weeds and ruins of the starting scene have already been completely cleared." + (duong ? " The road in front of the plot is still a muddy dirt road with tyre ruts and puddles." : "") };
+  });
+  const video2 = video.map((x, i) => {
+    if (i === 0) return { ...x, ten: `Đoạn 1 · dọn ${tenCanh} → ${x.ten.split("→ ")[1] ?? "bước tiếp"}`,
+      lenh: x.lenh.replace("On the empty site", "On the site").replace("Starting from the raw unfinished room", "Starting from the start frame") + ` Before any building work, ${trong ? "workers" : "trucks, excavators and workers"} clear away everything that makes the start frame look abandoned (${ta}), loading it up and taking it out of view, then the work continues as described. This clearing is allowed and is not a morph or a cut.` };
+    if (duong && i === n - 2) return { ...x, lenh: x.lenh + " Exception: the muddy road is levelled and paved by road workers and a road roller, matching the end frame." };
+    return x;
+  });
+  return { anh: anhMoi, video: video2 };
+}
 function boLenh(k, n) {
   const L = LENH[k], them = THEM[k], trong = k === "noi-that";
   const A = { khoa: "A", ten: L.anh[0].ten.split("· ")[1], lenh: L.anh[0].lenh };
   const B = { khoa: trong ? "trong" : "tho", ten: L.anh[1].ten.split("· ")[1], lenh: L.anh[1].lenh };
-  if (n === 3) return danhSo(L, n);
+  if (n === 3) return danhSo(doiCanh(L, k, n), n);
   const moc = (khoa) => ({ khoa, ...them[khoa], lenh: them[khoa].lenh + KHOA_ANH });
   const ds = trong ? (n === 4 ? [A, moc("trat"), B] : [A, moc("trat"), B, moc("nua")])
                    : (n === 4 ? [A, B, moc("son")] : [A, moc("mong"), B, moc("son")]);
@@ -409,7 +457,7 @@ function boLenh(k, n) {
       lenh: `Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the start frame, ${loaiViec[sau.khoa]}, until it looks exactly like the end frame. Realistic, minimal effects, no text.` + KHOA_VIDEO };
   });
   video.push({ ...L.video[2], ten: L.video[2].ten.replace("Đoạn 3", `Đoạn ${n}`) });
-  return danhSo({ anh, video }, n);
+  return danhSo(doiCanh({ anh, video }, k, n), n);
 }
 
 // Câu khoá chống "xây thừa" và cảnh vật lệch nhau (đúc từ skill dựng timelapse của Xưởng Facebook)
@@ -466,6 +514,24 @@ function theLenh(khoa, tieuDe, phu, lenh) {
   x.append(cb, document.createTextNode(" Đã tạo xong"));
   d.append(dau, p, x); return d;
 }
+function veCanh() {
+  const k = loai(), o = $("#chon-canh"), da = docNho().canh || [];
+  o.replaceChildren(...CANH[nhomCanh(k)].map((c) => {
+    const l = document.createElement("label"), i = document.createElement("input");
+    i.type = "checkbox"; i.checked = da.includes(c.id);
+    i.onchange = () => {
+      const cu = (docNho().canh || []).filter((id) => id !== c.id);
+      ghiNho({ canh: i.checked ? [...cu, c.id] : cu }); boDanhDau(); veLenh();
+    };
+    l.append(i, document.createTextNode(c.ten)); return l;
+  }));
+}
+// Đổi cảnh thì ảnh đầu và đoạn đầu phải tạo lại
+function boDanhDau() {
+  const m = docNho().xong || {};
+  for (const khoa of Object.keys(m)) if (/-(anh|video)-0$/.test(khoa)) delete m[khoa];
+  ghiNho({ xong: m });
+}
 function veLenh() {
   const k = loai(), L = boLenh(k, soDoan), ten = tenDuAn();
   $("#so-anh").textContent = L.anh.length; $("#so-doan").textContent = soDoan;
@@ -480,7 +546,9 @@ function veLenh() {
 }
 const doan = [null, null, null, null, null];
 let soDoan = [3, 4, 5].includes(nho.soDoan) ? nho.soDoan : 3;
-document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = veLenh);
+document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = () => { veCanh(); veLenh(); });
+if (nho.canhKhac) $("#canh-khac").value = nho.canhKhac;
+$("#canh-khac").oninput = () => { ghiNho({ canhKhac: $("#canh-khac").value }); boDanhDau(); veLenh(); };
 $("#ten-du-an").oninput = veLenh;
 
 // ---------- Ô thả tệp ----------
@@ -524,6 +592,7 @@ function doiSoDoan(n) {
 $("#them-doan").onclick = () => doiSoDoan(soDoan + 1);
 $("#bot-doan").onclick = () => doiSoDoan(soDoan - 1);
 document.querySelectorAll("input[name=so-video]").forEach(r => (r.onchange = () => doiSoDoan(+r.value)));
+veCanh();
 doiSoDoan(soDoan);
 
 // ---------- Trợ lý AI (chạy bên app chỉnh ảnh, nơi đã có sẵn key) ----------
@@ -547,7 +616,7 @@ async function hoiAI(cauHoi, anh) {
     if (!r.ok) throw new Error(kq.loi);
     cho.textContent = kq.chu;
     const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
-    if (o) { o.checked = true; veLenh(); themTin("Em đã chọn sẵn loại công trình ở bước 2 cho bạn ✓"); }
+    if (o) { o.checked = true; veCanh(); veLenh(); themTin("Em đã chọn sẵn loại công trình ở bước 2 cho bạn ✓"); }
   } catch (e) { cho.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
   finally { dangHoi = false; $("#ai-gui").disabled = $("#ai-xem-anh").disabled = false; $("#ai-tin").scrollTop = $("#ai-tin").scrollHeight; }
 }
@@ -599,7 +668,7 @@ $("#viet-lenh").onclick = async () => {
     if (!kq.lenh) return;
     veLenhGoc(kq.lenh); ghiNho({ moTa, lenhGoc: kq.lenh });
     const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
-    if (o) { o.checked = true; veLenh(); }
+    if (o) { o.checked = true; veCanh(); veLenh(); }
   } catch (e) { tt.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
   finally { nut.disabled = false; }
 };
