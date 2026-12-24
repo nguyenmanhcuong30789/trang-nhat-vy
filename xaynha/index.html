@@ -116,6 +116,8 @@
   .cuoi p { margin:10px auto 18px; max-width:560px; }
   footer { padding:28px 0 44px; color:var(--phu); font-size:13px; text-align:center; }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+  .them-bot { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+  .o-video > [hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -206,15 +208,18 @@
       <img src="diep-anh-dung.jpg" alt="">
       <div>
         <span class="nhan-nho">✦ Bước 5 · Chỗ ghép video</span>
-        <h2 style="margin-top:10px">Kéo 3 đoạn vào đây</h2>
-        <p class="ghi-chu">Thả đúng thứ tự 1 → 2 → 3, rồi bấm <b>Ghép video</b>. Video được ghép ngay trong trình duyệt, không gửi đi đâu.</p>
+        <h2 style="margin-top:10px">Kéo các đoạn video vào đây</h2>
+        <p class="ghi-chu">Thả đúng thứ tự từ đoạn 1 trở đi, rồi bấm <b>Ghép video</b>. Video được ghép ngay trong trình duyệt, không gửi đi đâu.</p>
       </div>
     </div>
     <div class="o-video">
       <div><div class="tha-anh" data-doan="0" tabindex="0">Đoạn 1</div><input type="file" accept="video/*" hidden></div>
       <div><div class="tha-anh" data-doan="1" tabindex="0">Đoạn 2</div><input type="file" accept="video/*" hidden></div>
       <div><div class="tha-anh" data-doan="2" tabindex="0">Đoạn 3</div><input type="file" accept="video/*" hidden></div>
+      <div hidden><div class="tha-anh" data-doan="3" tabindex="0">Đoạn 4</div><input type="file" accept="video/*" hidden></div>
+      <div hidden><div class="tha-anh" data-doan="4" tabindex="0">Đoạn 5</div><input type="file" accept="video/*" hidden></div>
     </div>
+    <div class="them-bot"><button type="button" class="phu" id="them-doan">+ Thêm đoạn</button><button type="button" class="phu" id="bot-doan" hidden>− Bớt đoạn</button><span class="ghi-chu">Ghép được từ 3 đến 5 đoạn.</span></div>
     <label class="tuy-chon"><input type="checkbox" id="len-1080" checked>
       <span><b>Phóng lên 1080 × 1920</b> (nét, đúng chuẩn Shorts/Reels, mất vài phút). Bỏ chọn để ghép nhanh.</span></label>
     <button id="nut-ghep" disabled>✦ Ghép video ✦</button>
@@ -325,10 +330,11 @@ function veLenh() {
   L.anh.forEach((x, i) => a.append(theLenh(`${k}-anh-${i}`, x.ten, "Gắn ảnh gốc vào câu lệnh", x.lenh)));
   const v = $("#lenh-video"); v.innerHTML = "";
   L.video.forEach((x, i) => v.append(theLenh(`${k}-video-${i}`, x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Tải về, đặt tên ${i + 1}_${ten}.mp4`, x.lenh)));
-  document.querySelectorAll(".o-video .tha-anh").forEach((o, i) => { if (!doan[i]) o.innerHTML = `Đoạn ${i + 1}<br><small>${L.video[i].ten.split("· ")[1]}</small>`; });
+  document.querySelectorAll(".o-video .tha-anh").forEach((o, i) => { if (!doan[i]) o.innerHTML = `Đoạn ${i + 1}<br><small>${L.video[i]?.ten.split("· ")[1] ?? "đoạn thêm"}</small>`; });
   capNhatTienTrinh();
 }
-const doan = [null, null, null];
+const doan = [null, null, null, null, null];
+let soDoan = 3;
 document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = veLenh);
 $("#ten-du-an").oninput = veLenh;
 
@@ -354,10 +360,20 @@ document.querySelectorAll(".o-video .tha-anh").forEach(o => {
   });
 });
 function capNhatNut() {
-  const du = doan.every(Boolean);
+  const chon = doan.slice(0, soDoan);
+  const du = chon.every(Boolean);
   $("#nut-ghep").disabled = !du;
-  $("#trang-thai").textContent = du ? "Sẵn sàng ghép." : `Cần đủ 3 đoạn video (đã có ${doan.filter(Boolean).length}/3).`;
+  $("#trang-thai").textContent = du ? "Sẵn sàng ghép." : `Cần đủ ${soDoan} đoạn video (đã có ${chon.filter(Boolean).length}/${soDoan}).`;
 }
+function doiSoDoan(n) {
+  soDoan = Math.min(5, Math.max(3, n));
+  document.querySelectorAll(".o-video > div").forEach((d, i) => (d.hidden = i >= soDoan));
+  $("#them-doan").hidden = soDoan === 5;
+  $("#bot-doan").hidden = soDoan === 3;
+  capNhatNut();
+}
+$("#them-doan").onclick = () => doiSoDoan(soDoan + 1);
+$("#bot-doan").onclick = () => doiSoDoan(soDoan - 1);
 veLenh();
 
 // ---------- Ghép bằng FFmpeg chạy trong trình duyệt ----------
@@ -381,34 +397,36 @@ function doDai(file) {
 let ghiLog = null;
 async function ghep(tep, len1080, baoTinh, baoTienDo) {
   const f = await moFFmpeg(baoTinh);
-  const tong = (await Promise.all(tep.map(doDai))).reduce((a, b) => a + b, 0) || 24;
+  const tong = (await Promise.all(tep.map(doDai))).reduce((a, b) => a + b, 0) || 8 * tep.length;
+  const n = tep.length, so = [...tep.keys()];
+  const tenTep = so.map(i => `${i + 1}.mp4`);
   if (ghiLog) f.off("log", ghiLog);
   ghiLog = ({ message }) => {
     const m = /time=(\d+):(\d+):([\d.]+)/.exec(message);
     if (m) baoTienDo(Math.min(1, (+m[1] * 3600 + +m[2] * 60 + +m[3]) / tong));
   };
   f.on("log", ghiLog);
-  for (let i = 0; i < 3; i++) await f.writeFile(`${i + 1}.mp4`, new Uint8Array(await tep[i].arrayBuffer()));
+  for (let i = 0; i < n; i++) await f.writeFile(`${i + 1}.mp4`, new Uint8Array(await tep[i].arrayBuffer()));
   const ra = "ra.mp4";
   let ma;
   if (!len1080) {
     baoTinh("Đang ghép nhanh (giữ nguyên chất lượng gốc)…");
-    await f.writeFile("ds.txt", new TextEncoder().encode("file '1.mp4'\nfile '2.mp4'\nfile '3.mp4'\n"));
+    await f.writeFile("ds.txt", new TextEncoder().encode(tenTep.map(t => `file '${t}'\n`).join("")));
     ma = await f.exec(["-f", "concat", "-safe", "0", "-i", "ds.txt", "-c", "copy", "-movflags", "+faststart", ra]);
   } else {
     baoTinh("Đang phóng lên 1080×1920 và ghép (vài phút, đừng đóng trang)…");
-    const v = [0, 1, 2].map(i => `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p[v${i}]`).join(";");
-    const chung = ["-i", "1.mp4", "-i", "2.mp4", "-i", "3.mp4"];
+    const v = so.map(i => `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p[v${i}]`).join(";");
+    const chung = tenTep.flatMap(t => ["-i", t]);
     const duoi = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
-    ma = await f.exec([...chung, "-filter_complex", `${v};[v0][0:a][v1][1:a][v2][2:a]concat=n=3:v=1:a=1[v][a]`, "-map", "[v]", "-map", "[a]", ...duoi, "-c:a", "aac", "-b:a", "192k", ra]);
+    ma = await f.exec([...chung, "-filter_complex", `${v};${so.map(i => `[v${i}][${i}:a]`).join("")}concat=n=${n}:v=1:a=1[v][a]`, "-map", "[v]", "-map", "[a]", ...duoi, "-c:a", "aac", "-b:a", "192k", ra]);
     if (ma !== 0) {
       baoTinh("Video không có tiếng, đang ghép phần hình…"); baoTienDo(0);
-      ma = await f.exec([...chung, "-filter_complex", `${v};[v0][v1][v2]concat=n=3:v=1:a=0[v]`, "-map", "[v]", ...duoi, ra]);
+      ma = await f.exec([...chung, "-filter_complex", `${v};${so.map(i => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0[v]`, "-map", "[v]", ...duoi, ra]);
     }
   }
   if (ma !== 0) throw new Error("FFmpeg báo lỗi khi ghép (mã " + ma + ").");
   const du = await f.readFile(ra);
-  for (const t of ["1.mp4", "2.mp4", "3.mp4", "ds.txt", ra]) { try { await f.deleteFile(t); } catch {} }
+  for (const t of [...tenTep, "ds.txt", ra]) { try { await f.deleteFile(t); } catch {} }
   return new Blob([du.buffer], { type: "video/mp4" });
 }
 window.__ghepTimelapse = ghep; // để kiểm thử
@@ -423,7 +441,7 @@ $("#nut-ghep").onclick = async () => {
     tt.textContent = `${chu} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` + (td.value > 0 ? ` · ${Math.round(td.value * 100)}%` : "");
   }, 1000);
   try {
-    const blob = await ghep(doan, $("#len-1080").checked, (s) => (chu = s, tt.textContent = s), (p) => (td.value = p));
+    const blob = await ghep(doan.slice(0, soDoan), $("#len-1080").checked, (s) => (chu = s, tt.textContent = s), (p) => (td.value = p));
     clearInterval(dongHo);
     const url = URL.createObjectURL(blob), ten = `timelapse-${tenDuAn()}_hoan-chinh.mp4`;
     const giay = Math.round((performance.now() - batDau) / 1000);
