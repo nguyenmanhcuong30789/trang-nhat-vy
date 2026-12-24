@@ -251,6 +251,7 @@
   <section class="buoc">
     <div class="tieu-de-buoc"><div class="so">3</div><h2>Tạo <span id="so-anh">2</span> ảnh trung gian trên Flow</h2></div>
     <div class="cai-dat">Trong Flow chọn <b>Hình ảnh · Nano Banana · 9:16 · x1</b>. Gắn ảnh gốc, dán câu lệnh, bấm tạo.</div>
+    <p class="ghi-chu" style="margin-top:10px">Số ảnh là <b>thứ tự ghép</b>: Ảnh 1, Ảnh 2… và <b>ảnh gốc là số cuối cùng</b>. Đoạn 1 đi từ Ảnh 1 sang Ảnh 2, đoạn 2 từ Ảnh 2 sang Ảnh 3, cứ thế tiếp. Số cũng nằm sẵn ở đầu câu lệnh để bạn nhận ra trong Flow.</p>
     <div id="lenh-anh"></div>
     <div class="canh-bao">Các ảnh trung gian phải <b>cùng góc máy</b> và cùng hình dáng công trình với ảnh gốc. Lệch thì tạo lại.</div>
   </section>
@@ -379,11 +380,22 @@ const VIEC = {
     goc: "the remaining furniture, rug, plants and lamps move into place by itself one piece after another"
   }
 };
+// Đánh số theo thứ tự ghép: Ảnh 1, 2…, ảnh gốc là số cuối; Đoạn i đi từ Ảnh i sang Ảnh i+1
+function danhSo({ anh, video }, n) {
+  const so = (s) => s.replace(/Ảnh ([A-D])/, (_, c) => "Ảnh " + ("ABCD".indexOf(c) + 1)).replace("Ảnh gốc", `Ảnh ${n} (ảnh gốc)`);
+  return {
+    anh: anh.map((x, i) => ({ ten: so(x.ten), lenh: `[Ảnh ${i + 1} - sorting label only, never write it in the picture] ${x.lenh}` })),
+    video: video.map((x, i) => {
+      const nhan = i < n - 1 ? `Đoạn ${i + 1}: Ảnh ${i + 1} → Ảnh ${i + 2}` : `Đoạn ${n}: Ảnh ${n}`;
+      return { ...x, dau: so(x.dau), cuoi: so(x.cuoi), lenh: `[${nhan} - sorting label only, no on-screen text] ${x.lenh}` };
+    })
+  };
+}
 function boLenh(k, n) {
   const L = LENH[k], them = THEM[k], trong = k === "noi-that";
   const A = { khoa: "A", ten: L.anh[0].ten.split("· ")[1], lenh: L.anh[0].lenh };
   const B = { khoa: trong ? "trong" : "tho", ten: L.anh[1].ten.split("· ")[1], lenh: L.anh[1].lenh };
-  if (n === 3) return { anh: L.anh, video: L.video };
+  if (n === 3) return danhSo(L, n);
   const moc = (khoa) => ({ khoa, ...them[khoa], lenh: them[khoa].lenh + KHOA_ANH });
   const ds = trong ? (n === 4 ? [A, moc("trat"), B] : [A, moc("trat"), B, moc("nua")])
                    : (n === 4 ? [A, B, moc("son")] : [A, moc("mong"), B, moc("son")]);
@@ -397,7 +409,7 @@ function boLenh(k, n) {
       lenh: `Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the start frame, ${loaiViec[sau.khoa]}, until it looks exactly like the end frame. Realistic, minimal effects, no text.` + KHOA_VIDEO };
   });
   video.push({ ...L.video[2], ten: L.video[2].ten.replace("Đoạn 3", `Đoạn ${n}`) });
-  return { anh, video };
+  return danhSo({ anh, video }, n);
 }
 
 // Câu khoá chống "xây thừa" và cảnh vật lệch nhau (đúc từ skill dựng timelapse của Xưởng Facebook)
