@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Văn phòng 3D – Công ty một người</title>
+<meta name="description" content="Văn phòng 3D của công ty một người: 6 phòng, 19 bạn trợ lý AI trên tầng thượng toà tháp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17308a">
+<meta property="og:title" content="Văn phòng 3D – Công ty một người">
+<meta property="og:description" content="6 phòng, 19 bạn trợ lý AI trên tầng thượng toà tháp.">
+<meta property="og:image" content="https://cuongai.vercel.app/van-phong/app/anh-bia.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="app/icon-192.png"><link rel="apple-touch-icon" href="app/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Văn phòng 3D">
+<meta name="claude:search" content="Văn phòng 3D của công ty một người: sáu phòng ban, 19 nhân vật AI ngồi bàn, bàn duyệt ở giữa. Bấm vào phòng hoặc nhân vật để xem vai trò và chép câu giao việc, xoay cảnh, quay vòng tự động để quay video. Màu xanh dương đậm và vàng. Còn gọi là văn phòng ảo, agent office, sơ đồ đội agent.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:400;font-display:swap;src:url(thu-vien/BeVietnamPro-Regular.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:600;font-display:swap;src:url(thu-vien/BeVietnamPro-SemiBold.ttf)}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;font-display:swap;src:url(thu-vien/BeVietnamPro-ExtraBold.ttf)}
+:root{color-scheme:light;--blue:#1e3a8a;--deep:#142a68;--sun:#facc15;--ink:#14204a;--soft:#4b5678}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 330px;overflow:hidden}
+#stage{position:relative;overflow:hidden;background:linear-gradient(#17308a,#2b4590)}
+#stage canvas{display:block;touch-action:none}
+h1{position:absolute;left:20px;top:16px;margin:0;color:#fff;font-size:clamp(24px,3vw,36px);line-height:1.1;font-weight:800;pointer-events:none}
+#tags{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;white-space:nowrap;font-size:13px;font-weight:600;line-height:1.2;padding:2px 7px;border-radius:9px;background:#fff;color:var(--ink);will-change:transform}
+.tag.room{background:var(--deep);color:#fff;font-weight:800;font-size:14px;padding:4px 11px;border-radius:6px}
+.tag.work{background:#15803d;color:#fff}
+.tag.boss,.tag.on{background:var(--sun);color:var(--ink)}
+.co3d h1{clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#tools{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px "Be Vietnam Pro",system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:#e6ecfb}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sun)}
+[hidden]{display:none!important}
+aside{background:#fff;padding:20px;overflow:auto}
+aside h2{font-size:22px;line-height:1.2;margin:0 0 4px;font-weight:800}
+aside p{margin:0 0 12px;color:var(--soft)}
+#card{background:var(--sun);margin:-20px -20px 18px;padding:20px}#card p{color:var(--ink)}
+#card q{display:block;quotes:none;background:#fff;border-radius:8px;padding:10px 12px;margin:0 0 10px;font-size:15px}
+.grp{border-top:1px solid #cbd3ea;padding:6px 0 10px}
+.grp>button{width:100%;text-align:left;background:none;padding:0;font-weight:800;font-size:16px}
+.ppl{display:flex;flex-wrap:wrap;gap:6px}.ppl button{padding:0 12px;font-size:14px;background:#e6ecfb}.ppl button[aria-pressed=true]{background:var(--sun)}
+.ppl button.work{background:#15803d;color:#fff}.ppl button.work[aria-pressed=true]{outline:3px solid var(--sun)}
+#card .st{font-weight:600}#card .st::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#fff;border:2px solid var(--ink)}#card .st.work::before{background:#15803d;border-color:#15803d}
+.note{font-size:13px}
+body.film{grid-template-columns:minmax(0,1fr)}body.film aside{display:none}
+body.film.idle #tools{opacity:0}body.film.idle{cursor:none}
+#err{position:absolute;inset:auto 20px 50%;color:#fff;font-size:18px}
+@media(max-width:860px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:58% 42%}body.film{grid-template-rows:100%}#tools{left:10px;bottom:10px}#tools{gap:6px}#tools button{padding:0 9px;font-size:13px}.tag{font-size:13px;padding:1px 5px}.tag.room{font-size:13px;padding:2px 7px}}
+</style></head><body>
+<main id="stage"><h1>Công ty một người</h1><div id="tags"></div>
+<div id="tools"><button id="all">Toàn cảnh</button><button id="spin" aria-pressed="false">Quay vòng</button><button id="film" aria-pressed="false">Quay video</button><button id="cai" hidden>Cài app</button></div></main>
+<aside><div id="card" aria-live="polite"></div><div id="list"></div><p class="note">Hộp vàng chạy trên sàn là đường đi của một bài: tìm ý, làm, anh duyệt, đăng, ghi khách, ghi tiền. <span id="src"></span></p></aside>
+<script src="thu-vien/three.min.js"></script>
+<script src="thu-vien/OrbitControls.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+// tên, tên ngắn, việc, câu giao việc mẫu
+const R=[
+{n:"Nghiên cứu và nội dung",s:"Nội dung",x:-1,z:-1,p:[
+["Phương Dung","Dung","Nghiên cứu trend, tìm ý tưởng","Tìm 5 ý tưởng video đang lên tuần này, ghi rõ vì sao."],
+["Phương Khanh","Khanh","Viết bài, đổi một bài thành nhiều bản","Viết 3 lời đăng cho video quán nấm kính."]]},
+{n:"Sáng tạo",s:"Sáng tạo",x:0,z:-1,p:[
+["Phương Ngọc","Ngọc","Ảnh bán hàng","Làm poster cho sản phẩm trong ảnh này."],
+["Phương Mai","Mai","Ảnh khung cho video timelapse","Làm bộ ảnh khung cho video nhà vườn."],
+["Phương Linh","Linh","Dựng Reels timelapse","Ghép bộ ảnh khung này thành Reel 9:16."],
+["Phương Chi","Chi","YouTube Diệp Anh, dựng video, lồng tiếng","Làm tiếp các clip Diệp Anh còn lại."],
+["Phương Hà","Hà","Kiểm nội dung trước khi anh duyệt","Kiểm bài này, báo lỗi chữ và lỗi hình."]]},
+{n:"Phân phối",s:"Phân phối",x:1,z:-1,p:[
+["Phương Nhi","Nhi","Chăm kênh TikTok, hẹn lịch","Xem lịch TikTok tuần này còn trống giờ nào."],
+["Phương Vy","Vy","Trả lời bình luận Facebook","Tổng hợp bình luận mới, soạn câu trả lời."],
+["Nhã Uyên Timelapse","Timelapse","Agent Tổng xưởng Facebook","Xếp lịch đăng Facebook ba ngày tới."],
+["Phương Yến","Yến","Affiliate trên TikTok","Soạn nội dung giới thiệu cho sản phẩm affiliate."]]},
+{n:"Khách hàng",s:"Khách hàng",x:1,z:1,p:[
+["Phương Quỳnh","Quỳnh","Ghi khách, soạn tin nháp, nhắc hẹn","Có khách mới hỏi làm web, đến từ Facebook, thứ Hai gọi lại."]]},
+{n:"Sản phẩm",s:"Sản phẩm",x:0,z:1,p:[
+["Gia An","Gia An","Agent Tổng xưởng Web BĐS","Lập kế hoạch web cho dự án mới của khách."],
+["Phương Anh","P. Anh","Làm và sửa web dự án","Sửa bảng giá trên trang dự án này."],
+["Tinh Vân","Tinh Vân","Agent Tổng xưởng Tử Vi","Làm tiếp trang lá số theo giao diện mới."],
+["Phương Trang","Trang","Vibe code, làm app","Kiểm lại phần mới của app ảnh trên điện thoại."]]},
+{n:"Số liệu và tiền",s:"Số liệu, tiền",x:-1,z:1,p:[
+["Phương Thuỷ","Thuỷ","Số liệu kênh, học kênh mẫu","Bài nào tuần này nhiều người xem nhất, vì sao?"],
+["Phương Nga","Nga","Sổ thu chi, đếm khách từng bài","Hôm nay thu 3 triệu tiền làm web."]]},
+{n:"Điều hành",s:"Điều hành",x:0,z:0,mid:1,p:[
+["Nhã Uyên","Nhã Uyên","Agent Tổng, chia việc và báo cáo mỗi sáng","Họp sáng"],
+["Anh Cường","Anh Cường","Chủ công ty: duyệt bài, chốt giá, thu tiền",""]]}];
+const P=[];R.forEach(r=>r.p=r.p.map(a=>{const o={n:a[0],s:a[1],d:a[2],q:a[3],r,st:'choi',at:0,boss:a[0]=="Anh Cường"};P.push(o);return o}));
+// ui.*: canh-3d.js gắn phần hình vào đây
+const ui={status(){},room(){},sel(){}};let mode='none',sel=null;
+const gio=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+const said=o=>mode=='demo'?(o.st=='lam'?'Đang làm việc (minh hoạ)':'Đang nghỉ (minh hoạ)'):o.st=='lam'?'Đang làm việc, từ '+gio(o.at):o.st=='cho'?'Đang chờ anh trả lời, từ '+gio(o.at):o.at?'Đang ngồi chơi, rảnh từ '+gio(o.at):'Đang ngồi chơi, chưa mở phiên trên máy này';
+const card=()=>{const c=$('card');c.textContent='';const add=(t,x,k)=>{const e=document.createElement(t);e.textContent=x;if(k)e.className=k;c.append(e);return e};
+ if(!sel){add('h2','6 phòng, 19 bạn');const n=P.filter(o=>o.st=='lam').length;
+  if(mode=='live')add('p',n+' bạn đang làm việc (màu xanh lá), '+(19-n)+' bạn đang ngồi chơi.','st'+(n?' work':''));
+  if(mode=='demo')add('p','Màu xanh lá là đang làm việc, cầm điện thoại là đang nghỉ.','st work');
+  add('p','Bấm vào một bạn để xem việc và câu giao mẫu. Kéo để xoay, lại gần để hiện tên.').style.margin=0;return}
+ add('h2',sel.n);if(mode!='none'&&!sel.boss)add('p',said(sel),'st'+(sel.st=='lam'?' work':''));add('p',sel.d+'. Phòng '+sel.r.n+'.');
+ if(sel.q){add('q',sel.q);const b=add('button','Chép câu này');b.onclick=()=>navigator.clipboard.writeText(sel.q).then(()=>b.textContent='Đã chép',()=>b.textContent='Chưa chép được, anh bôi đen để chép')}};
+ui.pick=(o,go)=>{sel=o;P.forEach(p=>p.b.setAttribute('aria-pressed',p==o));card();ui.sel(o,go);if(o)document.querySelector('aside').scrollTop=0};
+R.forEach(r=>{const g=document.createElement('div');g.className='grp';const h=document.createElement('button');h.textContent=r.n;h.onclick=()=>{ui.pick(null);ui.room(r)};const w=document.createElement('div');w.className='ppl';
+ r.p.forEach(p=>{const b=p.b=document.createElement('button');b.textContent=p.n;b.setAttribute('aria-pressed','false');b.onclick=()=>ui.pick(p,true);w.append(b)});g.append(h,w);$('list')[r.mid?'prepend':'append'](g)});
+const NOTE={live:'Trạng thái lấy từ các phiên Claude đang mở trên máy này, cập nhật mỗi 3 giây.',demo:'Đây là bản trình diễn, trạng thái các bạn là minh hoạ.',none:'Mất kết nối trạng thái. Mở lại bằng tệp Mo-van-phong-3D.cmd.'};
+const apply=(m,f)=>{let ch=mode!=m;mode=m;for(const o of P){const q=f(o);if(o.st!=q.s||o.at!=q.at)ch=true;o.st=q.s;o.at=q.at}
+ if(!ch)return;P.forEach(o=>o.b.classList.toggle('work',mode!='none'&&!o.boss&&o.st=='lam'));$('src').textContent=NOTE[mode];card();ui.status(mode)};
+const show=ds=>{const by=P.filter(o=>!o.boss).sort((a,b)=>b.n.length-a.n.length),got=new Map,k={lam:2,cho:1,choi:0};
+ for(const d of ds||[]){const o=by.find(o=>d.ten.startsWith(o.n));if(!o)continue;const s=d.tt=='idle'?'choi':d.tt=='waiting'?'cho':'lam',q=got.get(o);if(!q||k[s]>k[q.s]||k[s]==k[q.s]&&d.luc>q.at)got.set(o,{s,at:d.luc})}
+ apply(ds?'live':'none',o=>got.get(o)||{s:'choi',at:0})};
+let had=false;const ask=()=>fetch('trang-thai.json').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d||had){had=true;show(d)}else demo();setTimeout(ask,3000)});
+let step=0,timer=0;const demo=()=>{if(timer)return;const go=()=>{if(mode!='live')apply('demo',(o)=>({s:!o.boss&&(step+P.indexOf(o)*5)%19<11?'lam':'choi',at:0}));step++};go();timer=setInterval(go,7000)};
+card();
+// Cài thành app
+let moi=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();moi=e;$('cai').hidden=false});addEventListener('appinstalled',()=>$('cai').hidden=true);
+$('cai').onclick=()=>{if(moi){moi.prompt();moi=null;$('cai').hidden=true}};
+if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone){const p=document.createElement('p');p.className='note';p.textContent='Cài thành app trên iPhone: mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.';document.querySelector('aside').append(p)}
+if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
+window.VP={R,P,$,ui,start(){/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?ask():demo()}};
+}</script>
+<script src="canh-3d.js"></script></body></html>
