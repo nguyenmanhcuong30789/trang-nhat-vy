@@ -63,7 +63,8 @@
   .ai-tin div { max-width:88%; padding:10px 13px; border-radius:16px; background:#fdf4f7; white-space:pre-wrap; }
   .ai-tin div.toi { align-self:flex-end; background:var(--mau-nut); color:#fff; }
   .ai-nhap { display:flex; gap:6px; padding:10px; border-top:1px solid var(--vien); align-items:center; }
-  .ai-nhap input[type=text] { flex:1; min-width:0; padding:10px 12px; font-size:16px; }
+  .ai-nhap .o-noi { flex:1; min-width:0; }
+  .ai-nhap textarea { flex:1; min-width:0; display:block; padding:10px 12px; font-size:16px; resize:none; }
   .ai-nhap button { padding:9px 13px; }
   .ai-nhap button[hidden] { display:none; }
   .hop-ai > small { color:var(--phu); font-size:11px; text-align:center; padding:0 12px 8px; }
@@ -113,7 +114,7 @@
   .lenh.xong { border-color:var(--tot); background:#f4fcf7; }
   .lenh-dau { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
   .khung { font-size:13px; color:var(--phu); }
-  pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#fdf4f7; border-radius:12px; padding:12px; max-height:120px; overflow:auto; }
+  pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,Consolas,monospace; font-size:12.5px; background:#fdf4f7; border-radius:12px; padding:12px; max-height:240px; overflow:auto; }
   button.phu { background:#fff; color:var(--chinh); border:1.5px solid #ef9ab8; box-shadow:none; padding:7px 18px; font-size:14px; }
   button:disabled { opacity:.45; cursor:not-allowed; box-shadow:none; }
   .da-xong { display:flex; gap:8px; align-items:center; margin-top:10px; font-weight:500; }
@@ -144,6 +145,30 @@
   @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
   .them-bot { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0; }
   .o-video > [hidden] { display:none; }
+  .o-noi { position:relative; }
+  .o-noi textarea { display:block; padding-bottom:56px; }
+  .o-noi button { box-shadow:none; padding:0; display:grid; place-items:center; border-radius:50%; flex:none; }
+  .o-noi button:not(:disabled):hover { transform:none; box-shadow:none; }
+  .o-noi svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .o-noi .mic { position:absolute; right:9px; bottom:9px; width:40px; height:40px; background:transparent; color:var(--phu); }
+  .o-noi .mic:not(:disabled):hover { background:var(--nhat); color:var(--dam); }
+  .thanh-noi { position:absolute; left:8px; right:8px; bottom:8px; height:44px; display:flex; align-items:center; gap:8px; padding:0 4px; border-radius:99px; background:var(--nhat); }
+  .o-noi [hidden] { display:none; }
+  .thanh-noi button { width:36px; height:36px; background:transparent; color:var(--phu); }
+  .thanh-noi .xong-noi { background:var(--dam); color:#fff; }
+  .song { flex:1; min-width:0; height:24px; display:flex; align-items:center; justify-content:center; gap:3px; overflow:hidden; }
+  .song i { flex:none; width:3px; height:4px; border-radius:3px; background:var(--chinh); opacity:.45; }
+  .co-tieng .song i { height:var(--cao); opacity:1; animation:song .9s ease-in-out infinite; }
+  @keyframes song { 0%,100% { transform:scaleY(.2); } 50% { transform:scaleY(1); } }
+  .dem { text-align:right; font-size:13px; color:var(--phu); margin-top:4px; }
+  .dem.qua { color:var(--loi); font-weight:700; }
+  .cat { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+  .cat[hidden] { display:none; }
+  .cat label { font-size:13px; font-weight:500; margin:0; }
+  input[type=number] { width:100%; padding:10px 12px; border:1px solid var(--vien); border-radius:12px; background:#fff; color:var(--chu); font:inherit; font-size:16px; }
+  .bi-loi { margin-top:10px; }
+  .bi-loi summary { cursor:pointer; font-weight:600; font-size:14px; color:var(--chinh); }
+  .bi-loi label { font-weight:500; display:flex; gap:8px; align-items:center; margin:8px 0 0; }
 </style>
 </head>
 <body>
@@ -200,10 +225,9 @@
     <div class="tieu-de-buoc"><div class="so">1</div><h2>Lấy ảnh gốc: AI tạo hoặc tìm trên Pinterest</h2></div>
     <p style="margin-bottom:12px"><b>Cách 1:</b> tả ngôi nhà, AI viết câu lệnh để tạo ảnh.</p>
     <label for="mo-ta">Bạn muốn ngôi nhà như thế nào?</label>
-    <textarea id="mo-ta" rows="3" maxlength="300" placeholder="Ví dụ: biệt thự 2 tầng mái Nhật, sơn trắng kem, có hồ bơi và vườn cỏ, nhìn từ trên cao"></textarea>
+    <textarea id="mo-ta" rows="7" data-toi-da="3000" placeholder="Ví dụ: biệt thự 2 tầng mái Nhật, sơn trắng kem, có hồ bơi và vườn cỏ, nhìn từ trên cao"></textarea>
     <div class="hang-nut" style="margin-top:12px">
       <button type="button" id="viet-lenh">✨ AI viết câu lệnh</button>
-      <button type="button" class="phu" id="mo-ta-mic" hidden>🎤 Nói</button>
     </div>
     <div class="ghi-chu" id="viet-tt" aria-live="polite">Mô tả được gửi tới Google Gemini để viết câu lệnh.</div>
     <div id="lenh-goc"></div>
@@ -228,6 +252,7 @@
         <input type="file" id="anh-goc" accept="image/*" hidden>
         <button type="button" class="phu" id="ai-xem-anh" style="margin-top:10px" hidden>✨ AI xem ảnh và chọn loại giúp</button>
         <div class="ghi-chu">Chỉ khi bấm nút AI, ảnh thu nhỏ mới được gửi tới Google Gemini.</div>
+        <div class="cai-dat" id="anh-tt" aria-live="polite" style="margin-top:10px" hidden></div>
       </div>
       <div>
         <label for="ten-du-an">Tên dự án</label>
@@ -240,10 +265,15 @@
           <label><input type="radio" name="loai" value="khu-do-thi">🏙️ Cả khu đô thị chụp từ trên cao</label>
           <label><input type="radio" name="loai" value="nghi-duong">🏝️ Khu nghỉ dưỡng, resort chụp từ trên cao</label>
         </div>
+        <div id="o-tang">
+          <label for="so-tang" style="margin-top:14px">Nhà có mấy tầng? (chống lỗi mọc thừa tầng)</label>
+          <input type="number" id="so-tang" min="1" max="60" step="1" inputmode="numeric" placeholder="Ví dụ: 2">
+          <div class="ghi-chu">Đếm trên ảnh gốc, tính cả tầng trệt. Để trống thì câu lệnh dặn AI theo đúng ảnh cuối.</div>
+        </div>
         <label style="margin-top:14px">Ảnh 1 (cảnh mở đầu) trông thế nào?</label>
         <div class="chon-loai" id="chon-canh"></div>
         <label for="canh-khac" style="margin-top:10px">Ý của riêng bạn (gõ tiếng Việt được)</label>
-        <input type="text" id="canh-khac" maxlength="200" placeholder="Ví dụ: có con trâu đứng cạnh vũng bùn" autocomplete="off">
+        <textarea id="canh-khac" rows="3" data-toi-da="1000" placeholder="Ví dụ: có con trâu đứng cạnh vũng bùn"></textarea>
         <div class="ghi-chu">Không chọn gì thì Ảnh 1 như mẫu cũ. Chọn nhiều ý cùng lúc được. Đổi ý thì tạo lại ảnh và video.</div>
         <label style="margin-top:14px">Bạn muốn làm mấy video?</label>
         <div class="chon-so">
@@ -277,7 +307,7 @@
       <div>
         <span class="nhan-nho">✦ Bước 5 · Chỗ ghép video</span>
         <h2 style="margin-top:10px">Kéo các đoạn video vào đây</h2>
-        <p class="ghi-chu">Thả đúng thứ tự từ đoạn 1 trở đi, rồi bấm <b>Ghép video</b>. Video được ghép ngay trong trình duyệt, không gửi đi đâu.</p>
+        <p class="ghi-chu">Thả đúng thứ tự từ đoạn 1 trở đi, rồi bấm <b>Ghép video</b>. Đoạn nào lỗi ở đầu hoặc cuối thì điền số giây muốn bỏ. Video được ghép ngay trong trình duyệt, không gửi đi đâu.</p>
       </div>
     </div>
     <div class="o-video">
@@ -288,8 +318,10 @@
       <div hidden><div class="tha-anh" data-doan="4" tabindex="0">Đoạn 5</div><input type="file" accept="video/*" hidden></div>
     </div>
     <div class="them-bot"><button type="button" class="phu" id="them-doan">+ Thêm đoạn</button><button type="button" class="phu" id="bot-doan" hidden>− Bớt đoạn</button><span class="ghi-chu">Ghép được từ 3 đến 5 đoạn.</span></div>
-    <label class="tuy-chon"><input type="checkbox" id="len-1080" checked>
-      <span><b>Phóng lên 1080 × 1920</b> (nét, đúng chuẩn Shorts/Reels, mất vài phút). Bỏ chọn để ghép nhanh.</span></label>
+    <label class="tuy-chon"><input type="checkbox" id="len-1080">
+      <span><b>Phóng lên 1080 × 1920</b> (đúng chuẩn Shorts/Reels). <b>Lâu:</b> khoảng 4 đến 5 phút cho video 40 giây, máy yếu còn lâu hơn. Không chọn thì ghép nhanh, giữ nguyên cỡ gốc.</span></label>
+    <label class="tuy-chon"><input type="checkbox" id="noi-mo">
+      <span><b>Nối mờ 0,5 giây</b> giữa các đoạn, đỡ giật khi hai đoạn lệch nhau. Chọn nối mờ hoặc cắt giây thì ghép lâu hơn ghép nhanh.</span></label>
     <button id="nut-ghep" disabled>✦ Ghép video ✦</button>
     <progress id="tien-do" max="1" value="0" hidden></progress>
     <div id="trang-thai">Cần đủ 3 đoạn video.</div>
@@ -300,7 +332,7 @@
     <div class="tieu-de-buoc"><div class="so">6</div><h2>Bài đăng viết sẵn cho bạn</h2></div>
     <p class="ghi-chu" style="margin-bottom:10px">AI tự viết khi bạn bấm "Sao chép" câu lệnh ảnh. Muốn sửa thì sửa thẳng trong ô bên dưới.</p>
     <label for="y-bai">Nhờ AI viết theo ý của bạn</label>
-    <textarea id="y-bai" rows="2" maxlength="130" placeholder="Ví dụ: làm tặng bố mẹ ở quê, giọng vui, ngắn thôi"></textarea>
+    <textarea id="y-bai" rows="4" data-toi-da="2000" placeholder="Ví dụ: làm tặng bố mẹ ở quê, giọng vui, ngắn thôi"></textarea>
     <div class="hang-nut" style="margin:12px 0"><button type="button" id="viet-theo-y">✨ AI viết hộ theo ý này</button></div>
     <textarea id="bai" rows="10" aria-label="Bài đăng" placeholder="Bài đăng sẽ hiện ở đây."></textarea>
     <div class="hang-nut" style="margin-top:12px"><span id="bai-chep"></span><button type="button" class="phu" id="viet-bai">✨ Viết lại</button></div>
@@ -321,8 +353,7 @@
   <div class="ai-dau"><img src="diep-anh.jpg" alt="">Trợ lý AI của Diệp Anh<button type="button" class="phu" id="dong-ai" aria-label="Đóng">✕</button></div>
   <div class="ai-tin" id="ai-tin" aria-live="polite"><div>Chào bạn! Bạn đang vướng ở bước nào? Gõ hoặc bấm micro để hỏi em nhé.</div></div>
   <form class="ai-nhap" id="ai-form">
-    <input type="text" id="ai-cau" maxlength="300" placeholder="Ví dụ: nhà bị xây thừa thì làm sao?" autocomplete="off">
-    <button type="button" class="phu" id="ai-mic" aria-label="Nói" hidden>🎤</button>
+    <textarea id="ai-cau" rows="2" data-toi-da="1000" aria-label="Câu hỏi" placeholder="Ví dụ: nhà bị xây thừa thì làm sao?"></textarea>
     <button type="submit" id="ai-gui">Gửi</button>
   </form>
   <small>Câu hỏi được gửi tới Google Gemini. Đừng gõ số điện thoại hay thông tin riêng. AI có thể trả lời sai.</small>
@@ -358,7 +389,7 @@ const LENH = {
   "flycam": {
     anh: [
       { ten: "Ảnh A · đất trống", lenh: "Create an aerial drone photo of this exact same place from the exact same camera angle and framing, BEFORE the building was built: an empty cleared construction site with bare dirt, foundation stakes and string lines, an excavator parked on the side. Everything around the site (roads, neighbouring houses, trees) stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." },
-      { ten: "Ảnh B · đang xây phần thô", lenh: "Create an aerial drone photo of this exact same place from the exact same camera angle and framing, DURING construction: the raw grey concrete structure of the same building is fully built with scaffolding around it, no paint, no windows yet, the yard is bare dirt, a crane nearby. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." }
+      { ten: "Ảnh B · đang xây phần thô", lenh: "Create an aerial drone photo of this exact same place from the exact same camera angle and framing, DURING construction: the raw grey concrete structure of the same building is fully built with scaffolding around it, no paint, no windows yet, the yard is bare dirt. Everything around stays exactly the same as the reference. Realistic photo, vertical 9:16, no text." }
     ],
     video: [
       { ten: "Đoạn 1 · móng → phần thô", dau: "Ảnh A", cuoi: "Ảnh B", lenh: "Fast-forward aerial construction timelapse, static locked drone camera, same angle the whole time. On the empty site, workers and machines dig the foundation, pour concrete, and the grey concrete structure rises floor by floor with scaffolding, until it matches the end frame. Realistic, minimal effects, no text." },
@@ -500,7 +531,7 @@ function boLenhTho(k, n) {
   const L = LENH[k], them = THEM[k], trong = k === "noi-that";
   const A = { khoa: "A", ten: L.anh[0].ten.split("· ")[1], lenh: L.anh[0].lenh };
   const B = { khoa: trong ? "trong" : "tho", ten: L.anh[1].ten.split("· ")[1], lenh: L.anh[1].lenh };
-  if (n === 3) return danhSo(doiCanh(L, k, n), n);
+  if (n === 3) return danhSo(doiCanh({ anh: L.anh, video: L.video.map((x, i) => (i < 2 ? { ...x, lenh: x.lenh + luatXay(k, ["tho", "goc"][i], i === 1) } : x)) }, k, n), n);
   const moc = (khoa) => ({ khoa, ...them[khoa], lenh: them[khoa].lenh + KHOA_ANH });
   const ds = trong ? (n === 4 ? [A, moc("trat"), B] : [A, moc("trat"), B, moc("nua")])
                    : (n === 4 ? [A, B, moc("son")] : [A, moc("mong"), B, moc("son")]);
@@ -511,7 +542,7 @@ function boLenhTho(k, n) {
   const video = ds.map((x, i) => {
     const sau = day[i + 1];
     return { ten: `Đoạn ${i + 1} · ${x.ten} → ${sau.ten}`, dau: `Ảnh ${chu[i]}`, cuoi: sau.khoa === "goc" ? "Ảnh gốc" : `Ảnh ${chu[i + 1]}`,
-      lenh: `Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the start frame, ${loaiViec[sau.khoa]}, until it looks exactly like the end frame. Realistic, minimal effects, no text.` + KHOA_VIDEO };
+      lenh: `Fast-forward construction timelapse, static locked camera, same angle the whole time. Starting from the start frame, ${loaiViec[sau.khoa]}, until it looks exactly like the end frame. Realistic, minimal effects, no text.` + KHOA_VIDEO + luatXay(k, sau.khoa, sau.khoa === "goc") };
   });
   video.push({ ...L.video[2], ten: L.video[2].ten.replace("Đoạn 3", `Đoạn ${n}`) });
   return danhSo(doiCanh({ anh, video }, k, n), n);
@@ -525,6 +556,35 @@ for (const L of Object.values(LENH)) {
   L.anh.forEach(x => (x.lenh += KHOA_ANH));
   L.video.forEach((x, i) => (x.lenh += i < 2 ? KHOA_VIDEO : KHOA_NGAM));
 }
+// Luật chống vọt tầng, giữ đường, hồ và cổng (bài học đã gặp thật khi làm video)
+const soTang = () => { const n = +$("#so-tang").value; return Number.isInteger(n) && n >= 1 && n <= 60 ? n : 0; };
+function luatXay(k, moc, xayCuoi) {
+  if (k === "noi-that") return "";
+  if (KHU[k]) return " HEIGHT LIMIT: buildings rise floor by floor from the ground and no building is ever taller than the same building in the last frame. The public roads around the site stay empty and are never painted.";
+  const N = soTang();
+  const cao = " HEIGHT LIMIT: nothing is ever higher than the roof in the last frame, including columns, scaffolding and machines.";
+  const luat = {
+    mong: " FOUNDATION ONLY: this clip stops at the foundation. No walls, no upper floors, no roof; the column starters are never higher than in the last frame.",
+    tho: ` FLOOR LIMIT: build floor by floor from the ground. ${N ? `The house has exactly ${N} ${N === 1 ? "storey" : "storeys"}: never more than ${N} floor ${N === 1 ? "slab" : "slabs"} plus the roof.` : "Never more floor slabs than in the last frame."} Columns are only one floor high; the next floor starts only after the slab below it is finished.` + cao
+  }[moc] || " The structure is already at its full height: no new floors, slabs or columns." + cao;
+  const duongBun = canhChon(k).chon.some((c) => c.duong);
+  const duong = duongBun ? (xayCuoi ? "" : " The road stays the same empty muddy dirt road as in the start frame, never paved or painted in this clip.")
+                         : " The road stays empty with the same surface as in the start frame (asphalt stays plain asphalt), never painted, no new lines.";
+  const ho = xayCuoi ? "" : " Any future pool or water area inside the plot stays untouched bare ground: no pool is dug or filled in this clip.";
+  return luat + duong + ho + " Any gate is an open frame; it never grows doors that are not in the last frame.";
+}
+// Câu sửa cho nút "Tôi bị lỗi..."; ngam: dùng được cho cả đoạn ngắm cuối, trong: dùng được cho nội thất
+const SUA_LOI = [
+  { id: "tang", ten: "🏢 Vọt tầng, cột cao quá mái", lenh: () => `the building rose too high last time. ${soTang() ? `It has exactly ${soTang()} ${soTang() === 1 ? "storey" : "storeys"}, never more than ${soTang()} floor ${soTang() === 1 ? "slab" : "slabs"} plus the roof. ` : ""}Build floor by floor from the ground, columns only one floor high, and nothing is ever higher than the roof in the last frame` },
+  { id: "duong", ten: "🛣️ Đường bị sơn, bị đổi màu", ngam: true, lenh: () => "the road was painted last time. Nobody paints or touches the road surface; it never gets lines, colours or patterns that are not in the last frame" },
+  { id: "cong", ten: "🚪 Cổng tự sinh cửa", ngam: true, lenh: () => "the gate grew doors by itself last time. The gate is an open frame; no door leaf, shutter or barrier ever appears in it" },
+  { id: "chu", ten: "🔤 Có chữ lạ", ngam: true, trong: true, lenh: () => "strange text appeared last time. No letters, numbers, captions, subtitles, signs, banners or logos anywhere in the picture" },
+  { id: "phinh", ten: "🎈 Nhà phình to, đổi dáng", ngam: true, trong: true, lenh: () => "the shape changed last time. The size, footprint, outline and proportions stay locked to the last frame; nothing stretches, swells, shrinks or morphs" },
+  { id: "may", ten: "🎥 Góc máy bị trôi, bị giật", trong: true, lenh: () => "the camera moved last time. The camera is fixed on a tripod for the whole clip: no zoom, no pan, no tilt, no cut" },
+  { id: "bien", ten: "👻 Người, đồ vật tự hiện hoặc biến mất", ngam: true, lenh: () => "people and objects popped in and out last time. Everyone and everything enters and leaves the picture only by visibly moving in or out" }
+];
+const loiHop = (k, laNgam) => SUA_LOI.filter((x) => (k !== "noi-that" || x.trong) && (!laNgam || x.ngam));
+const themSua = (lenh, ds) => (ds.length ? lenh.replace(/^(\[[^\]]*\] )?/, (d) => `${d}MOST IMPORTANT, fix these mistakes: ${ds.map((x, i) => `(${i + 1}) ${x.lenh()}`).join("; ")}. `) : lenh);
 // Cả khu: khoá mọi công trình chứ không chỉ một căn nhà
 const khoaKhu = (s) => s.replace("The building keeps", "Every building, road and water feature keeps").replace("The house keeps", "Every building keeps").replace("The house, yard and surroundings stay", "The whole development and its surroundings stay");
 
@@ -539,6 +599,7 @@ const KHOA = "diepanh-xaynha-v1";
 function docNho() { try { return JSON.parse(localStorage.getItem(KHOA)) || {}; } catch { return {}; } }
 function ghiNho(o) { try { localStorage.setItem(KHOA, JSON.stringify({ ...docNho(), ...o })); } catch {} }
 const nho = docNho();
+if (nho.soTang) $("#so-tang").value = nho.soTang;
 if (nho.ten) $("#ten-du-an").value = nho.ten;
 if (nho.loai) { const r = document.querySelector(`input[name=loai][value="${nho.loai}"]`); if (r) r.checked = true; }
 
@@ -553,25 +614,47 @@ function nutChep(text) {
   const b = document.createElement("button");
   b.className = "phu"; b.textContent = "Sao chép";
   b.onclick = async () => {
-    try { await navigator.clipboard.writeText(text); }
-    catch { const t = document.createElement("textarea"); t.value = text; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+    const chu = typeof text === "function" ? text() : text;
+    try { await navigator.clipboard.writeText(chu); }
+    catch { const t = document.createElement("textarea"); t.value = chu; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
     b.textContent = "Đã chép ✓"; setTimeout(() => (b.textContent = "Sao chép"), 1500);
   };
   return b;
 }
-function theLenh(khoa, tieuDe, phu, lenh) {
+function theLenh(khoa, tieuDe, phu, lenhGoc, loi = []) {
   const d = document.createElement("div"); d.className = "lenh";
   const dau = document.createElement("div"); dau.className = "lenh-dau";
   const t = document.createElement("div"); t.innerHTML = `<b>${tieuDe}</b>` + (phu ? `<div class="khung">${phu}</div>` : "");
+  const dangLoi = () => loi.filter((c) => docNho().sua?.[khoa]?.includes(c.id));
+  const lenh = () => themSua(lenhGoc, dangLoi());
   dau.append(t, nutChep(lenh));
-  const p = document.createElement("pre"); p.textContent = lenh;
+  const p = document.createElement("pre"); p.textContent = lenh();
   const x = document.createElement("label"); x.className = "da-xong";
   const cb = document.createElement("input"); cb.type = "checkbox";
   const daXong = docNho().xong || {};
   cb.checked = !!daXong[khoa]; d.classList.toggle("xong", cb.checked);
   cb.onchange = () => { const m = docNho().xong || {}; m[khoa] = cb.checked; ghiNho({ xong: m }); d.classList.toggle("xong", cb.checked); capNhatTienTrinh(); };
   x.append(cb, document.createTextNode(" Đã tạo xong"));
-  d.append(dau, p, x); return d;
+  d.append(dau, p);
+  if (loi.length) {
+    const h = document.createElement("details"); h.className = "bi-loi"; h.open = dangLoi().length > 0;
+    const s = document.createElement("summary"); s.textContent = "🛠️ Tôi bị lỗi…";
+    const nhac = document.createElement("div"); nhac.className = "ghi-chu"; nhac.style.marginTop = "8px"; nhac.setAttribute("aria-live", "polite");
+    const nhacLai = () => (nhac.textContent = dangLoi().length ? "Đã chèn câu sửa vào câu lệnh ở trên. Bấm Sao chép rồi tạo lại đúng đoạn này, giữ nguyên khung đầu và khung cuối." : "Chọn lỗi bạn gặp, trang tự chèn câu sửa vào câu lệnh.");
+    h.append(s, ...loi.map((c) => {
+      const l = document.createElement("label"), i = document.createElement("input"); i.type = "checkbox";
+      i.checked = dangLoi().includes(c);
+      i.onchange = () => {
+        const sua = docNho().sua || {}, cu = (sua[khoa] || []).filter((id) => id !== c.id);
+        sua[khoa] = i.checked ? [...cu, c.id] : cu; ghiNho({ sua });
+        p.textContent = lenh(); p.scrollTop = 0; nhacLai();
+        if (i.checked && cb.checked) { cb.checked = false; cb.onchange(); }
+      };
+      l.append(i, document.createTextNode(c.ten)); return l;
+    }), nhac);
+    nhacLai(); d.append(h);
+  }
+  d.append(x); return d;
 }
 function veCanh() {
   const k = loai(), o = $("#chon-canh"), da = docNho().canh || [];
@@ -593,13 +676,14 @@ function boDanhDau() {
 }
 function veLenh() {
   const k = loai(), L = boLenh(k, soDoan), ten = tenDuAn();
+  $("#o-tang").hidden = k === "noi-that" || !!KHU[k];
   $("#so-anh").textContent = L.anh.length; $("#so-doan").textContent = soDoan;
   ghiNho({ ten: $("#ten-du-an").value, loai: k });
   $("#ten-flow").textContent = "Timelapse " + ten;
   const a = $("#lenh-anh"); a.innerHTML = "";
   L.anh.forEach((x, i) => a.append(theLenh(soDoan === 3 ? `${k}-anh-${i}` : `${k}-${soDoan}-anh-${i}`, x.ten, "Gắn ảnh gốc vào câu lệnh", x.lenh)));
   const v = $("#lenh-video"); v.innerHTML = "";
-  L.video.forEach((x, i) => v.append(theLenh(soDoan === 3 ? `${k}-video-${i}` : `${k}-${soDoan}-video-${i}`, x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Tải về, đặt tên ${i + 1}_${ten}.mp4`, x.lenh)));
+  L.video.forEach((x, i) => v.append(theLenh(soDoan === 3 ? `${k}-video-${i}` : `${k}-${soDoan}-video-${i}`, x.ten, `Khung đầu: <b>${x.dau}</b> · Khung cuối: <b>${x.cuoi}</b> · Tải về, đặt tên ${i + 1}_${ten}.mp4`, x.lenh, loiHop(k, i === L.video.length - 1))));
   document.querySelectorAll(".o-video .tha-anh").forEach((o, i) => { if (!doan[i]) o.innerHTML = `Đoạn ${i + 1}<br><small>${L.video[i]?.ten.split("· ")[1] ?? "đoạn thêm"}</small>`; });
   capNhatTienTrinh();
 }
@@ -609,6 +693,19 @@ document.querySelectorAll("input[name=loai]").forEach(r => r.onchange = () => { 
 if (nho.canhKhac) $("#canh-khac").value = nho.canhKhac;
 $("#canh-khac").oninput = () => { ghiNho({ canhKhac: $("#canh-khac").value }); boDanhDau(); veLenh(); };
 $("#ten-du-an").oninput = veLenh;
+$("#so-tang").oninput = () => { ghiNho({ soTang: soTang() || "" }); veLenh(); };
+
+// ---------- Đếm ký tự: báo khi quá dài, không tự cắt chữ của bạn ----------
+const quaDai = (o) => o.value.trim().length - +o.dataset.toiDa;
+document.querySelectorAll("textarea[data-toi-da]").forEach((o) => {
+  if (o.id === "ai-cau") return; // khung chat hẹp, chỉ báo khi gửi
+  const d = document.createElement("div"); d.className = "dem"; o.after(d);
+  const dem = () => {
+    const du = quaDai(o); d.classList.toggle("qua", du > 0);
+    d.textContent = du > 0 ? `Dài quá ${du.toLocaleString("vi")} ký tự, bạn rút gọn giúp em` : `${o.value.trim().length.toLocaleString("vi")} ký tự, còn gõ được ${(-du).toLocaleString("vi")}`;
+  };
+  o.addEventListener("input", dem); queueMicrotask(dem); setTimeout(dem);
+});
 
 // ---------- Ô thả tệp ----------
 function oTha(o, input, nhan) {
@@ -628,9 +725,18 @@ document.querySelectorAll(".o-video .tha-anh").forEach(o => {
   const i = +o.dataset.doan, input = o.nextElementSibling;
   oTha(o, input, (f) => {
     doan[i] = f; o.classList.add("co");
+    const c = o.parentElement.querySelector(".cat"); c.hidden = false; c.querySelectorAll("input").forEach((x) => (x.value = ""));
     o.innerHTML = `Đoạn ${i + 1} ✓<br><small>${f.name} · ${(f.size / 1048576).toFixed(1)} MB</small>`;
     capNhatNut();
   });
+});
+document.querySelectorAll(".o-video > div").forEach((o) => {
+  const c = document.createElement("div"); c.className = "cat"; c.hidden = true;
+  c.innerHTML = ["Bỏ đầu", "Bỏ cuối"].map((t) => `<label>${t} (giây)<input type="number" min="0" max="60" step="0.1" inputmode="decimal" placeholder="0"></label>`).join("");
+  o.append(c);
+});
+const catDoan = () => [...document.querySelectorAll(".o-video .cat")].slice(0, soDoan).map((c) => {
+  const [dau, cuoi] = [...c.querySelectorAll("input")].map((x) => Math.max(0, +x.value || 0)); return { dau, cuoi };
 });
 function capNhatNut() {
   const chon = doan.slice(0, soDoan);
@@ -659,50 +765,86 @@ const MAY_CHU_AI = "https://the-skill-diep-anh-ban.vercel.app/api/tro-ly-xay";
 let anhGoc = null, dangHoi = false;
 const moAI = () => { $("#hop-ai").hidden = false; $("#ai-cau").focus(); };
 document.querySelectorAll("[data-mo-ai]").forEach(b => (b.onclick = moAI));
-$("#dong-ai").onclick = () => ($("#hop-ai").hidden = true);
+$("#dong-ai").onclick = () => { dungNghe?.(); $("#hop-ai").hidden = true; };
 function themTin(chu, toi) {
   const d = document.createElement("div"); d.textContent = chu; if (toi) d.className = "toi";
   $("#ai-tin").append(d); $("#ai-tin").scrollTop = $("#ai-tin").scrollHeight; return d;
 }
+const boiCanh = () => `${document.querySelector("input[name=loai]:checked").parentElement.textContent.trim()}, ${soDoan} video${soTang() && !$("#o-tang").hidden ? `, nhà ${soTang()} tầng` : ""}`;
+// Xem ảnh thì trả lời ngay dưới nút ở bước 2, không mở cửa sổ chat che ô chọn
 async function hoiAI(cauHoi, anh) {
   if (dangHoi) return;
   dangHoi = true; $("#ai-gui").disabled = $("#ai-xem-anh").disabled = true;
-  moAI(); themTin(cauHoi || "Xem giúp mình ảnh này.", true);
-  const cho = themTin("Em đang nghĩ…");
+  let cho;
+  if (anh) { cho = $("#anh-tt"); cho.hidden = false; cho.textContent = "Em đang xem ảnh…"; }
+  else { moAI(); themTin(cauHoi, true); cho = themTin("Em đang nghĩ…"); }
   try {
-    const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cauHoi, anh }) });
+    const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cauHoi, anh, boiCanh: anh ? undefined : boiCanh() }) });
     const kq = await r.json();
     if (!r.ok) throw new Error(kq.loi);
     cho.textContent = kq.chu;
     const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
-    if (o) { o.checked = true; veCanh(); veLenh(); themTin("Em đã chọn sẵn loại công trình ở bước 2 cho bạn ✓"); }
+    if (o) { o.checked = true; veCanh(); veLenh(); cho.textContent += " Em đã chọn sẵn loại công trình cho bạn ✓"; }
   } catch (e) { cho.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
   finally { dangHoi = false; $("#ai-gui").disabled = $("#ai-xem-anh").disabled = false; $("#ai-tin").scrollTop = $("#ai-tin").scrollHeight; }
 }
 $("#ai-form").onsubmit = (e) => {
   e.preventDefault();
   const c = $("#ai-cau").value.trim();
+  if (quaDai($("#ai-cau")) > 0) { themTin(`Câu hỏi dài quá ${quaDai($("#ai-cau"))} ký tự, bạn rút gọn giúp em nhé.`); return; }
+  dungNghe?.();
   if (c && !dangHoi) { $("#ai-cau").value = ""; hoiAI(c); }
 };
+$("#ai-cau").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#ai-form").requestSubmit(); } };
 $("#ai-xem-anh").onclick = async () => {
   try {
     const bm = await createImageBitmap(anhGoc), k = Math.min(1, 768 / Math.max(bm.width, bm.height));
     const c = document.createElement("canvas"); c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k);
     c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height);
     hoiAI("", c.toDataURL("image/jpeg", .8).split(",")[1]);
-  } catch { moAI(); themTin("Em không đọc được ảnh này, bạn thử ảnh JPG hoặc PNG nhé."); }
+  } catch { $("#anh-tt").hidden = false; $("#anh-tt").textContent = "Em không đọc được ảnh này, bạn thử ảnh JPG hoặc PNG nhé."; }
 };
+// Mic nằm trong góc ô nhập. Đang nghe thì hiện sóng âm, ✕ bỏ phần vừa nói, ✓ giữ lại.
+// Nghe tiếp qua các quãng ngắt hơi; chữ được nối thêm vào chữ có sẵn, không cắt.
 const Nghe = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (Nghe) {
-  const mic = $("#ai-mic"); mic.hidden = false;
+const HINH = {
+  mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+  bo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  xong: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+let dungNghe = null; // chỉ một ô được nghe mỗi lúc
+function ganMic(o, baoLoi) {
+  if (!Nghe) return;
+  const w = document.createElement("div"); w.className = "o-noi"; o.before(w); w.append(o);
+  const nut = (lop, nhan, hinh) => { const b = document.createElement("button"); b.type = "button"; b.className = lop; b.title = nhan; b.setAttribute("aria-label", nhan); b.innerHTML = hinh; return b; };
+  const mic = nut("mic", "Nói", HINH.mic), bo = nut("bo-noi", "Bỏ phần vừa nói", HINH.bo), xong = nut("xong-noi", "Xong", HINH.xong);
+  const song = document.createElement("div"); song.className = "song"; song.setAttribute("aria-hidden", "true");
+  song.innerHTML = Array.from({ length: 24 }, (_, i) => `<i style="--cao:${8 + (i * 7) % 16}px;animation-delay:-${(i * 37 % 90) / 100}s"></i>`).join("");
+  const thanh = document.createElement("div"); thanh.className = "thanh-noi"; thanh.hidden = true; thanh.append(bo, song, xong);
+  w.append(mic, thanh);
+  let may = null, truoc = "", nen = "";
+  const ghi = (chu) => { o.value = chu; o.scrollTop = o.scrollHeight; o.dispatchEvent(new Event("input")); };
+  const noi = (a, b) => [a.trim(), b.trim()].filter(Boolean).join(" ");
+  const tat = () => { const n = may; may = null; dungNghe = null; thanh.hidden = true; mic.hidden = o.readOnly = false; w.classList.remove("co-tieng"); if (n) n.abort(); };
   mic.onclick = () => {
-    const n = new Nghe(); n.lang = "vi-VN";
-    n.onresult = (e) => ($("#ai-cau").value = e.results[0][0].transcript.slice(0, 300));
-    n.onerror = () => themTin("Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé.");
-    n.onend = () => (mic.textContent = "🎤");
-    mic.textContent = "● Nói đi"; n.start();
+    dungNghe?.();
+    truoc = nen = o.value; const n = may = new Nghe(); n.lang = "vi-VN"; n.interimResults = true;
+    n.onspeechstart = () => w.classList.add("co-tieng");
+    n.onspeechend = () => w.classList.remove("co-tieng");
+    n.onresult = (e) => {
+      if (may !== n) return;
+      const kq = [...e.results], chu = kq.map((x) => x[0].transcript.trim()).join(" ");
+      ghi(noi(nen, chu));
+    };
+    n.onerror = (e) => { if (may === n && e.error !== "no-speech") { tat(); if (e.error !== "aborted") baoLoi(); } };
+    n.onend = () => { if (may !== n) return; w.classList.remove("co-tieng"); nen = o.value; try { n.start(); } catch { tat(); } };
+    try { n.start(); } catch { tat(); baoLoi(); return; }
+    dungNghe = tat; mic.hidden = true; thanh.hidden = false; o.readOnly = true; xong.focus();
   };
+  xong.onclick = () => { tat(); o.focus(); };
+  bo.onclick = () => { tat(); ghi(truoc); o.focus(); };
 }
+ganMic($("#ai-cau"), () => themTin("Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé."));
 
 // ---------- AI viết câu lệnh ảnh gốc ----------
 function veLenhGoc(lenh) {
@@ -714,10 +856,13 @@ function veLenhGoc(lenh) {
   d.append(dau, p); $("#lenh-goc").replaceChildren(d);
 }
 if (nho.moTa) $("#mo-ta").value = nho.moTa;
+$("#mo-ta").addEventListener("input", () => ghiNho({ moTa: $("#mo-ta").value }));
 if (nho.lenhGoc) veLenhGoc(nho.lenhGoc);
 $("#viet-lenh").onclick = async () => {
   const moTa = $("#mo-ta").value.trim(), tt = $("#viet-tt"), nut = $("#viet-lenh");
   if (!moTa) { tt.textContent = "Bạn tả ngôi nhà vài chữ trước nhé."; $("#mo-ta").focus(); return; }
+  dungNghe?.();
+  if (quaDai($("#mo-ta")) > 0) { tt.textContent = `Mô tả dài quá ${quaDai($("#mo-ta"))} ký tự, bạn rút gọn giúp em nhé.`; $("#mo-ta").focus(); return; }
   nut.disabled = true; tt.textContent = "Em đang viết câu lệnh…";
   try {
     const r = await fetch(MAY_CHU_AI, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ viec: "viet-lenh", cauHoi: moTa }) });
@@ -727,20 +872,13 @@ $("#viet-lenh").onclick = async () => {
     if (!kq.lenh) return;
     veLenhGoc(kq.lenh); ghiNho({ moTa, lenhGoc: kq.lenh });
     const o = kq.loai && document.querySelector(`input[name=loai][value="${kq.loai}"]`);
-    if (o) { o.checked = true; veCanh(); veLenh(); }
+    if (kq.tang) { $("#so-tang").value = kq.tang; ghiNho({ soTang: kq.tang }); }
+    if (o) { o.checked = true; veCanh(); }
+    veLenh();
   } catch (e) { tt.textContent = e instanceof Error && e.message && !/JSON|fetch/i.test(e.message) ? e.message : "Chưa gọi được AI, bạn thử lại sau nhé."; }
   finally { nut.disabled = false; }
 };
-if (Nghe) {
-  const mic = $("#mo-ta-mic"); mic.hidden = false;
-  mic.onclick = () => {
-    const n = new Nghe(); n.lang = "vi-VN";
-    n.onresult = (e) => ($("#mo-ta").value = ($("#mo-ta").value + " " + e.results[0][0].transcript).trim().slice(0, 300));
-    n.onerror = () => ($("#viet-tt").textContent = "Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé.");
-    n.onend = () => (mic.textContent = "🎤 Nói");
-    mic.textContent = "● Nói đi"; n.start();
-  };
-}
+ganMic($("#mo-ta"), () => ($("#viet-tt").textContent = "Em chưa nghe được, bạn cho phép micro hoặc gõ chữ nhé."));
 
 // ---------- Bài đăng viết sẵn ----------
 let dangViet = false;
@@ -748,11 +886,12 @@ async function vietBai(tuDong) {
   const tt = $("#bai-tt"), o = $("#bai"), nut = $("#viet-bai"), nutY = $("#viet-theo-y"), k = loai(), canh = canhChon(k);
   const cauHoi = [
     `Video timelapse: ${document.querySelector("input[name=loai]:checked").parentElement.textContent.replace(/^\s*\S+ /, "").trim()}.`,
-    canh.chon.length || canh.them ? `Cảnh mở đầu: ${[...canh.chon.map((c) => c.ten.replace(/^\S+ /, "")), canh.them].filter(Boolean).join(", ").slice(0, 80)}.` : "",
+    canh.chon.length || canh.them ? `Cảnh mở đầu: ${[...canh.chon.map((c) => c.ten.replace(/^\S+ /, "")), canh.them].filter(Boolean).join(", ")}.` : "",
     $("#y-bai").value.trim() ? `Viết theo ý khách: ${$("#y-bai").value.trim()}` : ""
-  ].filter(Boolean).join(" ").slice(0, 300);
+  ].filter(Boolean).join(" ");
   // Tự viết thì không đè bài bạn đã sửa, và không gọi lại khi lựa chọn chưa đổi
   if (dangViet || (tuDong && o.value && (docNho().baiSua || docNho().baiCho === cauHoi))) return;
+  if (quaDai($("#y-bai")) > 0 || quaDai($("#canh-khac")) > 0) { if (!tuDong) tt.textContent = "Ý bạn gõ dài quá, xem dòng chữ đỏ dưới ô rồi rút gọn giúp em nhé."; return; }
   dangViet = true; nut.disabled = nutY.disabled = true; tt.textContent = "Em đang viết bài…";
   const truoc = o.value;
   try {
@@ -777,7 +916,7 @@ if (nho.bai) $("#bai").value = nho.bai;
 $("#bai").oninput = () => ghiNho({ bai: $("#bai").value, baiSua: true });
 $("#viet-bai").onclick = () => vietBai(false);
 if (nho.yBai) $("#y-bai").value = nho.yBai;
-$("#y-bai").oninput = () => ghiNho({ yBai: $("#y-bai").value });
+$("#y-bai").addEventListener("input", () => ghiNho({ yBai: $("#y-bai").value }));
 $("#viet-theo-y").onclick = () => {
   if (!$("#y-bai").value.trim()) { $("#bai-tt").textContent = "Bạn gõ ý của mình vào ô trên trước nhé."; $("#y-bai").focus(); return; }
   vietBai(false);
@@ -803,10 +942,24 @@ function doDai(file) {
   });
 }
 let ghiLog = null;
-async function ghep(tep, len1080, baoTinh, baoTienDo) {
+function coKhung(file) {
+  return new Promise((r) => {
+    const v = document.createElement("video"); v.preload = "metadata";
+    v.onloadedmetadata = () => { r([v.videoWidth || 720, v.videoHeight || 1280]); URL.revokeObjectURL(v.src); };
+    v.onerror = () => r([720, 1280]);
+    v.src = URL.createObjectURL(file);
+  });
+}
+const NOI_MO = 0.5;
+// cat: [{ dau, cuoi }] số giây bỏ ở mỗi đoạn; noiMo: hoà hình và tiếng 0,5 giây giữa hai đoạn
+async function ghep(tep, len1080, baoTinh, baoTienDo, cat = [], noiMo = false) {
+  const dai = await Promise.all(tep.map(doDai)), n = tep.length, so = [...tep.keys()];
+  const tu = so.map((i) => cat[i]?.dau || 0), den = so.map((i) => dai[i] - (cat[i]?.cuoi || 0)), con = so.map((i) => den[i] - tu[i]);
+  const ngan = con.findIndex((x) => x < 1.5);
+  if (ngan >= 0) throw new Error(`Đoạn ${ngan + 1} chỉ còn ${Math.max(0, con[ngan]).toFixed(1)} giây sau khi cắt, cần ít nhất 1,5 giây.`);
+  const coCat = so.some((i) => cat[i]?.dau || cat[i]?.cuoi);
   const f = await moFFmpeg(baoTinh);
-  const tong = (await Promise.all(tep.map(doDai))).reduce((a, b) => a + b, 0) || 8 * tep.length;
-  const n = tep.length, so = [...tep.keys()];
+  const tong = con.reduce((a, b) => a + b, 0) - (noiMo ? NOI_MO * (n - 1) : 0);
   const tenTep = so.map(i => `${i + 1}.mp4`);
   if (ghiLog) f.off("log", ghiLog);
   ghiLog = ({ message }) => {
@@ -817,19 +970,33 @@ async function ghep(tep, len1080, baoTinh, baoTienDo) {
   for (let i = 0; i < n; i++) await f.writeFile(`${i + 1}.mp4`, new Uint8Array(await tep[i].arrayBuffer()));
   const ra = "ra.mp4";
   let ma;
-  if (!len1080) {
+  if (!len1080 && !coCat && !noiMo) {
     baoTinh("Đang ghép nhanh (giữ nguyên chất lượng gốc)…");
     await f.writeFile("ds.txt", new TextEncoder().encode(tenTep.map(t => `file '${t}'\n`).join("")));
     ma = await f.exec(["-f", "concat", "-safe", "0", "-i", "ds.txt", "-c", "copy", "-movflags", "+faststart", ra]);
   } else {
-    baoTinh("Đang phóng lên 1080×1920 và ghép (vài phút, đừng đóng trang)…");
-    const v = so.map(i => `[${i}:v]scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920,setsar=1,fps=24,format=yuv420p[v${i}]`).join(";");
+    baoTinh(len1080 ? "Đang phóng lên 1080×1920 và ghép (vài phút, đừng đóng trang)…" : "Đang cắt và ghép (có thể mất vài phút, đừng đóng trang)…");
+    const [W, H] = len1080 ? [1080, 1920] : (await coKhung(tep[0])).map((x) => x - x % 2);
+    const v = so.map(i => `[${i}:v]trim=${tu[i].toFixed(3)}:${den[i].toFixed(3)},setpts=PTS-STARTPTS,scale=${W}:${H}:force_original_aspect_ratio=increase:flags=lanczos,crop=${W}:${H},setsar=1,fps=24,settb=AVTB,format=yuv420p[v${i}]`);
+    const a = so.map(i => `[${i}:a]atrim=${tu[i].toFixed(3)}:${den[i].toFixed(3)},asetpts=PTS-STARTPTS,aresample=48000,aformat=channel_layouts=stereo[a${i}]`);
+    const loc = (coTieng) => {
+      const ds = [...v, ...(coTieng ? a : [])];
+      if (!noiMo) return [...ds, so.map(i => `[v${i}]${coTieng ? `[a${i}]` : ""}`).join("") + `concat=n=${n}:v=1:a=${coTieng ? 1 : 0}[v]${coTieng ? "[a]" : ""}`].join(";");
+      let moc = 0;
+      for (let i = 1; i < n; i++) {
+        moc += con[i - 1] - NOI_MO;
+        const cuoi = i === n - 1;
+        ds.push(`[${i === 1 ? "v0" : "x" + (i - 1)}][v${i}]xfade=transition=fade:duration=${NOI_MO}:offset=${moc.toFixed(3)}[${cuoi ? "v" : "x" + i}]`);
+        if (coTieng) ds.push(`[${i === 1 ? "a0" : "y" + (i - 1)}][a${i}]acrossfade=d=${NOI_MO}[${cuoi ? "a" : "y" + i}]`);
+      }
+      return ds.join(";");
+    };
     const chung = tenTep.flatMap(t => ["-i", t]);
     const duoi = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-movflags", "+faststart"];
-    ma = await f.exec([...chung, "-filter_complex", `${v};${so.map(i => `[v${i}][${i}:a]`).join("")}concat=n=${n}:v=1:a=1[v][a]`, "-map", "[v]", "-map", "[a]", ...duoi, "-c:a", "aac", "-b:a", "192k", ra]);
+    ma = await f.exec([...chung, "-filter_complex", loc(true), "-map", "[v]", "-map", "[a]", ...duoi, "-c:a", "aac", "-b:a", "192k", ra]);
     if (ma !== 0) {
       baoTinh("Video không có tiếng, đang ghép phần hình…"); baoTienDo(0);
-      ma = await f.exec([...chung, "-filter_complex", `${v};${so.map(i => `[v${i}]`).join("")}concat=n=${n}:v=1:a=0[v]`, "-map", "[v]", ...duoi, ra]);
+      ma = await f.exec([...chung, "-filter_complex", loc(false), "-map", "[v]", ...duoi, ra]);
     }
   }
   if (ma !== 0) throw new Error("FFmpeg báo lỗi khi ghép (mã " + ma + ").");
@@ -849,7 +1016,7 @@ $("#nut-ghep").onclick = async () => {
     tt.textContent = `${chu} · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` + (td.value > 0 ? ` · ${Math.round(td.value * 100)}%` : "");
   }, 1000);
   try {
-    const blob = await ghep(doan.slice(0, soDoan), $("#len-1080").checked, (s) => (chu = s, tt.textContent = s), (p) => (td.value = p));
+    const blob = await ghep(doan.slice(0, soDoan), $("#len-1080").checked, (s) => (chu = s, tt.textContent = s), (p) => (td.value = p), catDoan(), $("#noi-mo").checked);
     clearInterval(dongHo);
     const url = URL.createObjectURL(blob), ten = `timelapse-${tenDuAn()}_hoan-chinh.mp4`;
     const giay = Math.round((performance.now() - batDau) / 1000);
@@ -858,7 +1025,7 @@ $("#nut-ghep").onclick = async () => {
   } catch (e) {
     clearInterval(dongHo);
     tt.className = "loi";
-    tt.textContent = "Chưa ghép được: " + (e?.message || e) + " Thử bỏ/chọn lại ô \"Phóng lên 1080\" rồi ghép lại.";
+    tt.textContent = "Chưa ghép được: " + (e?.message || e) + (/Đoạn \d/.test(e?.message) ? "" : " Thử bỏ/chọn lại ô \"Phóng lên 1080\" rồi ghép lại.");
   } finally { td.hidden = true; nut.disabled = false; }
 };
 </script>
