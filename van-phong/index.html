@@ -89,12 +89,12 @@ const R=[
 ["Anh Cường","Anh Cường","Chủ công ty: duyệt bài, chốt giá, thu tiền",""]]}];
 const P=[];R.forEach(r=>r.p=r.p.map(a=>{const o={n:a[0],s:a[1],d:a[2],q:a[3],r,st:'choi',at:0,boss:a[0]=="Anh Cường"};P.push(o);return o}));
 // ui.*: canh-3d.js gắn phần hình vào đây
-const ui={status(){},room(){},sel(){}};let mode='none',sel=null;
+const ui={status(){},room(){},sel(){}};let mode='none',sel=null,xa=false,tat=false;
 const gio=t=>new Date(t).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
-const said=o=>mode=='demo'?(o.st=='lam'?'Đang làm việc (minh hoạ)':'Đang nghỉ (minh hoạ)'):o.st=='lam'?'Đang làm việc, từ '+gio(o.at):o.st=='cho'?'Đang chờ anh trả lời, từ '+gio(o.at):o.at?'Đang ngồi chơi, rảnh từ '+gio(o.at):'Đang ngồi chơi, chưa mở phiên trên máy này';
+const said=o=>mode=='demo'?(o.st=='lam'?'Đang làm việc (minh hoạ)':'Đang nghỉ (minh hoạ)'):o.st=='lam'?'Đang làm việc, từ '+gio(o.at):o.st=='cho'?'Đang chờ anh trả lời, từ '+gio(o.at):o.at?'Đang ngồi chơi, rảnh từ '+gio(o.at):xa?'Đang nghỉ':'Đang ngồi chơi, chưa mở phiên trên máy này';
 const card=()=>{const c=$('card');c.textContent='';const add=(t,x,k)=>{const e=document.createElement(t);e.textContent=x;if(k)e.className=k;c.append(e);return e};
  if(!sel){add('h2','6 phòng, 19 bạn');const n=P.filter(o=>o.st=='lam').length;
-  if(mode=='live')add('p',n+' bạn đang làm việc (màu xanh lá), '+(19-n)+' bạn đang ngồi chơi.','st'+(n?' work':''));
+  if(mode=='live'&&tat)add('p','Máy của công ty đang tắt, các bạn đang nghỉ.','st');else if(mode=='live')add('p',n+' bạn đang làm việc (màu xanh lá), '+(19-n)+' bạn đang ngồi chơi.','st'+(n?' work':''));
   if(mode=='demo')add('p','Màu xanh lá là đang làm việc, cầm điện thoại là đang nghỉ.','st work');
   add('p','Bấm vào một bạn để xem việc và câu giao mẫu. Kéo để xoay, lại gần để hiện tên.').style.margin=0;return}
  add('h2',sel.n);if(mode!='none'&&!sel.boss)add('p',said(sel),'st'+(sel.st=='lam'?' work':''));add('p',sel.d+'. Phòng '+sel.r.n+'.');
@@ -104,11 +104,14 @@ R.forEach(r=>{const g=document.createElement('div');g.className='grp';const h=do
  r.p.forEach(p=>{const b=p.b=document.createElement('button');b.textContent=p.n;b.setAttribute('aria-pressed','false');b.onclick=()=>ui.pick(p,true);w.append(b)});g.append(h,w);$('list')[r.mid?'prepend':'append'](g)});
 const NOTE={live:'Trạng thái lấy từ các phiên Claude đang mở trên máy này, cập nhật mỗi 3 giây.',demo:'Đây là bản trình diễn, trạng thái các bạn là minh hoạ.',none:'Mất kết nối trạng thái. Mở lại bằng tệp Mo-van-phong-3D.cmd.'};
 const apply=(m,f)=>{let ch=mode!=m;mode=m;for(const o of P){const q=f(o);if(o.st!=q.s||o.at!=q.at)ch=true;o.st=q.s;o.at=q.at}
- if(!ch)return;P.forEach(o=>o.b.classList.toggle('work',mode!='none'&&!o.boss&&o.st=='lam'));$('src').textContent=NOTE[mode];card();ui.status(mode)};
+ if(!ch)return;P.forEach(o=>o.b.classList.toggle('work',mode!='none'&&!o.boss&&o.st=='lam'));$('src').textContent=mode=='live'&&xa?(tat?'Máy đang tắt nên chưa có trạng thái mới.':'Trạng thái thật, gửi từ máy của công ty, cập nhật khoảng mỗi 10 giây.'):xa&&mode=='none'?'Mất mạng, chưa lấy được trạng thái.':NOTE[mode];card();ui.status(mode)};
 const show=ds=>{const by=P.filter(o=>!o.boss).sort((a,b)=>b.n.length-a.n.length),got=new Map,k={lam:2,cho:1,choi:0};
  for(const d of ds||[]){const o=by.find(o=>d.ten.startsWith(o.n));if(!o)continue;const s=d.tt=='idle'?'choi':d.tt=='waiting'?'cho':'lam',q=got.get(o);if(!q||k[s]>k[q.s]||k[s]==k[q.s]&&d.luc>q.at)got.set(o,{s,at:d.luc})}
  apply(ds?'live':'none',o=>got.get(o)||{s:'choi',at:0})};
 let had=false;const ask=()=>fetch('trang-thai.json').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d||had){had=true;show(d)}else demo();setTimeout(ask,3000)});
+// Trên website: đọc trạng thái máy nhà gửi lên; chưa nối kho thì trình diễn
+const hoi=()=>{const sau=()=>setTimeout(hoi,10000);if(document.hidden)return sau();
+ fetch('/api/van-phong').then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(d&&d.co){xa=had=true;const c=tat;tat=!d.bat;if(c!=tat)mode='none';clearInterval(timer);timer=0;show(d.ds)}else if(had)show(null);else demo();sau()})};
 let step=0,timer=0;const demo=()=>{if(timer)return;const go=()=>{if(mode!='live')apply('demo',(o)=>({s:!o.boss&&(step+P.indexOf(o)*5)%19<11?'lam':'choi',at:0}));step++};go();timer=setInterval(go,7000)};
 card();
 // Cài thành app
@@ -116,6 +119,6 @@ let moi=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();moi=e
 $('cai').onclick=()=>{if(moi){moi.prompt();moi=null;$('cai').hidden=true}};
 if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone){const p=document.createElement('p');p.className='note';p.textContent='Cài thành app trên iPhone: mở bằng Safari, bấm Chia sẻ, chọn Thêm vào MH chính.';document.querySelector('aside').append(p)}
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
-window.VP={R,P,$,ui,start(){/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?ask():demo()}};
+window.VP={R,P,$,ui,start(){/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?ask():location.protocol=='https:'||/[?&]xa\b/.test(location.search)?hoi():demo()}};
 }</script>
 <script src="canh-3d.js"></script></body></html>
